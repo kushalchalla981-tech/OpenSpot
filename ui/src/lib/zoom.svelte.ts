@@ -17,12 +17,14 @@ const KEY = 'zoom';
 /** An object, not a bare `let`: reassigned module state cannot be exported from a rune module. */
 export const zoom = $state({ level: 1 });
 
+const isAndroid = /Android/i.test(navigator.userAgent);
+
 /** `level` must come from `LEVELS`. */
 export function setZoom(level: number) {
 	zoom.level = level;
 	localStorage.setItem(KEY, String(level));
-	// Prefer native webview zoom (desktop). Fall back to CSS zoom for Android/web where
-	// webview.setZoom() may be unavailable.
+	// Prefer native webview zoom (desktop). Avoid CSS zoom on Android — it breaks touch
+	// hit-testing in WebView (misaligned taps / "ghost" touches).
 	try {
 		getCurrentWebview()
 			.setZoom(level)
@@ -30,10 +32,11 @@ export function setZoom(level: number) {
 				document.documentElement.style.removeProperty('zoom');
 			})
 			.catch(() => {
-				document.documentElement.style.zoom = String(level);
+				if (!isAndroid) document.documentElement.style.zoom = String(level);
+				else document.documentElement.style.removeProperty('zoom');
 			});
 	} catch {
-		document.documentElement.style.zoom = String(level);
+		if (!isAndroid) document.documentElement.style.zoom = String(level);
 	}
 }
 
@@ -52,6 +55,8 @@ function step(by: number) {
 }
 
 export function initZoom() {
+	// Clean up any stale CSS zoom from previous builds (can break Android touch hit-testing).
+	if (isAndroid) document.documentElement.style.removeProperty('zoom');
 	const stored = Number(localStorage.getItem(KEY));
 	setZoom(LEVELS.includes(stored) ? stored : 1);
 

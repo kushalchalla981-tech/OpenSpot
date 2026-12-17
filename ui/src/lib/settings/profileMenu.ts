@@ -36,6 +36,6 @@ export function profileMenuEntries(): MenuEntry[] {
 	return entries;
 }
 
-export function openProfileMenurget: MenuTarget) {
+export function openProfileMenu(target: MenuTarget) {
 	openMenu(target, profileMenuEntries(), { width: 240, align: 'end' });
 }

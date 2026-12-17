@@ -1,0 +1,516 @@
+# Builds the iPhone app (ios/Encore) for the App Store and uploads it to App Store Connect, where it
+# shows up in TestFlight once Apple has processed it (usually 5-30 minutes after the run).
+# The same archive, unsigned, becomes OpenSpot.ipa for sideloading (SideStore / AltStore).
+#
+# Two kinds of tag start it:
+#   ios-v<MARKETING_VERSION>-<CURRENT_PROJECT_VERSION>  (both from ios/Encore/project.yml; the run
+#       fails at once if they differ): TestFlight upload, plus the IPA on a hidden pre-release
+#       named after the tag.
+#   v<version>  (the normal release tag, with release-mac/windows/linux/android): no TestFlight
+#       upload; the IPA is built with CFBundleShortVersionString = the tag's x.y.z and
+#       CFBundleVersion = project.yml's build number, and OpenSpot.ipa, OpenSpot-<version>.ipa and
+#       altstore.json are attached to that same release (created by release-mac.yml; this job waits
+#       for it), then SHA256SUMS is rewritten. Only on fjenn/openspot (not on forks/editions).
+# Or from the Actions tab (Release iOS > Run workflow): with a tag, that tag is built; without one,
+# the chosen branch is built with whatever project.yml says. dry_run builds everything (for a v*
+# tag that need not exist yet) and keeps the files as a run artifact instead of publishing.
+# App Store Connect refuses a build number it has already seen: bump CURRENT_PROJECT_VERSION.
+#
+# Signing is Xcode's automatic signing driven by the App Store Connect API key
+# (-allowProvisioningUpdates -authenticationKey*): Xcode creates or fetches the profiles it needs,
+# signs the archive with the imported IOS_DEV_CERTIFICATE identity (never a new certificate) and
+# uses the cloud-managed Apple Distribution certificate for the export, so
+# no certificate or profile is stored in the repo. That needs an Admin key (or App Manager with
+# access to Certificates, Identifiers & Profiles and to cloud-managed distribution certificates);
+# a Developer key can upload builds but cannot create distribution signing assets. docs/RELEASING.md
+# (iPhone section) has the setup and the fallback.
+#
+# Secrets (repository secrets):
+#   APPLE_API_KEY            base64 of the App Store Connect API key (.p8), shared with release-mac
+#   APPLE_API_KEY_ID         its Key ID
+#   APPLE_API_ISSUER_ID      its Issuer ID
+#   APPLE_IOS_API_KEY        optional: base64 of a separate .p8 for iOS signing (e.g. an Admin key,
+#   APPLE_IOS_API_KEY_ID       leaving the Mac's notarization key as it is); used when both are set
+#   IOS_DEV_CERTIFICATE      base64 .p12 of the team's one Apple Development certificate (required)
+#   IOS_DEV_CERTIFICATE_PASSWORD  its password
+# Variables (repository variables, not secret):
+#   APPLE_TEAM_ID            optional: the 10-character team ID. Without it the team is read from
+#                            App Store Connect (the bundle ID's App ID prefix).
+#
+# Not here on purpose: tests (unit, UI and E2E run locally; scripts in ios/Encore/scripts).
+name: Release iOS
+
+on:
+  push:
+    tags: ["ios-v*", "v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to build: ios-v1.0.4-15 (TestFlight) or v1.0.5 (attach to that release); empty: the chosen branch as it is"
+        required: false
+        type: string
+      testflight:
+        description: "Upload to TestFlight (ios-v* tag or empty tag only; off: only the sideload IPA)"
+        required: false
+        type: boolean
+        default: true
+      dry_run:
+        description: "Build the IPA and altstore.json, keep them as a run artifact, publish and upload nothing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # the sideload IPA on a GitHub release (tags only)
+
+# One upload per tag at a time; never cancel a run that may be halfway through an upload.
+concurrency:
+  group: release-ios-${{ github.event_name == 'push' && github.ref_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  BUNDLE_ID: app.openspotmusic.ios
+  PROJECT_DIR: ios/Encore
+
+jobs:
+  testflight:
+    # v* tags are the whole-app release of fjenn/openspot; other repos built from it (editions) skip.
+    if: github.event_name != 'push' || startsWith(github.ref_name, 'ios-v') || github.repository == 'fjenn/openspot'
+    # macOS 26 image with the newest stable Xcode (App Store uploads must use a current SDK; the
+    # project needs Swift 5.10+ and the iOS 17 SDK at the very least).
+    runs-on: macos-26
+    timeout-minutes: 120
+    env:
+      TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      # ios-v* pushes always upload; a manual run follows its testflight box; v* tags never upload
+      # (UPLOAD is narrowed in "Resolve tag and version").
+      UPLOAD: ${{ github.event_name == 'push' || inputs.testflight }}
+    steps:
+      - name: Paths
+        run: |
+          {
+            echo "ENCORE_CACHE=$RUNNER_TEMP/encore-cache"
+            echo "SPM_DIR=$RUNNER_TEMP/spm"
+            echo "ARCHIVE=$RUNNER_TEMP/OpenSpot.xcarchive"
+            echo "EXPORT_DIR=$RUNNER_TEMP/export"
+            echo "KEYS=$RUNNER_TEMP/keys"
+          } >> "$GITHUB_ENV"
+
+      # Before anything slow: a run without the key would only fail at the archive.
+      - name: Check secrets
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_IOS_API_KEY: ${{ secrets.APPLE_IOS_API_KEY }}
+          APPLE_IOS_API_KEY_ID: ${{ secrets.APPLE_IOS_API_KEY_ID }}
+        run: |
+          missing=0
+          for name in APPLE_API_ISSUER_ID; do
+            [ -n "${!name}" ] || { echo "::error::Repository secret $name is not set (docs/RELEASING.md)."; missing=1; }
+          done
+          if [ -n "$APPLE_IOS_API_KEY" ] && [ -n "$APPLE_IOS_API_KEY_ID" ]; then
+            echo "using the iOS key (APPLE_IOS_API_KEY_ID)"
+          elif [ -n "$APPLE_API_KEY" ] && [ -n "$APPLE_API_KEY_ID" ]; then
+            echo "using the shared key (APPLE_API_KEY_ID)"
+          else
+            echo "::error::No App Store Connect API key: set APPLE_API_KEY + APPLE_API_KEY_ID (or APPLE_IOS_API_KEY + APPLE_IOS_API_KEY_ID)."
+            missing=1
+          fi
+          exit "$missing"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Check out the tag (a dispatch may name one) and hold project.yml to it.
+      - name: Resolve tag and version
+        run: |
+          set -euo pipefail
+          # KIND: ios (ios-v* tag: TestFlight), release (v* tag: the whole-app release), none.
+          KIND=none; RELEASE_VERSION=""
+          if [[ "$TAG" =~ ^ios-v([0-9]+\.[0-9]+(\.[0-9]+)?)-([0-9]+)$ ]]; then
+            KIND=ios; TAG_VERSION="${BASH_REMATCH[1]}"; TAG_BUILD="${BASH_REMATCH[3]}"
+          elif [[ "$TAG" =~ ^v(([0-9]+\.[0-9]+\.[0-9]+)(-[0-9A-Za-z.-]+)?)$ ]]; then
+            KIND=release; RELEASE_VERSION="${BASH_REMATCH[1]}"; TAG_VERSION="${BASH_REMATCH[2]}"
+          elif [ -n "$TAG" ]; then
+            echo "::error::'$TAG' is not a release tag (expected ios-v<version>-<build>, e.g. ios-v1.0.4-15, or v<x.y.z>[-pre], e.g. v1.0.5)"; exit 1
+          fi
+          TAG_EXISTS=false
+          if [ -n "$TAG" ]; then
+            if git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"; then
+              TAG_EXISTS=true
+              git checkout --quiet "refs/tags/$TAG"
+            elif [ "$KIND" = release ] && [ "$DRY_RUN" = true ]; then
+              echo "tag $TAG does not exist; dry run builds the chosen branch as $TAG"
+            else
+              echo "::error::tag $TAG does not exist on origin"; exit 1
+            fi
+          fi
+          yml="$PROJECT_DIR/project.yml"
+          VERSION="$(sed -n -E 's/^ *MARKETING_VERSION: *"?([^"]*)"? *$/\1/p' "$yml" | head -1)"
+          BUILD="$(sed -n -E 's/^ *CURRENT_PROJECT_VERSION: *"?([^"]*)"? *$/\1/p' "$yml" | head -1)"
+          echo "project.yml: version $VERSION build $BUILD${TAG:+  tag $TAG}"
+          [ -n "$VERSION" ] && [ -n "$BUILD" ] || { echo "::error::MARKETING_VERSION / CURRENT_PROJECT_VERSION not found in $yml"; exit 1; }
+          if [ "$KIND" = ios ] && { [ "$VERSION" != "$TAG_VERSION" ] || [ "$BUILD" != "$TAG_BUILD" ]; }; then
+            echo "::error::Tag $TAG does not match $yml (MARKETING_VERSION $VERSION, CURRENT_PROJECT_VERSION $BUILD). Set them to $TAG_VERSION / $TAG_BUILD, commit, and tag that commit."
+            exit 1
+          fi
+          UPLOAD_NOW="$UPLOAD"
+          if [ "$KIND" = release ]; then
+            # The release version wins over project.yml (passed to xcodebuild below): the iPhone app
+            # says the same version as every other platform. The build number stays project.yml's.
+            # Hold the tag to the app version as release-mac.yml does.
+            CONF_VERSION="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' src-tauri/tauri.conf.json)"
+            if [ "$CONF_VERSION" != "$RELEASE_VERSION" ]; then
+              if [ "$TAG_EXISTS" = false ]; then echo "::notice::dry run: $TAG is not the app version ($CONF_VERSION); building anyway"
+              else echo "::error::Tag $TAG does not match src-tauri/tauri.conf.json ($CONF_VERSION)"; exit 1; fi
+            fi
+            [ "$VERSION" = "$TAG_VERSION" ] || echo "::notice::project.yml says MARKETING_VERSION $VERSION; this IPA is built as $TAG_VERSION (from $TAG)"
+            VERSION="$TAG_VERSION"
+            UPLOAD_NOW=false   # TestFlight builds come from ios-v* tags only
+          fi
+          [ "$DRY_RUN" = true ] && UPLOAD_NOW=false
+          echo "kind $KIND  version $VERSION  build $BUILD  upload $UPLOAD_NOW"
+          {
+            echo "KIND=$KIND"
+            echo "VERSION=$VERSION"
+            echo "BUILD=$BUILD"
+            echo "RELEASE_VERSION=$RELEASE_VERSION"
+            echo "UPLOAD=$UPLOAD_NOW"
+          } >> "$GITHUB_ENV"
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      # Key file for xcodebuild (and the team lookup), readable only by this user, removed in the
+      # cleanup step.
+      - name: Write API key
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_IOS_API_KEY: ${{ secrets.APPLE_IOS_API_KEY }}
+          APPLE_IOS_API_KEY_ID: ${{ secrets.APPLE_IOS_API_KEY_ID }}
+        run: |
+          set -euo pipefail
+          if [ -n "$APPLE_IOS_API_KEY" ] && [ -n "$APPLE_IOS_API_KEY_ID" ]; then
+            KEY="$APPLE_IOS_API_KEY"; KEY_ID="$APPLE_IOS_API_KEY_ID"
+          else
+            KEY="$APPLE_API_KEY"; KEY_ID="$APPLE_API_KEY_ID"
+          fi
+          mkdir -p "$KEYS"; chmod 700 "$KEYS"
+          P8="$KEYS/AuthKey_$KEY_ID.p8"
+          (umask 077; printf '%s' "$KEY" | base64 --decode > "$P8")
+          grep -q 'BEGIN PRIVATE KEY' "$P8" \
+            || { echo "::error::the API key secret does not decode to a .p8 private key (it must be the base64 of the AuthKey_XXXX.p8 file)"; exit 1; }
+          {
+            echo "ASC_KEY_PATH=$P8"
+            echo "ASC_KEY_ID=$KEY_ID"
+          } >> "$GITHUB_ENV"
+
+      # The repo variable if set, else the bundle ID's App ID prefix from App Store Connect.
+      - name: Team ID
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          ASC_ISSUER: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          TEAM_ID="$APPLE_TEAM_ID"; src="the APPLE_TEAM_ID variable"
+          if [ -z "$TEAM_ID" ]; then
+            TEAM_ID="$(ruby scripts/ci/asc-team-id.rb "$ASC_KEY_PATH" "$ASC_KEY_ID" "$ASC_ISSUER" "$BUNDLE_ID")" \
+              || { echo "::error::Could not read the team ID from App Store Connect; set the repository variable APPLE_TEAM_ID (Settings > Secrets and variables > Actions > Variables)."; exit 1; }
+            src="App Store Connect ($BUNDLE_ID)"
+          fi
+          [[ "$TEAM_ID" =~ ^[A-Z0-9]{10}$ ]] || { echo "::error::team ID '$TEAM_ID' is not 10 upper-case letters/digits"; exit 1; }
+          echo "team ID from $src"
+          echo "TEAM_ID=$TEAM_ID" >> "$GITHUB_ENV"
+
+      # A throwaway keychain, default for this job, holding the team's one Apple Development identity
+      # (IOS_DEV_CERTIFICATE, the .p12 of the Mac's "Apple Development" certificate). With it in the
+      # keychain, automatic signing reuses that certificate instead of creating a new one on every
+      # run (each run used to add one until the account hit Apple's certificate limit). Random
+      # password, deleted in the cleanup step.
+      - name: Signing keychain
+        env:
+          IOS_DEV_CERTIFICATE: ${{ secrets.IOS_DEV_CERTIFICATE }}
+          IOS_DEV_CERTIFICATE_PASSWORD: ${{ secrets.IOS_DEV_CERTIFICATE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN="$RUNNER_TEMP/openspot-ios.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -base64 32)"
+          echo "::add-mask::$KEYCHAIN_PASSWORD"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          # shellcheck disable=SC2046
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          security default-keychain -d user -s "$KEYCHAIN"
+          if [ -z "${IOS_DEV_CERTIFICATE:-}" ] || [ -z "${IOS_DEV_CERTIFICATE_PASSWORD:-}" ]; then
+            echo "::error::IOS_DEV_CERTIFICATE / IOS_DEV_CERTIFICATE_PASSWORD not set: without them Xcode creates a new Apple Development certificate on every run (see ~/.claude memory apple-signing)."
+            exit 1
+          fi
+          CERT="$RUNNER_TEMP/ios-dev.p12"
+          (umask 077; printf '%s' "$IOS_DEV_CERTIFICATE" | base64 --decode > "$CERT")
+          security import "$CERT" -k "$KEYCHAIN" -P "$IOS_DEV_CERTIFICATE_PASSWORD" \
+            -T /usr/bin/codesign -T /usr/bin/security -T /usr/bin/xcodebuild >/dev/null
+          rm -f "$CERT"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          security find-identity -v -p codesigning "$KEYCHAIN" | grep -q '"Apple Development: ' \
+            || { echo "::error::IOS_DEV_CERTIFICATE holds no valid Apple Development identity"; exit 1; }
+          echo "Apple Development identity imported"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      # build-ios-core.sh builds into target/ios (its own CARGO_TARGET_DIR). Dependencies only.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: release-ios
+          workspaces: ". -> target/ios"
+          cache-on-failure: false
+
+      # The host build that generates the Swift bindings links encore-ffi as a dylib, which needs
+      # libmpv: the same pinned IINA set ci.yml uses (same cache key).
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/encore-cache
+          key: libmpv-iina-arm64-${{ hashFiles('scripts/macos/fetch-libmpv.sh') }}
+
+      - name: libmpv (host, for the bindings build)
+        run: |
+          LIBDIR="$(scripts/macos/fetch-libmpv.sh --arch arm64 | tail -1)"
+          echo "LIBRARY_PATH=$LIBDIR" >> "$GITHUB_ENV"
+
+      # SwiftPM checkouts and binary artifacts (MPVKit's xcframeworks are large).
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/spm
+          key: spm-ios-${{ hashFiles('ios/Encore/Encore.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'ios/EncoreCore/Package.resolved', 'ios/EncoreCore/Package.swift', 'ios/Encore/project.yml') }}
+          restore-keys: spm-ios-
+
+      - name: Rust core for iOS (device, release)
+        run: scripts/build-ios-core.sh --release --device
+
+      # The public snapshot blanks the team ID in project.yml; put this team's back and regenerate.
+      - name: Generate the Xcode project
+        run: |
+          set -euo pipefail
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          sed -i '' -E "s/^( *DEVELOPMENT_TEAM: *)\"[A-Z0-9]*\"/\1\"$TEAM_ID\"/" "$PROJECT_DIR/project.yml"
+          grep -q "DEVELOPMENT_TEAM: \"$TEAM_ID\"" "$PROJECT_DIR/project.yml" \
+            || { echo "::error::could not set DEVELOPMENT_TEAM in project.yml"; exit 1; }
+          (cd "$PROJECT_DIR" && xcodegen generate)
+
+      - name: Resolve Swift packages
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project "$PROJECT_DIR/Encore.xcodeproj" -scheme Encore \
+            -clonedSourcePackagesDirPath "$SPM_DIR"
+
+      # The full log goes to a file (kept as an artifact on failure); the job log shows errors and
+      # the signing lines.
+      - name: Archive
+        env:
+          ASC_ISSUER: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          LOG="$RUNNER_TEMP/archive.log"
+          status=0
+          xcodebuild archive \
+            -project "$PROJECT_DIR/Encore.xcodeproj" -scheme Encore -configuration Release \
+            -destination generic/platform=iOS -archivePath "$ARCHIVE" \
+            -clonedSourcePackagesDirPath "$SPM_DIR" -skipPackageUpdates \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER" \
+            DEVELOPMENT_TEAM="$TEAM_ID" MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
+            > "$LOG" 2>&1 || status=$?
+          grep -E 'error:|Signing Identity|Provisioning Profile|\*\* ARCHIVE' "$LOG" | sort -u | head -100 || true
+          if [ "$status" -ne 0 ]; then
+            tail -60 "$LOG"
+            echo "::error::archive failed (full log in the ios-release-logs artifact)"; exit 1
+          fi
+          INFO="$ARCHIVE/Products/Applications/Encore.app/Info.plist"
+          got="$(plutil -extract CFBundleShortVersionString raw "$INFO") ($(plutil -extract CFBundleVersion raw "$INFO"))"
+          echo "archived $got"
+          [ "$got" = "$VERSION ($BUILD)" ] || { echo "::error::the archive says $got, expected $VERSION ($BUILD)"; exit 1; }
+
+      # Sideloading (SideStore / AltStore with a free Apple ID): the same archived .app, unsigned.
+      # The archive's development signature and embedded profile are stripped so the sideloading
+      # tool signs it with the user's own Apple ID. Packaged here (seconds, no second build), published
+      # after the TestFlight upload, so a problem here never blocks TestFlight.
+      - name: Unsigned IPA for sideloading
+        id: ipa
+        continue-on-error: true   # never in TestFlight's way; the publish step below then skips
+        run: |
+          set -euo pipefail
+          STAGE="$RUNNER_TEMP/ipa"
+          rm -rf "$STAGE"; mkdir -p "$STAGE/Payload"
+          APP="$STAGE/Payload/OpenSpot.app"
+          ditto "$ARCHIVE/Products/Applications/Encore.app" "$APP"
+          rm -f "$APP/embedded.mobileprovision"
+          find "$APP" -name _CodeSignature -type d -prune -exec rm -rf {} +
+          # Every Mach-O (the app, its frameworks and dylibs, any extension) loses its signature.
+          n=0
+          while IFS= read -r -d '' f; do
+            if file -b "$f" | grep -q '^Mach-O'; then codesign --remove-signature "$f"; n=$((n + 1)); fi
+          done < <(find "$APP" -type f -perm -u+x -print0)
+          echo "removed $n signatures"
+          if codesign -d "$APP" >/dev/null 2>&1; then echo "::error::$APP is still signed"; exit 1; fi
+          IPA="$RUNNER_TEMP/OpenSpot.ipa"
+          rm -f "$IPA"
+          (cd "$STAGE" && zip -qry -X "$IPA" Payload)
+          echo "OpenSpot.ipa: $(du -h "$IPA" | cut -f1)"
+          {
+            echo "IPA=$IPA"
+            echo "IPA_APP=$APP"
+          } >> "$GITHUB_ENV"
+
+      # destination=upload in the export options: this signs for distribution and uploads to App
+      # Store Connect in one go (no altool / Transporter step).
+      - name: Export and upload to App Store Connect
+        if: env.UPLOAD == 'true'
+        env:
+          ASC_ISSUER: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          OPTS="$RUNNER_TEMP/ExportOptions.plist"
+          cp "$PROJECT_DIR/ExportOptions.plist" "$OPTS"
+          plutil -replace teamID -string "$TEAM_ID" "$OPTS"
+          status=0
+          xcodebuild -exportArchive \
+            -archivePath "$ARCHIVE" -exportOptionsPlist "$OPTS" -exportPath "$EXPORT_DIR" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER" \
+            > "$RUNNER_TEMP/export.log" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/export.log"
+          [ "$status" -eq 0 ] || { echo "::error::export/upload failed (see above; a signing or permission error means the API key's role is too low, docs/RELEASING.md)"; exit 1; }
+          {
+            echo "### OpenSpot for iPhone $VERSION ($BUILD) uploaded to App Store Connect"
+            echo "Bundle \`$BUNDLE_ID\`${TAG:+, tag \`$TAG\`}. It appears in TestFlight once Apple has processed it."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "uploaded $VERSION build $BUILD"
+
+      # The sideload files: OpenSpot.ipa (stable name), a versioned copy and altstore.json (the
+      # AltStore/SideStore source for this build; the public source is the latest release's). ios-v* tags: OpenSpot-<version>-<build>.ipa; v* tags: OpenSpot-<version>.ipa.
+      - name: Sideload files
+        id: files
+        if: steps.ipa.outcome == 'success'
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/sideload"
+          rm -rf "$OUT"; mkdir -p "$OUT"
+          if [ "$KIND" = release ]; then NAMED="OpenSpot-$RELEASE_VERSION.ipa"; else NAMED="OpenSpot-$VERSION-$BUILD.ipa"; fi
+          cp "$IPA" "$OUT/OpenSpot.ipa"
+          cp "$IPA" "$OUT/$NAMED"
+          ruby scripts/ci/altstore-source.rb "$IPA_APP" "$IPA" \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/${TAG:-untagged}/$NAMED" > "$OUT/altstore.json"
+          ruby -rjson -e 'v = JSON.parse(File.read(ARGV[0]))["apps"][0]["versions"][0]; puts "altstore.json: #{v["version"]} (#{v["buildVersion"]}) #{v["downloadURL"]}"' "$OUT/altstore.json"
+          ls -la "$OUT"
+          {
+            echo "SIDELOAD_DIR=$OUT"
+            echo "NAMED=$NAMED"
+          } >> "$GITHUB_ENV"
+
+      # v* tag: attach to the release release-mac.yml creates (it notarizes for a while; latest.json
+      # is its last asset), next to the DMG, installers and APKs, then rewrite SHA256SUMS (as
+      # release-android.yml does, in case this job is the last to attach). Never changes the
+      # release's latest / pre-release flags.
+      - name: Attach the IPA to the release
+        id: attach
+        if: env.KIND == 'release' && env.DRY_RUN != 'true' && steps.files.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 150); do
+            if gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx latest.json; then break; fi
+            [ "$i" -lt 150 ] || { echo "::error::release $TAG with latest.json never appeared"; exit 1; }
+            echo "waiting for the $TAG release (release-mac.yml)… ($i)"; sleep 60
+          done
+          gh release upload "$TAG" --clobber "$SIDELOAD_DIR/OpenSpot.ipa" "$SIDELOAD_DIR/$NAMED" "$SIDELOAD_DIR/altstore.json"
+          for attempt in 1 2 3 4 5; do
+            gh api "repos/$GH_REPO/releases/tags/$TAG" \
+              --jq '.assets[] | select(.name != "latest.json" and .name != "SHA256SUMS" and (.digest // "") != "") | "\(.digest | ltrimstr("sha256:"))  \(.name)"' \
+              | sort -k2 > "$RUNNER_TEMP/SHA256SUMS"
+            [ "$(grep -c -E '  OpenSpot(-.*)?\.ipa$' "$RUNNER_TEMP/SHA256SUMS")" -ge 2 ] && break
+            [ "$attempt" -lt 5 ] || { echo "::error::the IPA assets have no digests on $TAG"; exit 1; }
+            sleep 10
+          done
+          (cd "$SIDELOAD_DIR" && grep -E '  (OpenSpot(-.*)?\.ipa|altstore\.json)$' "$RUNNER_TEMP/SHA256SUMS" | shasum -a 256 -c -)
+          gh release upload "$TAG" "$RUNNER_TEMP/SHA256SUMS" --clobber
+          {
+            echo "### OpenSpot for iPhone $VERSION ($BUILD) attached to $TAG"
+            gh release view "$TAG" --json url --jq .url
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # ios-v* tag: one pre-release per iOS tag, never "latest" (releases/latest stays the main
+      # release). Safe to re-run: existing assets are replaced.
+      - name: Publish the IPA to GitHub (sideloading)
+        id: publish
+        if: env.KIND == 'ios' && env.DRY_RUN != 'true' && steps.files.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          OUT="$SIDELOAD_DIR"
+          ASSETS=("$OUT/OpenSpot.ipa" "$OUT/$NAMED" "$OUT/altstore.json")
+          NOTES="OpenSpot for iPhone $VERSION ($BUILD), unsigned for sideloading (iOS 17+).
+
+          A TestFlight build. Most people want the iPhone files on the latest release instead (https://github.com/$GITHUB_REPOSITORY/releases/latest, guide: https://opena.tech/openspot/iphone). With a free Apple ID the app is re-signed every 7 days (AltStore and SideStore refresh it on their own)."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+            gh release edit "$TAG" --prerelease --latest=false
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --verify-tag --prerelease --latest=false \
+              --title "OpenSpot for iPhone $VERSION ($BUILD)" --notes "$NOTES"
+          fi
+          {
+            echo "### Sideload IPA published"
+            gh release view "$TAG" --json url --jq .url
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # A dispatch without a tag or a dry run publishes nothing, and a failed publish should not
+      # need a rebuild: keep the sideload files as a run artifact in those cases.
+      - name: Keep the IPA
+        if: always() && steps.files.outcome == 'success' && (env.TAG == '' || env.DRY_RUN == 'true' || steps.publish.outcome == 'failure' || steps.attach.outcome == 'failure')
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenSpot-ipa
+          path: ${{ runner.temp }}/sideload
+          retention-days: 7
+
+      - name: Sideload IPA missing
+        if: steps.ipa.outcome == 'failure'
+        run: |
+          if [ "$KIND" = release ]; then
+            echo "::error::The unsigned IPA could not be packaged (see 'Unsigned IPA for sideloading'); the $TAG release has no iPhone files."; exit 1
+          fi
+          echo "::warning::The unsigned IPA could not be packaged (see 'Unsigned IPA for sideloading'); TestFlight is unaffected, nothing was published for sideloading."
+
+      - name: Keep the logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-release-logs
+          path: |
+            ${{ runner.temp }}/archive.log
+            ${{ runner.temp }}/export.log
+          if-no-files-found: ignore
+          retention-days: 5
+
+      - name: Clean up keychain and key
+        if: always()
+        run: |
+          # Fixed paths: the steps that set them may have failed before exporting anything.
+          KEYCHAIN="$RUNNER_TEMP/openspot-ios.keychain-db"
+          if [ -f "$KEYCHAIN" ]; then security delete-keychain "$KEYCHAIN" || true; fi
+          rm -rf "$RUNNER_TEMP/keys" "$RUNNER_TEMP/ExportOptions.plist"
+          echo "keychain and key file removed"

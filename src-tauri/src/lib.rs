@@ -898,7 +898,7 @@ pub fn run() {
                     use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
                     app.dialog()
                         .message(
-                            "OpenSpot is the new name for this app. Quit the old app, then open OpenSpot again: \
+                            "Close the other OpenSpot/Encore instance first, then open OpenSpot again: \
                              your library, likes, downloads and settings move over.",
                         )
                         .title("Quit Encore first")
@@ -911,10 +911,10 @@ pub fn run() {
             std::fs::create_dir_all(&data_dir).ok();
             init_logging(&data_dir);
             for m in &moved.moved {
-                tracing::info!(from = %m.from.display(), to = %m.to.display(), "rename: moved app folder");
+                tracing::info!(from = %m.from.display(), to = %m.to.display(), "migrated app folder");
             }
             for (from, e) in &moved.failed {
-                tracing::warn!(from = %from.display(), error = %e, "rename: could not move app folder");
+                tracing::warn!(from = %from.display(), error = %e, "could not migrate app folder");
             }
 
             let db = match encore_core::boot::open_db(&data_dir) {
@@ -923,7 +923,7 @@ pub fn run() {
             };
             if let Some(m) = moved.moved.iter().find(|m| m.to == data_dir) {
                 let n = migrate::rewrite_paths(&db, &m.from, &m.to);
-                tracing::info!(values = n, "rename: stored paths now point at the moved data folder");
+                tracing::info!(values = n, "stored paths now point at the migrated data folder");
             }
             // `LIMUSIC_PROXY` or the stored setting, applied to the shared HTTP client.
             let proxy = encore_core::boot::resolve_proxy(&db);

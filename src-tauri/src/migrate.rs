@@ -1,4 +1,7 @@
-//! The rename from the working name Encore to OpenSpot changed the bundle id from
+//! Moves app data from older bundle-id folders into the current OpenSpot folder.
+//!
+//! Encore used pp.encore.desktop; older OpenSpot builds used pp.openspot.desktop.
+//! If data exists under an old id and not yet under the new one, it is moved over:
 //! `app.encore.desktop` to `app.openspot.desktop`, and every per-app folder macOS and Tauri hand
 //! out is named after the bundle id. So at launch, before anything opens a file in them, each
 //! folder that exists under the old id and not yet under the new one is moved over:

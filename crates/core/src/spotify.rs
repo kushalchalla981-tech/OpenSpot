@@ -942,6 +942,82 @@ fn parse_profile(html: &str, user: &str) -> Result<Profile, String> {
     })
 }
 
+async fn anon_token() -> Option<String> {
+    // Any public embed yields an anonymous access token (the same one pathfinder uses).
+    let html = get_text("https://open.spotify.com/embed/playlist/37i9dQZF1DX4UtSsGT1Sbe")
+        .await
+        .ok()?;
+    parse_embed(&html).ok()?.token
+}
+
+async fn user_playlists_page(token: &str, user: &str, offset: usize) -> Option<Value> {
+    let url = format!(
+        "https://api.spotify.com/v1/users/{}/playlists?limit=50&offset={offset}",
+        urlencoding::encode(user)
+    );
+    let resp = http::client()
+        .get(&url)
+        .bearer_auth(token)
+        .timeout(Duration::from_secs(20))
+        .send()
+        .await
+        .ok()?;
+    if !resp.status().is_success() {
+        return None;
+    }
+    resp.json().await.ok()
+}
+
+async fn read_profile_playlists_all(
+    user: &str,
+    first: Vec<ProfilePlaylist>,
+    total: usize,
+) -> Vec<ProfilePlaylist> {
+    if first.len() >= total {
+        return first;
+    }
+    let Some(token) = anon_token().await else {
+        return first;
+    };
+    let mut out = first;
+    let mut offset = out.len();
+    while offset < total {
+        let Some(page) = user_playlists_page(&token, user, offset).await else {
+            break;
+        };
+        let items = page
+            .get("items")
+            .and_then(Value::as_array)
+            .map(Vec::as_slice)
+            .unwrap_or_default();
+        let got = items.len();
+        for item in items {
+            let Some(item) = item.as_object() else { continue; };
+            let v = Value::Object(item.clone());
+            let Some(id) = str_at(&v, "id") else { continue; };
+            if out.iter().any(|p| p.id == id) {
+                continue;
+            }
+            let name = str_at(&v, "name").unwrap_or(id).to_owned();
+            let cover = v
+                .get("images")
+                .and_then(Value::as_array)
+                .and_then(|imgs| imgs.iter().filter_map(|x| str_at(x, "url")).next())
+                .map(str::to_owned);
+            out.push(ProfilePlaylist { id: id.to_owned(), name, cover });
+        }
+        let total_now = page.get("total").and_then(Value::as_u64).map(|n| n as usize).unwrap_or(total);
+        if got == 0 || out.len() >= total_now {
+            break;
+        }
+        offset += got;
+        if offset < total_now {
+            tokio::time::sleep(Duration::from_millis(120)).await;
+        }
+    }
+    out
+}
+
 /// A user's public playlists, off their profile page.
 pub async fn read_profile(user: &str) -> Result<Profile, String> {
     // Asked as what this is, an app, not as a desktop browser: Spotify renders the profile (and
@@ -960,7 +1036,14 @@ pub async fn read_profile(user: &str) -> Result<Profile, String> {
     }
     let html =
         resp.error_for_status().map_err(|e| e.to_string())?.text().await.map_err(|e| e.to_string())?;
-    let profile = parse_profile(&html, user)?;
+    let mut profile = parse_profile(&html, user)?;
+    if profile.playlists.is_empty() && profile.total == 0 {
+        return Err("no_public_playlists".into());
+    }
+    if profile.playlists.len() < profile.total {
+        let total = profile.total;
+        profile.playlists = read_profile_playlists_all(user, profile.playlists, total).await;
+    }
     if profile.playlists.is_empty() {
         return Err("no_public_playlists".into());
     }

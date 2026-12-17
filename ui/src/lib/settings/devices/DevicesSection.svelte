@@ -10,7 +10,7 @@
 	import Pill from '$lib/kit/Pill.svelte';
 	import { toast } from '$lib/kit/toast';
 	import { confirmDialog } from '$lib/kit/confirm.svelte';
-	import { devices, openPairing } from '$lib/devices.svelte';
+	import { devices, isAndroid, openPairing } from '$lib/devices.svelte';
 	import { W, statusView, unlinkTitle } from '$lib/devices';
 	import DevicesIcon from 'phosphor-svelte/lib/DevicesIcon';
 	import DeviceMobileIcon from 'phosphor-svelte/lib/DeviceMobileIcon';
@@ -48,6 +48,7 @@
 	}
 </script>
 
+{#if !isAndroid}
 <section data-settings-section>
 	<h2 id="devices" class="mt-6 mb-1 scroll-mt-4 text-base font-bold text-text-base">{W.section}</h2>
 	<div data-settings-row class="py-1" data-testid="devices-status">
@@ -97,3 +98,4 @@
 		</div>
 	</div>
 </section>
+{/if}

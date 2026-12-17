@@ -544,7 +544,7 @@
 				<!-- Pressing on the overlay (its scrollbar, a heading) keeps the field focused, so only a
 				     click outside closes it. -->
 				<div
-					class="absolute top-[calc(100%+8px)] right-0 left-0 z-[1060] max-h-[min(70vh,640px)] overflow-y-auto overscroll-contain rounded-lg bg-bg-elevated-highlight p-2 shadow-menu"
+					class="menu-surface absolute top-[calc(100%+8px)] right-0 left-0 z-[1060] max-h-[min(70vh,640px)] overflow-y-auto overscroll-contain p-2"
 					role="listbox"
 					id="search-listbox"
 					tabindex="-1"

@@ -2,6 +2,8 @@
 // telling the core to speed up or slow down, the linking dialog's open state, and the two
 // one-time nudges (the first-run screen and Home's hint). Words and rules: devices.ts.
 import { browser } from '$app/environment';
+
+export const isAndroid = browser && /Android/i.test(navigator.userAgent);
 import * as api from './api';
 import type { SyncStatus } from './api';
 import { hintDue } from './devices';
@@ -54,6 +56,7 @@ export async function refreshDevices() {
 
 /** Open the linking dialog: at a step, or joining with a QR link (`openspot://pair?…`). */
 export function openPairing(opts: { step?: PairStep; qr?: string } = {}) {
+	if (isAndroid) return;
 	devices.pair = {
 		open: true,
 		step: opts.qr ? 'enter' : (opts.step ?? 'intro'),
@@ -65,7 +68,7 @@ export function openPairing(opts: { step?: PairStep; qr?: string } = {}) {
 
 /** The import step finished (or was skipped): the linking screen comes next, once. */
 export function offerWelcome() {
-	if (memo().welcomeShown || linked()) return;
+	if (isAndroid || memo().welcomeShown || linked()) return;
 	devices.welcomeQueued = true;
 }
 export function welcomeShown() {

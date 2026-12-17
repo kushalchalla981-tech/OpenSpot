@@ -51,6 +51,7 @@
 	import DevicesSection from '$lib/settings/devices/DevicesSection.svelte';
 	import Switch from '$lib/settings/Switch.svelte';
 	import Select from '$lib/settings/Select.svelte';
+import { zoom, setZoom, LEVELS as ZOOM_LEVELS } from '$lib/zoom.svelte';
 	import { setPref, uiPrefs } from '$lib/settings/prefs.svelte';
 	import {
 		exportLibrary,
@@ -594,6 +595,20 @@
 		<!-- Display -->
 		<section data-settings-section>
 			{@render section('display', 'Display')}
+			<Row
+				label="Interface scale"
+				hint="Scales everything in the window. Ctrl + mouse wheel and Ctrl +/- also work. The setting is remembered between launches."
+			>
+				{#snippet control()}
+					<Select
+						value={String(zoom.level)}
+						label="Interface scale"
+						width={170}
+						options={ZOOM_LEVELS.map((l) => ({ value: String(l), label: l === 1 ? '100% (Default)' : `${Math.round(l * 100)}%` }))}
+						onchange={(v) => setZoom(Number(v))}
+					/>
+				{/snippet}
+			</Row>
 			<Row label="Show the now-playing panel on click of play">
 				{#snippet control()}
 					<Switch label="Show Now Playing view on play" checked={uiPrefs.nowPlayingOnPlay} onchange={(v) => setPref('nowPlayingOnPlay', v)} />

@@ -8,27 +8,34 @@ import { auth, startSignIn } from '$lib/player.svelte';
 import { lib } from '$lib/library.svelte';
 import { openMenu, type MenuEntry, type MenuTarget } from '$lib/kit/menus';
 import { goSettings, importFromSpotify, togglePrivateSession } from './actions';
-import { linked, openPairing } from '$lib/devices.svelte';
+import { isAndroid, linked, openPairing } from '$lib/devices.svelte';
 import { W } from '$lib/devices';
 
 export function profileMenuEntries(): MenuEntry[] {
 	const account = auth.account;
-	return [
-		{ type: 'heading', label: account?.signedIn && account.name ? `OpenSpot · ${account.name}` : 'OpenSpot · Local profile' },
+	const entries: MenuEntry[] = [
+		{ type: 'heading', label: account?.signedIn && account.name ? `OpenSpot \u00b7 ${account.name}` : 'OpenSpot \u00b7 Local profile' },
 		{ label: 'Listening stats', onSelect: () => goto('/stats') },
 		{ label: 'Recently played', onSelect: () => goto('/history') },
-		{ label: 'Import from Spotify', onSelect: importFromSpotify },
-		// Device sync: link the iPhone, or (linked) see it in Settings › Devices.
-		linked() ? { label: W.menuLinked, onSelect: () => goSettings('devices') } : { label: W.menuLink, onSelect: () => openPairing() },
+		{ label: 'Import from Spotify', onSelect: importFromSpotify }
+	];
+	// Device sync (iPhone linking) is desktop-only.
+	if (!isAndroid) {
+		entries.push(
+			linked() ? { label: W.menuLinked, onSelect: () => goSettings('devices') } : { label: W.menuLink, onSelect: () => openPairing() }
+		);
+	}
+	entries.push(
 		{ label: 'Private session', checked: lib.privateSession.enabled, onSelect: togglePrivateSession },
-		{ label: 'Settings', hint: combo('⌘,'), onSelect: () => goSettings() },
+		{ label: 'Settings', hint: combo('\u2318,'), onSelect: () => goSettings() },
 		{ type: 'separator' },
 		account?.signedIn
 			? { label: 'Sign out of YouTube Music', onSelect: () => api.signOut() }
 			: { label: 'Sign in to YouTube Music', onSelect: () => startSignIn() }
-	];
+	);
+	return entries;
 }
 
-export function openProfileMenu(target: MenuTarget) {
+export function openProfileMenurget: MenuTarget) {
 	openMenu(target, profileMenuEntries(), { width: 240, align: 'end' });
 }

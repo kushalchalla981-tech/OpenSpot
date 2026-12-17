@@ -1,4 +1,5 @@
 import { getCurrentWebview } from '@tauri-apps/api/webview';
+import { isTauri } from '@tauri-apps/api/core';
 
 // Tauri's `zoomHotkeysEnabled` polyfill caps zoom-in at 1000%, which shreds the layout long before
 // it gets there (fixed chrome overlaps, the player bar eats the page). Same hotkeys, our own
@@ -20,9 +21,20 @@ export const zoom = $state({ level: 1 });
 export function setZoom(level: number) {
 	zoom.level = level;
 	localStorage.setItem(KEY, String(level));
-	getCurrentWebview()
-		.setZoom(level)
-		.catch(() => {});
+	// Prefer native webview zoom (desktop). Fall back to CSS zoom for Android/web where
+	// webview.setZoom() may be unavailable.
+	try {
+		getCurrentWebview()
+			.setZoom(level)
+			.then(() => {
+				document.documentElement.style.removeProperty('zoom');
+			})
+			.catch(() => {
+				document.documentElement.style.zoom = String(level);
+			});
+	} catch {
+		document.documentElement.style.zoom = String(level);
+	}
 }
 
 /** Nearest index, so a level stored by an older build still steps somewhere sensible. */
@@ -42,6 +54,33 @@ function step(by: number) {
 export function initZoom() {
 	const stored = Number(localStorage.getItem(KEY));
 	setZoom(LEVELS.includes(stored) ? stored : 1);
+
+	const typing = (t: EventTarget | null) =>
+		t instanceof Element &&
+		!!t.closest('input,textarea,select,[contenteditable="true"]') &&
+		!(t instanceof HTMLInputElement && t.type === 'range');
+	const isMac =
+		/Mac|iPhone|iPad/.test(navigator.platform) ||
+		((navigator as unknown as { userAgentData?: { platform?: string } }).userAgentData?.platform === 'macOS');
+	// macOS native menu already owns Cmd+=/-/0; handling them again would double-step.
+	const nativeMenu = isTauri() && isMac;
+
+	const onKeyZoom = (e: KeyboardEvent) => {
+		if (nativeMenu || typing(e.target) || e.defaultPrevented) return;
+		if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+		const k = e.key;
+		if (k === '=' || k === '+' || k === 'Add') {
+			e.preventDefault();
+			step(1);
+		} else if (k === '-' || k === '_' || k === 'Subtract') {
+			e.preventDefault();
+			step(-1);
+		} else if (k === '0') {
+			e.preventDefault();
+			setZoom(1);
+		}
+	};
+
 	// The zoom wheel handler has to be non-passive, because `preventDefault` is what stops the
 	// webview doing its own ctrl+wheel zoom on top of ours. A non-passive `wheel` listener on the
 	// window tells Chromium (so WebView2, so Windows) that *any* wheel event might be cancelled,
@@ -63,7 +102,7 @@ export function initZoom() {
 	};
 	// `e.ctrlKey`, not `e.key === 'Control'`: Ctrl can already be held when the window takes focus,
 	// and then the first key event we see is some other key.
-	const track = (e: KeyboardEvent) => bindWheel(e.ctrlKey);
+	const track = (e: KeyboardEvent) => bindWheel(e.ctrlKey || e.metaKey);
 	const release = () => bindWheel(false);
 	// A macOS trackpad pinch arrives as ctrl+wheel with no key event at all, so arm off the wheel as
 	// well. Passive, so this one costs the compositor nothing; it means a pinch loses its first
@@ -71,11 +110,13 @@ export function initZoom() {
 	const arm = (e: WheelEvent) => {
 		if (e.ctrlKey) bindWheel(true);
 	};
+	window.addEventListener('keydown', onKeyZoom);
 	window.addEventListener('keydown', track);
 	window.addEventListener('keyup', track);
 	window.addEventListener('blur', release);
 	window.addEventListener('wheel', arm, { passive: true });
 	return () => {
+		window.removeEventListener('keydown', onKeyZoom);
 		window.removeEventListener('keydown', track);
 		window.removeEventListener('keyup', track);
 		window.removeEventListener('blur', release);

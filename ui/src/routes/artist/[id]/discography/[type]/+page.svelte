@@ -132,12 +132,12 @@
 	<div
 		class="sticky top-0 z-10 flex h-16 items-center gap-4 bg-bg-base px-[var(--content-spacing)]"
 	>
-		<h1 class="min-w-0 flex-1 truncate font-title text-2xl font-bold text-white">
+		<h1 class="min-w-0 flex-1 truncate font-title text-2xl font-bold text-text-base">
 			<a href={`/artist/${encodeURIComponent(id)}`} class="hover:underline">{name || ' '}</a>
 		</h1>
 		<button
 			type="button"
-			class="flex h-8 items-center gap-2 rounded-sm px-2 text-sm text-white/70 transition-transform duration-50 hover:scale-[1.04] hover:text-white"
+			class="flex h-8 items-center gap-2 rounded-sm px-2 text-sm text-text-base/70 transition-transform duration-50 hover:scale-[1.04] hover:text-text-base"
 			aria-haspopup="menu"
 			aria-label={`Filter: ${FILTER_LABEL[type]}`}
 			onclick={openFilter}
@@ -147,7 +147,7 @@
 		</button>
 		<button
 			type="button"
-			class="flex h-8 items-center gap-2 rounded-sm px-2 text-sm text-white/70 transition-transform duration-50 hover:scale-[1.04] hover:text-white"
+			class="flex h-8 items-center gap-2 rounded-sm px-2 text-sm text-text-base/70 transition-transform duration-50 hover:scale-[1.04] hover:text-text-base"
 			aria-haspopup="menu"
 			aria-label={`Sort by ${sortKey === 'date' ? 'release date' : 'name'}, view as ${grid ? 'grid' : 'list'}`}
 			onclick={openView}

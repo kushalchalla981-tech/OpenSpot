@@ -60,7 +60,7 @@
 	aria-label="{label}, {current}"
 	aria-haspopup="menu"
 	{disabled}
-	class="inline-flex h-8 max-w-full items-center justify-between gap-3 rounded-sm bg-bg-highlight pr-3 pl-3 text-sm text-text-subdued transition-colors hover:bg-bg-elevated-highlight hover:text-white data-[menu-open]:text-white disabled:pointer-events-none disabled:opacity-40 data-[menu-open]:bg-bg-elevated-highlight"
+	class="inline-flex h-8 max-w-full items-center justify-between gap-3 rounded-sm bg-bg-highlight pr-3 pl-3 text-sm text-text-subdued transition-colors hover:bg-bg-elevated-highlight hover:text-text-base data-[menu-open]:text-text-base disabled:pointer-events-none disabled:opacity-40 data-[menu-open]:bg-bg-elevated-highlight"
 	style={width ? `width:${width}px` : undefined}
 	onclick={open}
 >

@@ -88,7 +88,7 @@
 					<button
 						type="button"
 						aria-label={current && !paused ? `Pause ${song.title}` : `Play ${song.title}`}
-						class="absolute inset-0 grid place-items-center bg-black/50 text-white opacity-0 group-hover/qr:opacity-100 focus-visible:opacity-100"
+						class="absolute inset-0 grid place-items-center bg-bg-app/70 text-text-base opacity-0 group-hover/qr:opacity-100 focus-visible:opacity-100"
 						onclick={(e) => {
 							e.stopPropagation();
 							onplay?.();
@@ -100,11 +100,11 @@
 			</div>
 			<div class="min-w-0 flex-1 {inert ? 'opacity-40' : ''}">
 				<div class="flex items-center gap-2">
-					<span class="truncate text-base leading-[22px] {current ? 'text-accent-text' : 'text-white'}">
+					<span class="truncate text-base leading-[22px] {current ? 'text-accent-text' : 'text-text-base'}">
 						{song.title}
 					</span>
 				</div>
-				<div class="flex min-w-0 items-center gap-1 text-sm {selected ? 'text-white' : 'text-text-subdued'} group-hover/qr:text-white">
+				<div class="flex min-w-0 items-center gap-1 text-sm {selected ? 'text-text-base' : 'text-text-subdued'} group-hover/qr:text-text-base">
 					{#if song.explicit}<ExplicitBadge />{/if}
 					{#if showsVideoLabel(song, current)}
 						<Icon icon={MonitorPlayIcon} size={14} class="shrink-0" />
@@ -119,7 +119,7 @@
 							{#if a.id}
 								<a
 									href={artistHref(a.id)}
-									class="hover:text-white hover:underline"
+									class="hover:text-text-base hover:underline"
 									onclick={(e) => e.stopPropagation()}>{a.name}</a
 								>
 							{:else}{a.name}{/if}
@@ -131,7 +131,7 @@
 			<button
 				type="button"
 				aria-label="More options for {song.title}"
-				class="grid size-8 shrink-0 place-items-center rounded-full text-text-subdued opacity-0 group-hover/qr:opacity-100 hover:text-white focus-visible:opacity-100"
+				class="grid size-8 shrink-0 place-items-center rounded-full text-text-subdued opacity-0 group-hover/qr:opacity-100 hover:text-text-base focus-visible:opacity-100"
 				onclick={(e) => {
 					e.stopPropagation();
 					onmenu?.(e);

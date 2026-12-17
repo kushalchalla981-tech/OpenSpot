@@ -82,7 +82,7 @@
 			autocomplete={i === 0 ? 'one-time-code' : 'off'}
 			maxlength="6"
 			aria-label="Digit {i + 1}"
-			class="h-16 w-12 rounded-lg border-2 bg-bg-elevated-highlight text-center text-[28px] font-bold text-white caret-accent outline-none transition-colors
+			class="h-16 w-12 rounded-lg border-2 bg-bg-elevated-highlight text-center text-[28px] font-bold text-text-base caret-accent outline-none transition-colors
 				{invalid ? 'border-text-negative' : b ? 'border-white/40' : 'border-transparent'} focus:border-accent disabled:opacity-60"
 			oninput={(e) => oninput(i, e)}
 			onkeydown={(e) => onkeydown(i, e)}

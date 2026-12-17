@@ -67,7 +67,7 @@
 <section class="mt-6 border-t border-border-subtle pt-6">
 	<div class="flex items-start justify-between gap-4">
 		<div class="min-w-0 flex-1">
-			<h2 class="text-xl font-bold text-white">Let's find something for your playlist</h2>
+			<h2 class="text-xl font-bold text-text-base">Let's find something for your playlist</h2>
 			<label
 				class="mt-4 flex h-10 w-full max-w-[364px] items-center gap-2 rounded-sm bg-bg-tinted px-3 text-text-subdued focus-within:bg-bg-elevated-highlight"
 			>
@@ -77,11 +77,11 @@
 					bind:value={query}
 					type="text"
 					placeholder="Search for songs or episodes"
-					class="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-text-subdued"
+					class="min-w-0 flex-1 bg-transparent text-sm text-text-base outline-none placeholder:text-text-subdued"
 					onkeydown={(e) => e.key === 'Escape' && (query ? (query = '') : onClose?.())}
 				/>
 				{#if query}
-					<button type="button" aria-label="Clear search" class="text-text-subdued hover:text-white" onclick={() => (query = '')}>
+					<button type="button" aria-label="Clear search" class="text-text-subdued hover:text-text-base" onclick={() => (query = '')}>
 						<Icon icon={XIcon} size={16} />
 					</button>
 				{/if}
@@ -97,7 +97,7 @@
 		{:else if failed}
 			<p class="py-4 text-sm text-text-subdued">Something went wrong. Try again.</p>
 		{:else if query.trim() && !results.length && !loading}
-			<p class="py-4 text-base font-bold text-white">No results found for "{query.trim()}"</p>
+			<p class="py-4 text-base font-bold text-text-base">No results found for "{query.trim()}"</p>
 		{:else}
 			<div role="grid" aria-label="Search results">
 				{#each results as s (s.video_id)}

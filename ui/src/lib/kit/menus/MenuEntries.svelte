@@ -19,7 +19,7 @@
 	let { entries }: { entries: MenuEntry[] } = $props();
 
 	const ITEM =
-		'flex h-10 w-full cursor-default items-center gap-3 rounded-[2px] py-2 pr-2 pl-3 text-left text-sm text-white/90 outline-none select-none data-highlighted:bg-white/10 data-highlighted:text-white data-disabled:pointer-events-none data-disabled:opacity-30 data-[state=open]:bg-white/10';
+		'flex h-10 w-full cursor-default items-center gap-3 rounded-[2px] py-2 pr-2 pl-3 text-left text-sm text-text-base/90 outline-none select-none data-highlighted:bg-white/10 data-highlighted:text-text-base data-disabled:pointer-events-none data-disabled:opacity-30 data-[state=open]:bg-white/10';
 	const SUB = 'menu-surface min-w-[160px] max-w-[350px]';
 
 	// a11y: Esc in a submenu closes just that level and puts focus back on its trigger (menus.md:
@@ -41,7 +41,7 @@
 	{#if e.type === 'separator'}
 		<DropdownMenu.Separator class="mx-0 my-1 h-px bg-white/10" />
 	{:else if e.type === 'heading'}
-		<div role="presentation" class="py-3 pr-2 pl-3 text-xs font-bold text-white/70">{e.label}</div>
+		<div role="presentation" class="py-3 pr-2 pl-3 text-xs font-bold text-text-base/70">{e.label}</div>
 	{:else if e.type === 'custom'}
 		<!-- a11y: custom rows (e.g. the view-as buttons) sit in a group so the menu only owns
 		     menu-allowed children. -->
@@ -99,7 +99,7 @@
 		>
 			{#if e.icon}<Icon icon={e.icon} size={16} />{/if}
 			<span class="min-w-0 flex-1 truncate">{e.label}</span>
-			{#if e.hint}<span class="text-xs text-white/50">{e.hint}</span>{/if}
+			{#if e.hint}<span class="text-xs text-text-base/50">{e.hint}</span>{/if}
 			{#if e.checked}<Icon icon={CheckIcon} size={16} class="text-accent" />{/if}
 		</DropdownMenu.CheckboxItem>
 	{:else}
@@ -113,7 +113,7 @@
 		>
 			{#if e.icon}<Icon icon={e.icon} size={16} />{/if}
 			<span class="min-w-0 flex-1 truncate">{e.label}</span>
-			{#if e.hint}<span class="text-xs text-white/50">{e.hint}</span>{/if}
+			{#if e.hint}<span class="text-xs text-text-base/50">{e.hint}</span>{/if}
 			{#if e.checked}<Icon icon={CheckIcon} size={16} class="text-accent" />{/if}
 		</DropdownMenu.Item>
 	{/if}

@@ -199,12 +199,12 @@
 
 <div class="relative isolate min-h-full pb-10" {@attach watchScroll}>
 	<h1 class="visually-hidden">Home</h1>
-	<!-- 1. Header colour wash: tint + gradient to #121212 + noise. -->
+	<!-- 1. Header colour wash: solid tint + noise (no gradients). -->
 	<div
 		class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[256px] rounded-t-lg transition-[background-color] duration-1000 ease-productive"
 		style="background-color:{tint}"
 	>
-		<div class="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,.6)_0%,#121212_100%)]"></div>
+		<div class="absolute inset-0 bg-bg-app/70"></div>
 		<div class="noise absolute inset-0"></div>
 	</div>
 
@@ -214,7 +214,7 @@
 			class="absolute inset-0 transition-opacity duration-200 {stuck ? 'opacity-100' : 'opacity-0'}"
 			style="background-color:{tint}"
 		>
-			<div class="absolute inset-0 bg-black/60"></div>
+			<div class="absolute inset-0 bg-bg-app/70"></div>
 		</div>
 		<div class="relative flex h-12 items-center gap-2 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Filter Home">
 			<!-- Every chip always shows; the picked one is filled, picking it again (or All) is All. -->
@@ -281,7 +281,7 @@
 		{:else}
 			{#if notice}
 				<div class="flex flex-col gap-1" data-testid="home-offline">
-					<h2 class="font-title text-base font-bold text-white">{notice.title}</h2>
+					<h2 class="font-title text-base font-bold text-text-base">{notice.title}</h2>
 					{#if notice.subtitle}<p class="text-sm text-text-subdued">{notice.subtitle}</p>{/if}
 				</div>
 			{/if}
@@ -333,7 +333,7 @@
 
 			{#if !feed.length && !shortcuts.length && !notice}
 				<div class="flex flex-col items-center gap-4 py-16 text-center">
-					<h2 class="font-title text-xl font-bold text-white">Nothing here yet</h2>
+					<h2 class="font-title text-xl font-bold text-text-base">Nothing here yet</h2>
 					<p class="max-w-[400px] text-base text-text-subdued">
 						Play something and Home fills up with your mixes, recents and new releases.
 					</p>

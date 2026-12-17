@@ -111,7 +111,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
 <div
-	class="group relative flex min-w-0 cursor-pointer flex-col gap-2 rounded-md p-3 transition-colors duration-200 ease-productive hover:bg-bg-highlight active:bg-black {className}"
+	class="group relative flex min-w-0 cursor-pointer flex-col gap-2 rounded-md p-3 transition-colors duration-200 ease-productive hover:bg-bg-highlight active:bg-bg-press {className}"
 	onclick={activate}
 	oncontextmenu={oncontextmenu
 		? (e) => {
@@ -165,7 +165,7 @@
 			<a
 				{href}
 				data-card-primary
-				class="line-clamp-2 text-base leading-[22px] text-white hover:underline"
+				class="line-clamp-2 text-[15px] font-medium leading-[22px] text-text-base hover:underline"
 				title={title}>{title}</a
 			>
 		{:else if onclick}
@@ -173,12 +173,12 @@
 			<button
 				type="button"
 				data-card-primary
-				class="line-clamp-2 text-left text-base leading-[22px] text-white hover:underline"
+				class="line-clamp-2 text-left text-[15px] font-medium leading-[22px] text-text-base hover:underline"
 				title={title}
 				onclick={(e) => onclick?.(e)}>{title}</button
 			>
 		{:else}
-			<span class="line-clamp-2 text-base leading-[22px] text-white" title={title}>{title}</span>
+			<span class="line-clamp-2 text-[15px] font-medium leading-[22px] text-text-base" title={title}>{title}</span>
 		{/if}
 		{#if subtitleSnippet}
 			<div class="mt-0.5 line-clamp-2 text-sm leading-[19px] text-text-subdued">

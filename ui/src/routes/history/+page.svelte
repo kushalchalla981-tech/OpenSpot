@@ -121,7 +121,7 @@
 
 <!-- Spotify's "Recently played" page (measured): heading at y 138, the first card row at 208. -->
 <div class="flex flex-col gap-10 px-[var(--content-spacing)] pt-[74px] pb-10">
-	<h1 class="-mb-[9px] font-title text-2xl leading-normal font-bold text-white">Recently played</h1>
+	<h1 class="-mb-[9px] font-title text-2xl leading-normal font-bold text-text-base">Recently played</h1>
 
 	{#if loading}
 		<div class="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4"><Skeleton variant="card" count={6} /></div>
@@ -157,17 +157,17 @@
 					{/snippet}
 				</CardRow>
 				{#if contexts.length > 12 && !showAllCards}
-					<button type="button" class="self-start text-sm font-bold text-text-subdued hover:text-white hover:underline" onclick={() => (showAllCards = true)}>Show all</button>
+					<button type="button" class="self-start text-sm font-bold text-text-subdued hover:text-text-base hover:underline" onclick={() => (showAllCards = true)}>Show all</button>
 				{/if}
 			</section>
 		{/if}
 
 		{#if groups.length}
 			<section class="flex flex-col gap-6">
-				<h2 class="font-title text-xl font-bold text-white">Songs</h2>
+				<h2 class="font-title text-xl font-bold text-text-base">Songs</h2>
 				{#each groups as g (g.label)}
 					<div>
-						<h3 class="mb-2 text-base font-bold text-white">{g.label}</h3>
+						<h3 class="mb-2 text-base font-bold text-text-base">{g.label}</h3>
 						<TrackTable
 							tracks={g.songs}
 							variant="queue"

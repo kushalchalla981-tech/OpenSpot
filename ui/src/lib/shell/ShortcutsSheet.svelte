@@ -88,24 +88,24 @@
 >
 	<div class="sticky top-0 z-[1] border-b border-white/10 bg-bg-elevated px-6 pt-6 pb-4">
 		<div class="flex items-center justify-between gap-4">
-			<Dialog.Title class="font-title text-xl font-bold text-white">Keyboard shortcuts</Dialog.Title>
+			<Dialog.Title class="font-title text-xl font-bold text-text-base">Keyboard shortcuts</Dialog.Title>
 			<Dialog.Close
-				class="-mr-2 grid size-8 shrink-0 place-items-center rounded-full text-text-subdued transition-[color,transform] duration-100 hover:scale-[1.04] hover:text-white"
+				class="-mr-2 grid size-8 shrink-0 place-items-center rounded-full text-text-subdued transition-[color,transform] duration-100 hover:scale-[1.04] hover:text-text-base"
 				aria-label="Close"
 			>
 				<Icon icon={XIcon} size={18} />
 			</Dialog.Close>
 		</div>
-		<p class="mt-2 flex flex-wrap items-center gap-1 text-sm text-white">
+		<p class="mt-2 flex flex-wrap items-center gap-1 text-sm text-text-base">
 			Press <kbd class="key">{keyCap('⌘')}</kbd><kbd class="key">/</kbd> or <kbd class="key">?</kbd> to toggle this modal.
 		</p>
 	</div>
 	<div class="px-6 pb-6">
 		{#each SECTIONS as [name, rows] (name)}
-			<h3 class="mt-6 mb-2 font-title text-lg font-bold text-white">{name}</h3>
+			<h3 class="mt-6 mb-2 font-title text-lg font-bold text-text-base">{name}</h3>
 			{#each rows as [label, keys] (label)}
 				<div class="flex min-h-10 items-center justify-between gap-4">
-					<span class="text-sm text-white">{label}</span>
+					<span class="text-sm text-text-base">{label}</span>
 					<span class="flex gap-1">{#each keys as k, i (i)}<kbd class="key">{k === '⇧' ? 'Shift' : keyCap(k)}</kbd>{/each}</span>
 				</div>
 			{/each}
@@ -127,7 +127,7 @@
 		line-height: 20px;
 		color: #fff;
 		box-shadow:
-			0 1px 0 #121212,
+			0 1px 0 var(--color-bg-base),
 			inset 0 0 0 1px #7c7c7c;
 	}
 </style>

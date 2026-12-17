@@ -117,7 +117,7 @@
 	details={local.songs.length ? `${local.songs.length} song${local.songs.length === 1 ? '' : 's'}, ${totalText}` : null}
 >
 	{#snippet imageSnippet()}
-		<div class="grid size-full place-items-center bg-[linear-gradient(135deg,#535353,#1f1f1f)] text-white">
+		<div class="grid size-full place-items-center bg-bg-elevated-highlight text-text-base">
 			<Icon icon={FolderSimpleIcon} size={80} fill />
 		</div>
 	{/snippet}
@@ -144,7 +144,7 @@
 							bind:this={searchEl}
 							bind:value={query}
 							placeholder="Search in Local Files"
-							class="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-text-subdued"
+							class="min-w-0 flex-1 bg-transparent text-sm text-text-base outline-none placeholder:text-text-subdued"
 							onblur={() => (searching = false)}
 							onkeydown={(e) => e.key === 'Escape' && ((query = ''), searchEl?.blur())}
 						/>
@@ -152,7 +152,7 @@
 				{:else}
 					<button
 						type="button"
-						class="grid size-8 place-items-center rounded-full text-text-subdued hover:text-white"
+						class="grid size-8 place-items-center rounded-full text-text-subdued hover:text-text-base"
 						aria-label="Search in Local Files"
 						onclick={async () => {
 							searching = true;

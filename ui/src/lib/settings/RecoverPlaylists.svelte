@@ -60,7 +60,7 @@
 								<div class="size-10 shrink-0 rounded-sm bg-bg-tinted"></div>
 							{/if}
 							<div class="min-w-0 flex-1">
-								<div class="truncate text-sm text-white">{p.name}</div>
+								<div class="truncate text-sm text-text-base">{p.name}</div>
 								<div class="truncate text-xs text-text-subdued">
 									{p.count} song{p.count === 1 ? '' : 's'} • {daysLeft(p)} day{daysLeft(p) === 1 ? '' : 's'} left
 								</div>

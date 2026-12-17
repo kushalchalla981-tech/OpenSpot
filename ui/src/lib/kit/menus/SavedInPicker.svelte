@@ -80,12 +80,12 @@
 		type="button"
 		role="menuitemcheckbox"
 		aria-checked={on}
-		class="flex h-12 w-full items-center gap-3 rounded-sm px-2 text-left text-sm text-white hover:bg-bg-tinted focus-visible:bg-bg-tinted focus-visible:outline-none"
+		class="flex h-12 w-full items-center gap-3 rounded-sm px-2 text-left text-sm text-text-base hover:bg-bg-tinted focus-visible:bg-bg-tinted focus-visible:outline-none"
 		onclick={() => flip(id)}
 	>
 		<span class="grid size-8 shrink-0 place-items-center overflow-hidden rounded-sm bg-bg-elevated-highlight text-text-subdued">
 			{#if liked}
-				<span class="grid size-full place-items-center bg-[linear-gradient(135deg,#ff2d7a,#6a1b9a)] text-white"><Icon icon={HeartIcon} size={14} fill /></span>
+				<span class="grid size-full place-items-center bg-bg-elevated-highlight text-text-base"><Icon icon={HeartIcon} size={14} fill /></span>
 			{:else if image && !failedArt[image]}
 				<img
 					src={thumb(image, 64)}
@@ -110,17 +110,17 @@
 
 <div class="w-[330px] p-1" role="group" aria-label="Saved in">
 	<div class="relative pb-1">
-		<Icon icon={MagnifyingGlassIcon} size={16} class="pointer-events-none absolute top-4 left-2 -translate-y-1/2 text-white/70" />
+		<Icon icon={MagnifyingGlassIcon} size={16} class="pointer-events-none absolute top-4 left-2 -translate-y-1/2 text-text-base/70" />
 		<input
 			bind:value={q}
 			placeholder="Find a playlist"
-			class="h-8 w-full rounded-sm bg-white/10 py-2 pr-2 pl-8 text-sm text-white outline-none placeholder:text-white/60 focus:bg-white/15"
+			class="h-8 w-full rounded-sm bg-white/10 py-2 pr-2 pl-8 text-sm text-text-base outline-none placeholder:text-text-base/60 focus:bg-white/15"
 			onkeydown={keep}
 		/>
 	</div>
 	<button
 		type="button"
-		class="flex h-10 w-full items-center gap-3 rounded-sm px-2 text-left text-sm text-white hover:bg-bg-tinted"
+		class="flex h-10 w-full items-center gap-3 rounded-sm px-2 text-left text-sm text-text-base hover:bg-bg-tinted"
 		onclick={() => {
 			close();
 			createPlaylist([song], false);
@@ -137,7 +137,7 @@
 		{#each list as p (p.id)}{@render row(p.id, p.title, (p as BrowseItem).thumbnail)}{/each}
 	</div>
 	<div class="mt-1 flex items-center justify-end gap-4 border-t border-white/10 px-2 pt-3 pb-2">
-		<button type="button" class="text-sm font-bold text-text-subdued hover:scale-[1.04] hover:text-white" onclick={close}>Cancel</button>
+		<button type="button" class="text-sm font-bold text-text-subdued hover:scale-[1.04] hover:text-text-base" onclick={close}>Cancel</button>
 		<button
 			type="button"
 			class="h-8 rounded-full bg-white px-4 text-sm font-bold text-black hover:scale-[1.04]"

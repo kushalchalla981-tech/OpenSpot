@@ -62,7 +62,7 @@
 	);
 	const glyph = $derived(iconSize ?? (size === 'lg' ? (variant === 'filled' ? 24 : 32) : 16));
 	const rest_tone = $derived(
-		tone === 'muted' ? 'text-white/70' : tone === 'white' ? 'text-white' : 'text-text-subdued'
+		tone === 'muted' ? 'text-text-base/70' : tone === 'white' ? 'text-text-base' : 'text-text-subdued'
 	);
 </script>
 
@@ -80,7 +80,7 @@
 			class="relative grid shrink-0 place-items-center rounded-full transition-[color,transform,background-color] duration-100 ease-productive hover:scale-[1.04] active:scale-100 active:opacity-70 disabled:pointer-events-none disabled:opacity-30 {box} {variant ===
 			'filled'
 				? 'bg-bg-highlight hover:bg-bg-elevated-highlight'
-				: ''} {active ? 'text-accent hover:text-accent-hover' : `${rest_tone} hover:text-white`} {className}"
+				: ''} {active ? 'text-accent hover:text-accent-hover' : `${rest_tone} hover:text-text-base`} {className}"
 		>
 			<Icon {icon} size={glyph} fill={fill} />
 			{#if active && dot}

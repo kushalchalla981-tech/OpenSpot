@@ -25,13 +25,13 @@
 	<Icon
 		icon={MagnifyingGlassIcon}
 		size={16}
-		class="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-white/70"
+		class="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-text-base/70"
 	/>
 	<!-- svelte-ignore a11y_autofocus -->
 	<input
 		bind:value={q}
 		placeholder="Find a playlist"
-		class="h-8 w-full rounded-sm bg-white/10 py-2 pr-2 pl-8 text-sm text-white placeholder:text-white/60 outline-none focus:bg-white/15"
+		class="h-8 w-full rounded-sm bg-white/10 py-2 pr-2 pl-8 text-sm text-text-base placeholder:text-text-base/60 outline-none focus:bg-white/15"
 		onkeydown={(e) => {
 			// Typing letters must stay in the field (bits-ui typeahead would steal them).
 			if (e.key.length === 1 || e.key === 'Backspace') e.stopPropagation();
@@ -61,6 +61,6 @@
 			<span class="min-w-0 flex-1 truncate">{p.title}</span>
 		</DropdownMenu.Item>
 	{:else}
-		<div class="px-3 py-3 text-sm text-white/60">No playlists found</div>
+		<div class="px-3 py-3 text-sm text-text-base/60">No playlists found</div>
 	{/each}
 </div>

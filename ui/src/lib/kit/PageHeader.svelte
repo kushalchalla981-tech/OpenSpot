@@ -135,7 +135,7 @@
 </script>
 
 {#snippet titleBlock()}
-	<span class="text-sm text-white">
+	<span class="text-sm text-text-base">
 		{#if verified}
 			<span class="flex items-center gap-2">
 				<span class="relative grid place-items-center">
@@ -151,7 +151,7 @@
 	<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
 	<h1
 		bind:this={titleEl}
-		class="w-full overflow-hidden font-title leading-[normal] font-extrabold text-white [hyphens:none] {size ===
+		class="w-full overflow-hidden font-title leading-[normal] font-extrabold text-text-base [hyphens:none] {size ===
 		32
 			? 'line-clamp-2 [overflow-wrap:anywhere]'
 			: 'whitespace-nowrap'} {onTitleClick ? 'cursor-pointer' : ''}"
@@ -182,9 +182,9 @@
 					</span>
 				{/if}
 				{#if owner.href}
-					<a href={owner.href} class="font-bold text-white hover:underline">{owner.name}</a>
+					<a href={owner.href} class="font-bold text-text-base hover:underline">{owner.name}</a>
 				{:else}
-					<span class="font-bold text-white">{owner.name}</span>
+					<span class="font-bold text-text-base">{owner.name}</span>
 				{/if}
 			{/if}
 			{#if details}
@@ -219,9 +219,7 @@
 		/>
 		<div
 			class="absolute inset-0"
-			style="background:{mfyHero
-				? 'linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5))'
-				: 'linear-gradient(transparent 30%, rgb(0 0 0 / 0.55))'}"
+			style="background:{mfyHero ? 'rgb(0 0 0 / 0.35)' : 'rgb(0 0 0 / 0.45)'}"
 		></div>
 		<div
 			class="relative flex w-full min-w-0 flex-col px-[var(--content-spacing)] {mfyHero ? (footer ? 'pb-5' : 'pb-8') : 'pb-6'}"
@@ -232,9 +230,7 @@
 {:else}
 	<header
 		class="relative flex w-full items-end overflow-hidden"
-		style="background-color:{current.dark};background-image:linear-gradient(in oklch, {current.color}, transparent){tint
-			? ', linear-gradient(transparent, rgb(0 0 0 / 0.5))'
-			: ''};transition:background-color 300ms"
+		style="background-color:{current.dark};transition:background-color 300ms"
 	>
 		<div class="noise absolute inset-0"></div>
 		<div
@@ -271,7 +267,7 @@
 				{/if}
 				{#if onImageClick}
 					<div
-						class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/70 text-white opacity-0 transition-opacity duration-100 group-hover:opacity-100"
+						class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-bg-app/80 text-text-base opacity-0 transition-opacity duration-100 group-hover:opacity-100"
 					>
 						<Icon icon={PencilSimpleIcon} size={48} />
 						<span class="text-base">Choose photo</span>

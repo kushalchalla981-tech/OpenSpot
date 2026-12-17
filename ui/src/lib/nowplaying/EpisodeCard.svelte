@@ -32,7 +32,7 @@
 </script>
 
 <div class="rounded-lg bg-bg-highlight p-4">
-	<h3 class="text-base font-bold text-white">About this episode</h3>
+	<h3 class="text-base font-bold text-text-base">About this episode</h3>
 	{#if !ep}
 		<div class="mt-3 space-y-2" aria-busy="true">
 			<div class="h-3 w-1/3 animate-pulse rounded-full bg-white/10"></div>
@@ -48,7 +48,7 @@
 			{#if notes.length > 220}
 				<button
 					type="button"
-					class="mt-1 text-sm font-bold text-white hover:underline"
+					class="mt-1 text-sm font-bold text-text-base hover:underline"
 					onclick={() => (expanded = !expanded)}>{expanded ? 'Show less' : 'Show more'}</button
 				>
 			{/if}

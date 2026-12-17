@@ -129,7 +129,7 @@
 				<span
 					{...p}
 					role="status"
-					class="flex h-8 items-center gap-2 rounded-full bg-bg-highlight px-3 text-sm font-bold text-white"
+					class="flex h-8 items-center gap-2 rounded-full bg-bg-highlight px-3 text-sm font-bold text-text-base"
 				>
 					<Icon icon={WifiSlashIcon} size={16} />
 					{netDown ? 'Offline' : 'Offline mode'}
@@ -142,7 +142,7 @@
 {#if health}
 	<div
 		role="alert"
-		class="fixed bottom-[96px] left-1/2 z-[100] flex max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-lg bg-announcement py-3 pr-3 pl-4 text-sm text-white shadow-menu"
+		class="fixed bottom-[96px] left-1/2 z-[100] flex max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-lg bg-announcement py-3 pr-3 pl-4 text-sm text-text-base shadow-menu"
 	>
 		<Icon icon={WarningCircleIcon} size={24} fill />
 		<span class="min-w-0">
@@ -160,7 +160,7 @@
 		<button
 			type="button"
 			aria-label="Dismiss"
-			class="grid size-8 shrink-0 place-items-center rounded-full text-white/80 hover:text-white"
+			class="grid size-8 shrink-0 place-items-center rounded-full text-text-base/80 hover:text-text-base"
 			onclick={() => (health = null)}
 		>
 			<Icon icon={XIcon} size={16} />

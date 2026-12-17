@@ -16,11 +16,11 @@
 {#if list.length}
 	<div class="rounded-lg bg-bg-highlight p-4" data-testid="np-chapters">
 		<div class="flex items-center justify-between gap-2 pb-2">
-			<h3 class="text-base font-bold text-white">Chapters</h3>
+			<h3 class="text-base font-bold text-text-base">Chapters</h3>
 			{#if list.length > 3}
 				<button
 					type="button"
-					class="text-sm font-bold text-text-subdued hover:text-white hover:underline"
+					class="text-sm font-bold text-text-subdued hover:text-text-base hover:underline"
 					onclick={() => (expanded = !expanded)}>{expanded ? 'Show less' : 'Show all'}</button
 				>
 			{/if}

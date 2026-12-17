@@ -23,14 +23,14 @@
 >
 	{#if ui.signIn.kind === 'failed'}
 		<p class="text-sm text-text-subdued">OpenSpot isn't signed in.</p>
-		<p class="mt-2 text-sm text-white">{ui.signIn.message}</p>
+		<p class="mt-2 text-sm text-text-base">{ui.signIn.message}</p>
 	{:else}
 		<div class="flex items-center gap-3">
 			<span
 				class="size-5 shrink-0 animate-spin rounded-full border-2 border-white/25 border-t-white"
 				aria-hidden="true"
 			></span>
-			<p class="text-sm text-white">Signing in…</p>
+			<p class="text-sm text-text-base">Signing in…</p>
 		</div>
 		<p class="mt-3 text-sm text-text-subdued">
 			Sign in to Google in the window in front. OpenSpot picks up your YouTube Music account as soon

@@ -5,7 +5,7 @@
 </script>
 
 <span
-	class="inline-grid size-4 shrink-0 place-items-center rounded-[3px] bg-white/15 text-[10px] leading-none font-bold text-white/85 {className}"
+	class="inline-grid size-4 shrink-0 place-items-center rounded-[3px] bg-white/15 text-[10px] leading-none font-bold text-text-base/85 {className}"
 	role="img"
 	aria-label="Explicit"
 	title="Explicit">E</span

@@ -79,7 +79,7 @@
 		style="background-color:{tint ?? NEUTRAL_TINT};transition-property:opacity,background-color"
 		inert={!visible}
 	>
-		<div class="absolute inset-0 bg-black/60"></div>
+		<div class="absolute inset-0 bg-bg-app/70"></div>
 		{#if onPlay}
 			<div class="relative">
 				<PlayButton size="md" {playing} onclick={() => onPlay()} />
@@ -88,7 +88,7 @@
 		<button
 			type="button"
 			tabindex={visible ? 0 : -1}
-			class="relative min-w-0 truncate text-left text-xl font-bold text-white"
+			class="relative min-w-0 truncate text-left text-xl font-bold text-text-base"
 			onclick={() => box?.scrollTo({ top: 0, behavior: scrollBehavior() })}
 		>
 			{title}

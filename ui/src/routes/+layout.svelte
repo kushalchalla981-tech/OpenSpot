@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The app frame (docs/spotify-spec/screens/shell-layout.md): black window, 8px padding and gaps,
-	// top bar 64px, three rounded #121212 panels (library | main | right panel) with resizable
+	// top bar 64px, three rounded var(--color-bg-base) panels (library | main | right panel) with resizable
 	// widths, player bar 72px. The mini player window renders only <MiniPlayer/>.
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
@@ -248,7 +248,7 @@
 	<Tooltip.Provider delayDuration={500} skipDelayDuration={300} disableHoverableContent>
 		<div
 			data-app-shell
-			class="grid h-screen w-screen overflow-hidden bg-bg-app px-2 pb-2 text-white {shell.resizing
+			class="grid h-screen w-screen overflow-hidden bg-bg-app px-2 pb-2 text-text-base {shell.resizing
 				? 'cursor-col-resize select-none'
 				: ''}"
 			style="grid-template-rows:auto minmax(0,1fr) 8px auto;grid-template-columns:auto auto minmax(0,1fr) auto auto"
@@ -290,7 +290,7 @@
 						tabindex="-1"
 						data-app-main
 						data-main-scroll
-						class="scroll-area relative h-full min-w-0 overflow-x-hidden overflow-y-auto rounded-lg bg-bg-base outline-none [container-type:inline-size]"
+						class="scroll-area relative h-full min-w-0 overflow-x-hidden overflow-y-auto rounded-[10px] border border-border-subtle bg-bg-base outline-none [container-type:inline-size]"
 						style="--content-spacing:{contentSpacing}px"
 						inert={shell.lyricsOpen && !!playback.now}
 						bind:this={scroller}
@@ -307,7 +307,7 @@
 					</main>
 					{#if shell.lyricsOpen && playback.now}
 						<!-- a11y: while it covers the (inert) main view, the takeover is the main landmark. -->
-						<div class="absolute inset-0 z-10 overflow-hidden rounded-lg" role="main" aria-label="Lyrics">
+						<div class="absolute inset-0 z-10 overflow-hidden rounded-[10px] border border-border-subtle" role="main" aria-label="Lyrics">
 							<h1 class="visually-hidden">Lyrics</h1>
 							{#await lazyDialogs.lyrics() then m}<m.default />{/await}
 						</div>
@@ -355,7 +355,7 @@
 
 		{#if updateState.available}
 			<div
-				class="pointer-events-auto fixed bottom-[104px] left-1/2 z-[100] flex -translate-x-1/2 items-center gap-4 rounded-lg bg-bg-menu px-4 py-3 text-sm text-white shadow-menu"
+				class="pointer-events-auto fixed bottom-[104px] left-1/2 z-[100] flex -translate-x-1/2 items-center gap-4 rounded-lg bg-bg-menu px-4 py-3 text-sm text-text-base shadow-menu"
 			>
 				<span>{availableMessage(updateState.available)}</span>
 				{#if updateState.canInstall}
@@ -366,7 +366,7 @@
 					<button class="btn-white sm" onclick={openDownloadPage}>Download</button>
 				{/if}
 				{#if !updateState.installing}
-					<button class="text-text-subdued hover:text-white" onclick={() => (updateState.available = null)}>Later</button>
+					<button class="text-text-subdued hover:text-text-base" onclick={() => (updateState.available = null)}>Later</button>
 				{/if}
 			</div>
 		{/if}

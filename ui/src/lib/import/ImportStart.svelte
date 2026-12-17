@@ -88,7 +88,7 @@
 {#snippet back()}
 	<button
 		type="button"
-		class="-ml-2 grid size-8 place-items-center rounded-full text-text-subdued transition-colors hover:text-white"
+		class="-ml-2 grid size-8 place-items-center rounded-full text-text-subdued transition-colors hover:text-text-base"
 		aria-label={t('common.back')}
 		onclick={() => (step = 'start')}
 	>
@@ -103,7 +103,7 @@
 			{#if !last}<span class="w-0.5 flex-1 bg-bg-elevated-highlight"></span>{/if}
 		</div>
 		<div class="flex min-w-0 flex-col items-start gap-1 {last ? '' : 'pb-6'}">
-			<span class="pt-1 text-base font-bold text-white">{title}</span>
+			<span class="pt-1 text-base font-bold text-text-base">{title}</span>
 			<span class="text-sm text-text-subdued">{body}</span>
 			{#if n === 1}
 				<button type="button" class="btn-outline mt-2" onclick={openSpotify}>
@@ -149,7 +149,7 @@
 			spellcheck="false"
 			aria-label={t('onboard.link_label')}
 			placeholder="open.spotify.com/…"
-			class="h-12 w-full min-w-0 rounded-md bg-bg-tinted px-4 text-base text-white outline-none placeholder:text-text-subdued focus:bg-bg-tinted-highlight focus:shadow-[inset_0_0_0_1px_#535353]"
+			class="h-12 w-full min-w-0 rounded-md bg-bg-tinted px-4 text-base text-text-base outline-none placeholder:text-text-subdued focus:bg-bg-tinted-highlight focus:shadow-[inset_0_0_0_1px_#535353]"
 		/>
 		<div class="flex flex-col gap-4">
 			<button
@@ -165,7 +165,7 @@
 				<ol class="flex flex-col gap-4">
 					{#each HOW as { icon, title, body }, i (title)}
 						<li class="flex items-start gap-4">
-							<span class="relative grid size-12 shrink-0 place-items-center rounded-md bg-bg-elevated-highlight text-white">
+							<span class="relative grid size-12 shrink-0 place-items-center rounded-md bg-bg-elevated-highlight text-text-base">
 								<Icon {icon} size={24} />
 								<span
 									class="absolute -right-1.5 -bottom-1.5 grid size-5 place-items-center rounded-full bg-accent text-xs font-bold text-black"
@@ -173,7 +173,7 @@
 								>
 							</span>
 							<span class="flex min-w-0 flex-col gap-1 pt-0.5">
-								<span class="text-base font-bold text-white">{t(title)}</span>
+								<span class="text-base font-bold text-text-base">{t(title)}</span>
 								<span class="text-sm text-text-subdued">{t(body)}</span>
 							</span>
 						</li>

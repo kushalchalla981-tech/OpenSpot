@@ -149,7 +149,7 @@
 
 {#snippet stat(value: string, label: string, hint?: string | null)}
 	<div class="flex min-w-0 flex-col gap-1 rounded-lg bg-bg-highlight p-4">
-		<span class="font-title text-xl leading-7 font-bold text-white tabular-nums">{value}</span>
+		<span class="font-title text-xl leading-7 font-bold text-text-base tabular-nums">{value}</span>
 		<span class="truncate text-sm text-text-subdued">{label}{#if hint}<span class="text-text-meta">{' • '}{hint}</span>{/if}</span>
 	</div>
 {/snippet}
@@ -217,7 +217,7 @@
 
 			{#if stats.topArtists.length}
 				<section>
-					<h2 class="font-title text-xl font-bold text-white">Top artists {PHRASE[shown]}</h2>
+					<h2 class="font-title text-xl font-bold text-text-base">Top artists {PHRASE[shown]}</h2>
 					<p class="mb-2 text-sm text-text-subdued">Only visible to you</p>
 					<CardRow items={stats.topArtists} key={(a) => a.id ?? a.name}>
 						{#snippet card(a)}
@@ -241,11 +241,11 @@
 				<section>
 					<div class="flex items-end justify-between gap-4">
 						<div>
-							<h2 class="font-title text-xl font-bold text-white">Top tracks {PHRASE[shown]}</h2>
+							<h2 class="font-title text-xl font-bold text-text-base">Top tracks {PHRASE[shown]}</h2>
 							<p class="mb-2 text-sm text-text-subdued">Only visible to you</p>
 						</div>
 						{#if songs.length > 4}
-							<button type="button" class="mb-2 shrink-0 text-sm font-bold text-text-subdued hover:text-white hover:underline" onclick={() => (allTracks = !allTracks)}>
+							<button type="button" class="mb-2 shrink-0 text-sm font-bold text-text-subdued hover:text-text-base hover:underline" onclick={() => (allTracks = !allTracks)}>
 								{allTracks ? 'Show less' : 'Show all'}
 							</button>
 						{/if}
@@ -260,7 +260,7 @@
 
 			{#if stats.topAlbums.length}
 				<section>
-					<h2 class="mb-2 font-title text-xl font-bold text-white">Top albums {PHRASE[shown]}</h2>
+					<h2 class="mb-2 font-title text-xl font-bold text-text-base">Top albums {PHRASE[shown]}</h2>
 					<CardRow items={stats.topAlbums} key={(al) => al.id}>
 						{#snippet card(al)}
 							{@const item = { kind: 'album' as const, id: al.id, title: al.title, subtitle: al.artist ?? undefined, thumbnail: al.thumbnail ?? undefined }}
@@ -281,7 +281,7 @@
 
 			{#if stats.topPodcasts.length}
 				<section>
-					<h2 class="font-title text-xl font-bold text-white">Top podcasts {PHRASE[shown]}</h2>
+					<h2 class="font-title text-xl font-bold text-text-base">Top podcasts {PHRASE[shown]}</h2>
 					<p class="mb-2 text-sm text-text-subdued">
 						{listened(stats.podcastSecs, tag)} • {num.format(stats.episodes)} episode{stats.episodes === 1 ? '' : 's'}
 					</p>
@@ -301,7 +301,7 @@
 
 			{#if stats.plays}
 				<section>
-					<h2 class="mb-1 font-title text-xl font-bold text-white">Activity</h2>
+					<h2 class="mb-1 font-title text-xl font-bold text-text-base">Activity</h2>
 					<p class="mb-4 text-sm text-text-subdued">
 						{monthly ? 'Monthly' : 'Daily'} average {listened(average, tag)}{#if peak}
 							• busiest {monthly ? 'month' : 'day'} {fmt(monthly ? { month: 'long', year: 'numeric' } : { weekday: 'short', month: 'short', day: 'numeric' }).format(peak.date)} ({listened(peak.secs, tag)}){/if}
@@ -310,7 +310,7 @@
 				</section>
 
 				<section>
-					<h2 class="mb-1 font-title text-xl font-bold text-white">When you listen</h2>
+					<h2 class="mb-1 font-title text-xl font-bold text-text-base">When you listen</h2>
 					{#if when}
 						<p class="mb-4 text-sm text-text-subdued">
 							Mostly on {fmt({ weekday: 'long' }).format(new Date(2026, 0, 4 + when.day))}s, around {fmt({ hour: 'numeric' }).format(new Date(2026, 0, 4, when.hour))}

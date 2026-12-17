@@ -85,7 +85,7 @@
 			{/if}
 		</a>
 		<div class="flex min-w-0 flex-col gap-2">
-			<a {href} class="line-clamp-2 font-title text-[32px] leading-tight font-bold text-white hover:underline">{item.title}</a>
+			<a {href} class="line-clamp-2 font-title text-[32px] leading-tight font-bold text-text-base hover:underline">{item.title}</a>
 			<span class="text-sm text-text-subdued">{[release.meta, tracks.length ? (tracks.length === 1 ? '1 song' : `${tracks.length} songs`) : ''].filter(Boolean).join(' • ')}</span>
 			<div class="mt-2 flex items-center gap-4">
 				<PlayButton size="sm" tone="white" {playing} label={`${playing ? 'Pause' : 'Play'} ${item.title}`} onclick={play} />
@@ -115,7 +115,7 @@
 		/>
 	{:else if failed}
 		<p class="py-4 text-sm text-text-subdued">
-			Couldn't load these songs. <button type="button" class="font-bold text-white hover:underline" onclick={() => ((failed = false), load())}>Try again</button>
+			Couldn't load these songs. <button type="button" class="font-bold text-text-base hover:underline" onclick={() => ((failed = false), load())}>Try again</button>
 		</p>
 	{:else}
 		<Skeleton variant="row" count={3} />

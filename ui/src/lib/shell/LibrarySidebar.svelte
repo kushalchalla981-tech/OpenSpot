@@ -310,21 +310,21 @@
 		{ icon: MusicNotesPlusIcon, title: 'Playlist', desc: 'Create a playlist with songs or episodes', run: () => createPlaylist([], true, libraryUi.folderPath.at(-1)) },
 		{ icon: FolderSimplePlusIcon, title: 'Folder', desc: 'Organize your playlists', run: () => createFolder(libraryUi.folderPath.at(-1)) }
 	] as it, i (i)}
-		{#if i === 1}<div class="my-1 h-px bg-white/10"></div>{/if}
+		{#if i === 1}<div class="my-1 h-px bg-bg-tinted-highlight"></div>{/if}
 		<button
 			type="button"
 			role="menuitem"
-			class="flex h-16 w-full items-center gap-3 rounded-md p-2 text-left hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none"
+			class="flex h-16 w-full items-center gap-3 rounded-md p-2 text-left hover:bg-bg-tinted-highlight focus-visible:bg-bg-tinted-highlight focus-visible:outline-none"
 			onclick={() => {
 				close();
 				it.run();
 			}}
 		>
-			<span class="grid size-12 shrink-0 place-items-center rounded-full bg-white/10 text-white">
+			<span class="grid size-12 shrink-0 place-items-center rounded-full bg-bg-tinted-highlight text-text-base">
 				<Icon icon={it.icon} size={24} />
 			</span>
 			<span class="min-w-0">
-				<span class="block text-base font-bold text-white">{it.title}</span>
+				<span class="block text-base font-bold text-text-base">{it.title}</span>
 				<span class="block truncate text-sm text-text-subdued">{it.desc}</span>
 			</span>
 		</button>
@@ -343,8 +343,8 @@
 						aria-label={label}
 						aria-checked={view === id}
 						class="grid size-8 place-items-center rounded-sm {view === id
-							? 'bg-white/10 text-white'
-							: 'text-white/70 hover:text-white'}"
+							? 'bg-bg-tinted-highlight text-text-base'
+							: 'text-text-base/70 hover:text-text-base'}"
 						onclick={() => {
 							setView(id);
 							close();
@@ -392,17 +392,17 @@
 						<button
 							{...props}
 							type="button"
-							class="group/title -ml-2 flex items-center gap-2 rounded px-2 py-1 text-base font-bold text-white"
+							class="group/title -ml-2 flex items-center gap-2 rounded px-2 py-1 text-base font-bold text-text-base"
 							onclick={toggleLeft}
 						>
-							<span class="hidden text-text-subdued group-hover/title:inline group-hover/title:text-white"><Icon icon={SidebarSimpleIcon} size={24} /></span>
+							<span class="hidden text-text-subdued group-hover/title:inline group-hover/title:text-text-base"><Icon icon={SidebarSimpleIcon} size={24} /></span>
 							<h2>Your Library</h2>
 						</button>
 					{/snippet}
 				</Tooltip>
 			{:else}
 				<!-- Expanded, Spotify keeps the sidebar's 16/700 title (no page-size heading). -->
-				<h1 class="text-base font-bold text-white">Your Library</h1>
+				<h1 class="text-base font-bold text-text-base">Your Library</h1>
 			{/if}
 			<div class="flex items-center gap-2">
 				{#if wide}
@@ -411,7 +411,7 @@
 							<button
 								{...props}
 								type="button"
-								class="flex h-8 items-center gap-1 rounded-full bg-bg-highlight pr-4 pl-3 text-sm font-bold text-white transition-transform hover:scale-[1.04] hover:bg-bg-elevated-highlight"
+								class="flex h-8 items-center gap-1 rounded-full bg-bg-highlight pr-4 pl-3 text-sm font-bold text-text-base transition-transform hover:scale-[1.04] hover:bg-bg-elevated-highlight"
 								onclick={createMenu}
 							>
 								<Icon icon={PlusIcon} size={16} /> Create
@@ -471,11 +471,11 @@
 				</div>
 				{#if chipsCanLeft}
 					<div class="pointer-events-none absolute inset-y-0 left-4 w-12 bg-gradient-to-r from-bg-base to-transparent"></div>
-					<button type="button" aria-label="Scroll left" class="absolute top-0 left-4 grid size-8 place-items-center rounded-full bg-bg-highlight text-white shadow-overlay hover:bg-bg-elevated-highlight" onclick={() => chipRow?.scrollBy({ left: -160, behavior: scrollBehavior() })}><Icon icon={CaretLeftIcon} size={16} /></button>
+					<button type="button" aria-label="Scroll left" class="absolute top-0 left-4 grid size-8 place-items-center rounded-full bg-bg-highlight text-text-base shadow-overlay hover:bg-bg-elevated-highlight" onclick={() => chipRow?.scrollBy({ left: -160, behavior: scrollBehavior() })}><Icon icon={CaretLeftIcon} size={16} /></button>
 				{/if}
 				{#if chipsCanRight}
 					<div class="pointer-events-none absolute inset-y-0 right-4 w-12 bg-gradient-to-l from-bg-base to-transparent"></div>
-					<button type="button" aria-label="Scroll right" class="absolute top-0 right-4 grid size-8 place-items-center rounded-full bg-bg-highlight text-white shadow-overlay hover:bg-bg-elevated-highlight" onclick={() => chipRow?.scrollBy({ left: 160, behavior: scrollBehavior() })}><Icon icon={CaretRightIcon} size={16} /></button>
+					<button type="button" aria-label="Scroll right" class="absolute top-0 right-4 grid size-8 place-items-center rounded-full bg-bg-highlight text-text-base shadow-overlay hover:bg-bg-elevated-highlight" onclick={() => chipRow?.scrollBy({ left: 160, behavior: scrollBehavior() })}><Icon icon={CaretRightIcon} size={16} /></button>
 				{/if}
 			</div>
 		{/if}
@@ -492,7 +492,7 @@
 							bind:value={libraryUi.query}
 							autofocus={mode !== 'page' || libraryUi.searchOpen}
 							placeholder="Search in Your Library"
-							class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-white outline-none placeholder:text-text-subdued"
+							class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-text-base outline-none placeholder:text-text-subdued"
 							onkeydown={(e) => {
 								if (e.key === 'Escape') {
 									libraryUi.query = '';
@@ -504,7 +504,7 @@
 							}}
 						/>
 						{#if libraryUi.query}
-							<button type="button" aria-label="Clear search" class="pr-2 text-text-subdued hover:text-white" onclick={() => (libraryUi.query = '')}>
+							<button type="button" aria-label="Clear search" class="pr-2 text-text-subdued hover:text-text-base" onclick={() => (libraryUi.query = '')}>
 								<Icon icon={XIcon} size={16} />
 							</button>
 						{/if}
@@ -522,7 +522,7 @@
 			</div>
 			<button
 				type="button"
-				class="flex h-8 shrink-0 items-center gap-2 text-sm text-text-subdued transition-transform hover:scale-[1.04] hover:text-white"
+				class="flex h-8 shrink-0 items-center gap-2 text-sm text-text-subdued transition-transform hover:scale-[1.04] hover:text-text-base"
 				onclick={sortMenu}
 				aria-label="{SORTS.find((s) => s[0] === sort)?.[1]}, {VIEWS.find((v) => v[0] === view)?.[1]} view"
 				aria-haspopup="menu"
@@ -536,7 +536,7 @@
 		{#if folder}
 			<button
 				type="button"
-				class="mx-4 mt-2 flex items-center gap-2 text-sm font-bold text-white hover:underline"
+				class="mx-4 mt-2 flex items-center gap-2 text-sm font-bold text-text-base hover:underline"
 				onclick={() => (libraryUi.folderPath = libraryUi.folderPath.slice(0, -1))}
 			>
 				<Icon icon={CaretLeftIcon} size={16} /> {folder.name}
@@ -554,19 +554,19 @@
 		{#if empty && !collapsed}
 			<div class="flex flex-col gap-4 px-2 pt-2">
 				<div class="rounded-lg bg-bg-highlight px-5 py-4">
-					<div class="text-base font-bold text-white">Create your first playlist</div>
-					<div class="mt-2 text-sm text-white">It's easy, we'll help you</div>
+					<div class="text-base font-bold text-text-base">Create your first playlist</div>
+					<div class="mt-2 text-sm text-text-base">It's easy, we'll help you</div>
 					<button type="button" class="btn-white sm mt-5" onclick={() => createPlaylist()}>Create playlist</button>
 				</div>
 				<div class="rounded-lg bg-bg-highlight px-5 py-4">
-					<div class="text-base font-bold text-white">Let's find some podcasts to follow</div>
-					<div class="mt-2 text-sm text-white">We'll keep you updated on new episodes</div>
+					<div class="text-base font-bold text-text-base">Let's find some podcasts to follow</div>
+					<div class="mt-2 text-sm text-text-base">We'll keep you updated on new episodes</div>
 					<button type="button" class="btn-white sm mt-5" onclick={() => goto('/search?cat=podcasts')}>Browse podcasts</button>
 				</div>
 			</div>
 		{:else if !list.length && libraryUi.query}
 			<div class="px-4 pt-6 text-center">
-				<div class="text-base font-bold text-white">Couldn't find "{libraryUi.query}"</div>
+				<div class="text-base font-bold text-text-base">Couldn't find "{libraryUi.query}"</div>
 				<div class="mt-2 text-sm text-text-subdued">Try searching again using a different spelling or keyword.</div>
 			</div>
 		{:else if collapsed}
@@ -580,7 +580,7 @@
 							aria-label={r.title}
 							aria-selected={isActive(r)}
 							data-lib-row
-							class="group/row flex w-full justify-center rounded-md p-2 hover:bg-white/10 {isActive(r) ? 'bg-white/10' : ''} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
+							class="group/row flex w-full justify-center rounded-md p-2 hover:bg-bg-tinted-highlight {isActive(r) ? 'bg-bg-tinted-highlight' : ''} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
 							onclick={() => open(r)}
 							onkeydown={(e) => rowKey(e, r)}
 							oncontextmenu={(e) => menuFor(e, r)}
@@ -602,7 +602,7 @@
 						aria-selected={isActive(r)}
 						data-lib-row
 						draggable={r.kind !== 'liked' && r.kind !== 'episodes' && r.kind !== 'local'}
-						class="group/row relative flex min-w-0 flex-col gap-2 rounded-md p-3 hover:bg-white/10 data-menu-open:bg-white/10 {isActive(r) ? 'bg-white/10' : ''} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
+						class="group/row relative flex min-w-0 flex-col gap-2 rounded-md p-3 hover:bg-bg-tinted-highlight data-menu-open:bg-bg-tinted-highlight {isActive(r) ? 'bg-bg-tinted-highlight' : ''} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
 						onclick={() => open(r)}
 						onkeydown={(e) => rowKey(e, r)}
 						oncontextmenu={(e) => menuFor(e, r)}
@@ -624,7 +624,7 @@
 						</div>
 						{#if view === 'grid'}
 							<div class="min-w-0">
-								<div class="truncate text-base {playingId === r.id ? 'text-accent-text' : 'text-white'}">{r.title}</div>
+								<div class="truncate text-base {playingId === r.id ? 'text-accent-text' : 'text-text-base'}">{r.title}</div>
 								<div class="flex items-center gap-1 truncate text-sm text-text-subdued">
 									{#if r.pinned}<Icon icon={PushPinIcon} size={12} fill class="text-accent" />{/if}{#if isRowDownloaded(r)}<Icon icon={ArrowCircleDownIcon} size={12} fill class="shrink-0 text-accent" />{/if}
 									<span class="truncate">{subtitleOf(r)}</span>
@@ -650,7 +650,7 @@
 					aria-selected={isActive(r)}
 					data-lib-row
 					draggable={r.kind !== 'liked' && r.kind !== 'episodes' && r.kind !== 'local'}
-					class="group/row relative flex w-full items-center gap-3 rounded-md px-2 text-left hover:bg-white/10 data-menu-open:bg-white/10 {view === 'compact' ? 'h-8' : 'h-16'} {isActive(r) ? 'bg-white/10 hover:!bg-white/15' : ''} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
+					class="group/row relative flex w-full items-center gap-3 rounded-md px-2 text-left hover:bg-bg-tinted-highlight data-menu-open:bg-bg-tinted-highlight {view === 'compact' ? 'h-8' : 'h-16'} {isActive(r) ? 'bg-bg-tinted-highlight hover:!bg-white/15' : ''} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
 					onclick={() => open(r)}
 					onkeydown={(e) => rowKey(e, r)}
 					oncontextmenu={(e) => menuFor(e, r)}
@@ -663,7 +663,7 @@
 					{#if view === 'compact'}
 						{#if r.pinned}<Icon icon={PushPinIcon} size={12} fill class="text-accent" />{/if}{#if isRowDownloaded(r)}<Icon icon={ArrowCircleDownIcon} size={12} fill class="shrink-0 text-accent" />{/if}
 						<span class="min-w-0 flex-1 truncate">
-							<span class="text-base {playingId === r.id ? 'text-accent-text' : 'text-white'}">{r.title}</span>
+							<span class="text-base {playingId === r.id ? 'text-accent-text' : 'text-text-base'}">{r.title}</span>
 							<span class="text-sm text-text-subdued"> • {r.typeLabel}</span>
 						</span>
 					{:else}
@@ -673,7 +673,7 @@
 								<button
 									type="button"
 									aria-label="Play {r.title}"
-									class="absolute inset-0 hidden place-items-center bg-black/50 text-white group-hover/row:grid {r.kind === 'artist' ? 'rounded-full' : 'rounded-sm'}"
+									class="absolute inset-0 hidden place-items-center bg-bg-app/70 text-text-base group-hover/row:grid {r.kind === 'artist' ? 'rounded-full' : 'rounded-sm'}"
 									onclick={(e) => {
 										e.stopPropagation();
 										play(r);
@@ -684,7 +684,7 @@
 							{/if}
 						</div>
 						<div class="min-w-0 flex-1">
-							<div class="truncate text-base {playingId === r.id ? 'text-accent-text' : 'text-white'}">{r.title}</div>
+							<div class="truncate text-base {playingId === r.id ? 'text-accent-text' : 'text-text-base'}">{r.title}</div>
 							<div class="flex items-center gap-1 truncate text-sm text-text-subdued">
 								{#if r.pinned}<Icon icon={PushPinIcon} size={12} fill class="text-accent" />{/if}{#if isRowDownloaded(r)}<Icon icon={ArrowCircleDownIcon} size={12} fill class="shrink-0 text-accent" />{/if}
 								<span class="truncate">{subtitleOf(r)}</span>

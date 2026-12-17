@@ -90,7 +90,7 @@
 		<div class="-ml-2 w-0 shrink-0 overflow-hidden opacity-0 transition-[width,opacity] duration-200 {reveal} group-hover/rp:w-8 group-focus-within/rp:w-8">
 			<IconButton icon={SidebarSimpleIcon} label="Hide Now Playing view" onclick={closeRight} />
 		</div>
-		<h2 class="min-w-0 flex-1 truncate text-base font-bold text-white">
+		<h2 class="min-w-0 flex-1 truncate text-base font-bold text-text-base">
 			{#if from.label}
 				<span class="block truncate text-[11px] leading-4 font-normal text-text-subdued" data-testid="playing-from-label">{from.label}</span>
 			{/if}
@@ -129,7 +129,7 @@
 			{/if}
 		</div>
 	{:else}
-		<h2 class="min-w-0 truncate text-base font-bold text-white">
+		<h2 class="min-w-0 truncate text-base font-bold text-text-base">
 			{view === 'queue' ? 'Queue' : 'Connect'}
 		</h2>
 		<IconButton icon={XIcon} label="Close" onclick={closeRight} />

@@ -214,7 +214,7 @@
 						class="aspect-square w-[62%] rounded-full object-cover shadow-[0_8px_24px_rgba(0,0,0,.5)]"
 					/>
 				{/if}
-				<span class="text-[clamp(10px,9%,22px)] font-black tracking-[0.2em] text-white uppercase">Radio</span>
+				<span class="text-[clamp(10px,9%,22px)] font-black tracking-[0.2em] text-text-base uppercase">Radio</span>
 			</div>
 		{/snippet}
 	</PageHeader>

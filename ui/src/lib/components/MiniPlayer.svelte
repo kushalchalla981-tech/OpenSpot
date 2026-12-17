@@ -8,7 +8,7 @@
 	//    (previous · play 48px · next), title/artists + like at the bottom, the progress bar, and
 	//    window buttons at the top (switch to bar, close back to OpenSpot);
 	//  - bar (400x100): cover left, title/artists, like, previous · play · next, the square toggle.
-	// #121212, radius 8. The layout follows the window's shape; Rust sizes the window.
+	// var(--color-bg-base), radius 8. The layout follows the window's shape; Rust sizes the window.
 	// `data-tauri-drag-region="deep"` makes every non-control part a drag handle.
 	import * as api from '$lib/api';
 	import {
@@ -72,7 +72,7 @@
 
 	const base =
 		'grid size-8 shrink-0 place-items-center rounded-full transition-[color,transform] hover:scale-[1.04] active:scale-100';
-	const btn = `${base} text-white/80 hover:text-white`;
+	const btn = `${base} text-text-base/80 hover:text-text-base`;
 </script>
 
 <svelte:window bind:innerWidth={width} bind:innerHeight={height} />
@@ -114,7 +114,7 @@
 {#snippet like()}
 	{#if likeable}
 		<button
-			class="{base} {liked ? 'text-accent' : 'text-white/80 hover:text-white'}"
+			class="{base} {liked ? 'text-accent' : 'text-text-base/80 hover:text-text-base'}"
 			aria-label={liked ? 'Remove from Liked Songs' : 'Add to Liked Songs'}
 			onclick={() => toggleNowPlayingRating()}
 		>
@@ -145,7 +145,7 @@
 
 <div
 	data-tauri-drag-region="deep"
-	class="group relative h-screen w-screen overflow-hidden rounded-lg bg-bg-base text-white select-none"
+	class="group relative h-screen w-screen overflow-hidden rounded-lg bg-bg-base text-text-base select-none"
 >
 	{#if !now}
 		<div class="flex h-full flex-col items-center justify-center gap-2 p-4 text-center">
@@ -171,7 +171,7 @@
 			</div>
 		</div>
 		<button
-			class="absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-black/60 text-white/80 opacity-0 group-hover:opacity-100 hover:text-white"
+			class="absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-bg-app/70 text-text-base/80 opacity-0 group-hover:opacity-100 hover:text-text-base"
 			aria-label="Close miniplayer"
 			onclick={back}
 		>
@@ -209,7 +209,7 @@
 				<div class="flex items-center gap-2">
 					<div class="min-w-0 flex-1">
 						<div class="truncate text-base font-bold">{now.title}</div>
-						<div class="truncate text-sm text-white/70">{now.artists}</div>
+						<div class="truncate text-sm text-text-base/70">{now.artists}</div>
 					</div>
 					{@render like()}
 				</div>

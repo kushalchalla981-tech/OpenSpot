@@ -55,16 +55,16 @@
 				<Icon icon={MusicNoteIcon} size={16} class="text-text-subdued" />
 			{/if}
 			<span
-				class="absolute inset-0 grid place-items-center bg-black/50 text-white opacity-0 group-hover:opacity-100"
+				class="absolute inset-0 grid place-items-center bg-bg-app/70 text-text-base opacity-0 group-hover:opacity-100"
 			>
 				<Icon icon={playing ? PauseIcon : PlayIcon} size={16} fill />
 			</span>
 		</button>
 		<div class="min-w-0">
-			<div class="truncate text-base leading-[22px] {current ? 'text-accent-text' : 'text-white'}">
+			<div class="truncate text-base leading-[22px] {current ? 'text-accent-text' : 'text-text-base'}">
 				{song.title}
 			</div>
-			<div class="flex min-w-0 items-center gap-1 text-sm leading-5 text-text-subdued group-hover:text-white">
+			<div class="flex min-w-0 items-center gap-1 text-sm leading-5 text-text-subdued group-hover:text-text-base">
 				{#if song.explicit}<ExplicitBadge />{/if}
 				<span class="truncate">
 					{#each runs as r, i (i)}{#if i > 0}{", "}{/if}{#if r.id}<a href={actions.artistHref(r.id)} class="link-sub" onclick={stop}>{r.text}</a
@@ -73,7 +73,7 @@
 			</div>
 		</div>
 	</div>
-	<div role="gridcell" class="min-w-0 truncate text-sm text-text-subdued group-hover:text-white">
+	<div role="gridcell" class="min-w-0 truncate text-sm text-text-subdued group-hover:text-text-base">
 		{#if song.album_id && song.album}
 			<a href={actions.albumHref(song.album_id)} class="link-sub" onclick={stop}>{song.album}</a>
 		{:else}{song.album ?? ''}{/if}

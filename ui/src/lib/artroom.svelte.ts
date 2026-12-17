@@ -105,20 +105,10 @@ export function artRoom(on: () => boolean = () => true) {
 	const hue = $derived(accent ? (hexToHsv(accent)?.h ?? null) : null);
 	// Three blobs off one hue: the near-complement keeps it from reading as a single flat tint, and
 	// staggered sizes/positions are what make it look lit rather than gradient-filled.
-	const mesh = $derived.by(() => {
-		const h = hue ?? 265;
-		const a = (deg: number) => (h + deg + 360) % 360;
-		return [
-			`radial-gradient(70% 60% at 12% 18%, hsl(${a(0)} 72% 48% / 0.34), transparent 68%)`,
-			`radial-gradient(60% 55% at 88% 82%, hsl(${a(38)} 70% 45% / 0.28), transparent 68%)`,
-			`radial-gradient(55% 50% at 72% 8%, hsl(${a(-46)} 65% 52% / 0.2), transparent 70%)`
-		].join(',');
-	});
+	const mesh = $derived.by(() => { const h = hue ?? 265; return `hsl(${h} 35% 18% / 0.45)`; });
 	// The light the cover sits in. A radial gradient, deliberately: this is the shape a big soft
 	// box-shadow would draw, at no filter cost.
-	const glow = $derived(
-		`radial-gradient(closest-side, hsl(${hue ?? 265} 80% 55% / 0.5), transparent)`
-	);
+	const glow = $derived(`hsl(${hue ?? 265} 45% 28% / 0.35)`);
 
 	// How strong the wash may be before text over it stops reading. On a dark theme its brightest
 	// spot may lift the room to about 20% grey at most, on a light one its darkest may pull it down

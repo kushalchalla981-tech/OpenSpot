@@ -92,19 +92,19 @@
 		<div class="flex min-w-0 flex-1 flex-col gap-2">
 			<div class="min-w-0">
 				<!-- Spotify: 16/400 title, the blue "new" dot inline in front of it -->
-				<a {href} class="line-clamp-2 text-base leading-[22px] hover:underline {current ? 'text-accent-text' : 'text-white'}"
+				<a {href} class="line-clamp-2 text-base leading-[22px] hover:underline {current ? 'text-accent-text' : 'text-text-base'}"
 					>{#if fresh}<span class="mr-2 mb-px inline-block size-2 rounded-full bg-[#4cb3ff] align-middle" role="img" aria-label="New episode"></span>{/if}{ep.title}</a
 				>
 				{#if showName === 'plain'}
 					<div class="mt-1 truncate text-sm text-text-subdued">
 						{#if ep.showId}
-							<a href={`/show/${encodeURIComponent(ep.showId)}`} class="hover:text-white hover:underline">{ep.showTitle}</a>
+							<a href={`/show/${encodeURIComponent(ep.showId)}`} class="hover:text-text-base hover:underline">{ep.showTitle}</a>
 						{:else}{ep.showTitle}{/if}
 					</div>
 				{:else if showName}
 					<div class="mt-1 truncate text-sm text-text-subdued">
 						Episode<span aria-hidden="true">{' • '}</span>{#if ep.showId}
-							<a href={`/show/${encodeURIComponent(ep.showId)}`} class="hover:text-white hover:underline">{ep.showTitle}</a>
+							<a href={`/show/${encodeURIComponent(ep.showId)}`} class="hover:text-text-base hover:underline">{ep.showTitle}</a>
 						{:else}{ep.showTitle}{/if}
 					</div>
 				{/if}

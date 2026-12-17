@@ -35,7 +35,7 @@
 				? 'btn-outline'
 				: variant === 'white'
 					? `btn-white ${large ? '' : 'sm'}`
-					: 'inline-flex h-8 items-center gap-2 rounded-full bg-bg-tinted px-3 text-sm font-bold text-white transition-transform duration-50 hover:scale-[1.04] hover:bg-bg-tinted-highlight'
+					: 'inline-flex h-8 items-center gap-2 rounded-full bg-bg-tinted px-3 text-sm font-bold text-text-base transition-transform duration-50 hover:scale-[1.04] hover:bg-bg-tinted-highlight'
 	);
 </script>
 

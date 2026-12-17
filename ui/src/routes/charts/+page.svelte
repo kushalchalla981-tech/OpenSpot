@@ -98,7 +98,7 @@
 			{/if}
 			{#each ranked as sec, r (r)}
 				<section>
-					<h2 class="mb-2 font-title text-xl font-bold text-white">{sec.title}</h2>
+					<h2 class="mb-2 font-title text-xl font-bold text-text-base">{sec.title}</h2>
 					<div class="ranked -mx-2 grid gap-x-6">
 						{#each sec.items.slice(0, 20) as a, i (i + ':' + a.id)}
 							{@const href = exploreHref(a)}
@@ -110,7 +110,7 @@
 								<span class="grid w-6 shrink-0 place-items-center">{@render trend(a.trend)}</span>
 								<img src={thumb(a.thumbnail, 96)} alt="" class="size-12 shrink-0 rounded-full bg-bg-menu object-cover" />
 								<span class="min-w-0 flex-1">
-									<span class="block truncate text-base text-white">{a.title}</span>
+									<span class="block truncate text-base text-text-base">{a.title}</span>
 									{#if a.subtitle}<span class="block truncate text-sm text-text-subdued">{a.subtitle}</span>{/if}
 								</span>
 							</a>

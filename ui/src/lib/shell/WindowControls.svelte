@@ -17,7 +17,7 @@
 		}
 	})();
 	const btn =
-		'grid h-8 w-[46px] place-items-center text-text-subdued transition-colors hover:bg-white/10 hover:text-white';
+		'grid h-8 w-[46px] place-items-center text-text-subdued transition-colors hover:bg-bg-tinted-highlight hover:text-text-base';
 </script>
 
 {#if win.chrome === 'off'}

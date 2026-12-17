@@ -119,7 +119,7 @@
 	<div class="mb-2 flex items-end justify-between gap-4">
 		<div class="min-w-0">
 			{#if overline}<p class="text-sm text-text-subdued">{overline}</p>{/if}
-			<h2 class="truncate font-title text-xl leading-[normal] font-bold text-white">
+			<h2 class="truncate font-title text-xl leading-[normal] font-bold text-text-base">
 				{#if href}<a {href} class="hover:underline">{title}</a>{:else}{title}{/if}
 			</h2>
 		</div>
@@ -127,13 +127,13 @@
 			{#if href}
 				<a
 					{href}
-					class="shrink-0 text-sm font-bold text-text-subdued hover:text-white hover:underline"
+					class="shrink-0 text-sm font-bold text-text-subdued hover:text-text-base hover:underline"
 					>{showAllLabel}</a
 				>
 			{:else}
 				<button
 					type="button"
-					class="shrink-0 text-sm font-bold text-text-subdued hover:text-white hover:underline"
+					class="shrink-0 text-sm font-bold text-text-subdued hover:text-text-base hover:underline"
 					onclick={() => onShowAll?.()}>{showAllLabel}</button
 				>
 			{/if}
@@ -158,11 +158,7 @@
 				onscroll={edges}
 				class="no-scrollbar grid snap-x snap-mandatory auto-cols-[var(--col)] grid-flow-col overflow-x-auto overscroll-x-contain"
 				{@attach roving(CARD_KEYS)}
-				style="mask-image:linear-gradient(to right, {atStart
-					? '#000'
-					: 'transparent'}, #000 {atStart ? 0 : 48}px, #000 calc(100% - {atEnd
-					? 0
-					: bleed + colWidth * 0.2 + 12}px), {atEnd ? '#000' : 'rgb(0 0 0 / 0.4)'})"
+				
 			>
 				{#each shown as item, i (key ? key(item) : i)}
 					<div class="min-w-0 snap-start">{@render card(item, i)}</div>
@@ -172,7 +168,7 @@
 				<button
 					type="button"
 					aria-label="Go back"
-					class="absolute top-[calc(var(--col)/2-16px)] left-3 z-[5] grid size-8 place-items-center rounded-full bg-bg-highlight/90 text-white opacity-0 shadow-menu transition-opacity duration-200 group-hover/shelf:opacity-100 hover:scale-[1.04] focus-visible:opacity-100"
+					class="absolute top-[calc(var(--col)/2-16px)] left-3 z-[5] grid size-8 place-items-center rounded-full bg-bg-highlight/90 text-text-base opacity-0 shadow-menu transition-opacity duration-200 group-hover/shelf:opacity-100 hover:scale-[1.04] focus-visible:opacity-100"
 					onclick={() => page(-1)}
 				>
 					<Icon icon={CaretLeftIcon} size={16} weight="bold" />
@@ -182,7 +178,7 @@
 				<button
 					type="button"
 					aria-label="Show more"
-					class="absolute top-[calc(var(--col)/2-16px)] z-[5] grid size-8 place-items-center rounded-full bg-bg-highlight/90 text-white opacity-0 shadow-menu transition-opacity duration-200 group-hover/shelf:opacity-100 hover:scale-[1.04] focus-visible:opacity-100"
+					class="absolute top-[calc(var(--col)/2-16px)] z-[5] grid size-8 place-items-center rounded-full bg-bg-highlight/90 text-text-base opacity-0 shadow-menu transition-opacity duration-200 group-hover/shelf:opacity-100 hover:scale-[1.04] focus-visible:opacity-100"
 					style="right:{Math.max(12, bleed - 8)}px"
 					onclick={() => page(1)}
 				>

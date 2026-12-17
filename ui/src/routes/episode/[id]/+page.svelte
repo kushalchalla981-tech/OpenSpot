@@ -138,9 +138,9 @@
 	<PageHeader type="Podcast Episode" title={ep.title} image={ep.thumbnail} maxTitle={48} bind:tintOut={tint}>
 		{#snippet meta()}
 			{#if showHref}
-				<a href={showHref} class="-mt-1 text-xl font-bold text-white hover:underline">{ep!.showTitle}</a>
+				<a href={showHref} class="-mt-1 text-xl font-bold text-text-base hover:underline">{ep!.showTitle}</a>
 			{:else}
-				<span class="-mt-1 text-xl font-bold text-white">{ep!.showTitle}</span>
+				<span class="-mt-1 text-xl font-bold text-text-base">{ep!.showTitle}</span>
 			{/if}
 		{/snippet}
 	</PageHeader>
@@ -149,7 +149,7 @@
 		{#if tint}
 			<div
 				class="pointer-events-none absolute inset-x-0 top-0 h-[232px]"
-				style="background:linear-gradient(rgb({channels(tint.color)} / 0.7), transparent)"
+				style="background:rgb(0 0 0 / 0.35)"
 			></div>
 			<div class="noise pointer-events-none absolute inset-x-0 top-0 h-[232px]"></div>
 		{/if}
@@ -187,7 +187,7 @@
 
 		<div class="relative flex max-w-[800px] flex-col gap-6 px-[var(--content-spacing)] pb-10">
 			<div class="flex gap-6 border-b border-white/10" role="tablist">
-				<span role="tab" aria-selected="true" class="border-b-2 border-accent pb-3 text-sm font-bold text-white">Description</span>
+				<span role="tab" aria-selected="true" class="border-b-2 border-accent pb-3 text-sm font-bold text-text-base">Description</span>
 			</div>
 			{#if ep.description}
 				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -199,7 +199,7 @@
 					{@html ep.description}
 				</div>
 				{#if overflowing || expanded}
-					<button type="button" class="self-start text-base font-bold text-white hover:underline" onclick={() => (expanded = !expanded)}>
+					<button type="button" class="self-start text-base font-bold text-text-base hover:underline" onclick={() => (expanded = !expanded)}>
 						{expanded ? 'Show less' : '... Show more'}
 					</button>
 				{/if}
@@ -208,12 +208,12 @@
 			{/if}
 			{#if chapters.length}
 				<section class="flex flex-col gap-2" aria-labelledby="chapters-heading" data-testid="episode-chapters">
-					<h2 id="chapters-heading" class="text-2xl font-bold text-white">Chapters</h2>
+					<h2 id="chapters-heading" class="text-2xl font-bold text-text-base">Chapters</h2>
 					<div class="-mx-2">
 						<ChapterRows chapters={allChapters ? chapters : chapters.slice(0, 5)} active={activeChapter} onpick={playChapter} />
 					</div>
 					{#if chapters.length > 5}
-						<button type="button" class="self-start text-base font-bold text-white hover:underline" onclick={() => (allChapters = !allChapters)}>
+						<button type="button" class="self-start text-base font-bold text-text-base hover:underline" onclick={() => (allChapters = !allChapters)}>
 							{allChapters ? 'Show fewer chapters' : `Show all ${chapters.length} chapters`}
 						</button>
 					{/if}

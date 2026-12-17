@@ -640,15 +640,15 @@
 			description={pl.description}
 		>
 			{#snippet meta()}
-				<Logo size={24} class="mr-1 text-white" />
-				<span class="text-white">Made for <span class="font-bold">{madeForName()}</span></span>
+				<Logo size={24} class="mr-1 text-text-base" />
+				<span class="text-text-base">Made for <span class="font-bold">{madeForName()}</span></span>
 				{#if details}<span class="mx-1" aria-hidden="true">•</span><span class="truncate">{details}</span>{/if}
 			{/snippet}
 			{#snippet footer()}
 				<!-- leftovers: Spotify's "About recommendations" link under a Made for you hero. -->
 				<button
 					type="button"
-					class="text-sm text-white/70 hover:text-white hover:underline"
+					class="text-sm text-text-base/70 hover:text-text-base hover:underline"
 					onclick={openAboutRecommendations}>About recommendations</button
 				>
 			{/snippet}
@@ -703,8 +703,8 @@
 		<div class="px-[var(--content-spacing)] pb-10">
 			{#if own && rows.length}
 				<div class="mt-[6px] mb-1.5 flex items-center gap-2">
-					<Pill variant="tinted" icon={PlusIcon} onclick={openFind} class="!text-text-subdued hover:!text-white">Add</Pill>
-					<Pill variant="tinted" icon={PencilSimpleIcon} onclick={openEdit} class="!text-text-subdued hover:!text-white">Name &amp; details</Pill>
+					<Pill variant="tinted" icon={PlusIcon} onclick={openFind} class="!text-text-subdued hover:!text-text-base">Add</Pill>
+					<Pill variant="tinted" icon={PencilSimpleIcon} onclick={openEdit} class="!text-text-subdued hover:!text-text-base">Name &amp; details</Pill>
 				</div>
 			{/if}
 
@@ -756,7 +756,7 @@
 				>
 					{#snippet empty()}
 						<div class="py-10 text-center">
-							<p class="text-base font-bold text-white">Couldn't find "{query.trim()}"</p>
+							<p class="text-base font-bold text-text-base">Couldn't find "{query.trim()}"</p>
 							<p class="mt-2 text-sm text-text-subdued">Try searching again using a different spelling or keyword.</p>
 						</div>
 					{/snippet}
@@ -810,7 +810,7 @@
 				{:else}
 					{#if !findOpen}
 						<div class="mt-6 flex justify-end">
-							<button type="button" class="text-sm font-bold text-white hover:scale-[1.04]" onclick={openFind}>
+							<button type="button" class="text-sm font-bold text-text-base hover:scale-[1.04]" onclick={openFind}>
 								Find more
 							</button>
 						</div>

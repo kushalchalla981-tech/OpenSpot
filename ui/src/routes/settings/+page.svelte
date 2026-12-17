@@ -367,13 +367,13 @@
 <svelte:head><title>Settings</title></svelte:head>
 
 {#snippet section(id: string, title: string)}
-	<h2 {id} class="mt-6 mb-1 scroll-mt-4 text-base font-bold text-white">{title}</h2>
+	<h2 {id} class="mt-6 mb-1 scroll-mt-4 text-base font-bold text-text-base">{title}</h2>
 {/snippet}
 
 <div class="max-w-[804px] px-8 pt-8 pb-16" bind:this={content}>
 	<!-- Title at y 96 and "Account" at y 175 at the audit viewport, like Spotify. -->
 	<header class="flex items-center justify-between gap-4 pb-3">
-		<h1 class="text-2xl font-bold text-white">Settings</h1>
+		<h1 class="text-2xl font-bold text-text-base">Settings</h1>
 		<div class="flex items-center">
 			{#if searchOpen}
 				<div class="flex h-8 w-[220px] items-center gap-2 rounded-sm bg-bg-elevated-highlight px-2 text-text-subdued">
@@ -382,7 +382,7 @@
 						bind:this={input}
 						bind:value={query}
 						placeholder="Search settings"
-						class="h-full min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-text-subdued"
+						class="h-full min-w-0 flex-1 bg-transparent text-sm text-text-base outline-none placeholder:text-text-subdued"
 						onkeydown={(e) => {
 							if (e.key === 'Escape') {
 								query = '';
@@ -410,7 +410,7 @@
 
 	{#if failed}
 		<div class="py-16 text-center">
-			<h2 class="text-2xl font-bold text-white">Something went wrong</h2>
+			<h2 class="text-2xl font-bold text-text-base">Something went wrong</h2>
 			<p class="mt-2 text-base text-text-subdued">Settings couldn't be loaded. {failed}</p>
 			<button class="btn-white mt-6" onclick={load}>Reload</button>
 		</div>
@@ -437,7 +437,7 @@
 		<section data-settings-section>
 			{@render section('account', 'Account')}
 			<Row label={`OpenSpot works without an account. Your library, likes and history are stored on ${THIS_DEVICE}.`}>
-				{#snippet control()}<span class="text-sm text-white">Local profile</span>{/snippet}
+				{#snippet control()}<span class="text-sm text-text-base">Local profile</span>{/snippet}
 			</Row>
 			<Row
 				label={account?.signedIn
@@ -519,7 +519,7 @@
 						<div class="mb-4 flex items-center justify-between gap-4">
 							<span class="text-sm text-text-subdued">Presets</span>
 							<div class="flex items-center gap-3">
-								<button class="text-sm font-bold text-text-subdued hover:text-white disabled:pointer-events-none" disabled={!audio.eq.enabled} onclick={() => resetEq()}>Reset</button>
+								<button class="text-sm font-bold text-text-subdued hover:text-text-base disabled:pointer-events-none" disabled={!audio.eq.enabled} onclick={() => resetEq()}>Reset</button>
 								<Select
 									value={audio.eq.preset ?? '__custom'}
 									label="Equalizer preset"
@@ -567,7 +567,7 @@
 					{#snippet below()}
 						<div class="flex flex-col">
 							{#each local.folders as f (f)}
-								<div class="group flex h-10 items-center gap-3 rounded-sm px-2 text-sm text-white hover:bg-bg-tinted">
+								<div class="group flex h-10 items-center gap-3 rounded-sm px-2 text-sm text-text-base hover:bg-bg-tinted">
 									<Icon icon={FolderIcon} size={16} class="shrink-0 text-text-subdued" />
 									<span class="min-w-0 flex-1 truncate" title={f}>{f}</span>
 									<IconButton icon={XIcon} label="Remove {f.split('/').pop()}" onclick={() => removeLocalFolder(f)} />
@@ -820,7 +820,7 @@
 			<Row id="updates" label="Check for updates" hint={`Version ${version || '…'}`}>
 				{#if updateState.result}
 					<div
-						class="mt-1 text-sm {updateState.result.error ? 'text-text-negative' : 'text-white'}"
+						class="mt-1 text-sm {updateState.result.error ? 'text-text-negative' : 'text-text-base'}"
 						role="status"
 						data-testid="update-result"
 					>
@@ -860,7 +860,7 @@
 									onclick={() => ext(c.url)}
 								>
 									<span class="min-w-0">
-										<span class="text-sm text-white group-hover:underline">{c.name}</span>
+										<span class="text-sm text-text-base group-hover:underline">{c.name}</span>
 										<span class="text-sm text-text-subdued"> · {c.what}</span>
 									</span>
 									<span class="shrink-0 text-xs text-text-subdued">{c.licence}</span>

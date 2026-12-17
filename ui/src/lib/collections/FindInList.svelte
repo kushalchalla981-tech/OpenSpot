@@ -48,7 +48,7 @@
 			type="text"
 			{placeholder}
 			aria-label={placeholder}
-			class="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-text-subdued"
+			class="min-w-0 flex-1 bg-transparent text-sm text-text-base outline-none placeholder:text-text-subdued"
 			onblur={() => {
 				if (!value) open = false;
 			}}
@@ -66,7 +66,7 @@
 			<button
 				type="button"
 				aria-label="Clear search"
-				class="text-text-subdued hover:text-white"
+				class="text-text-subdued hover:text-text-base"
 				onmousedown={(e) => e.preventDefault()}
 				onclick={() => {
 					value = '';

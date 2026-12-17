@@ -158,7 +158,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-	class="fixed inset-0 z-[45] overflow-hidden bg-black text-white select-none {calm ? 'cursor-none' : ''}"
+	class="fixed inset-0 z-[45] overflow-hidden bg-black text-text-base select-none {calm ? 'cursor-none' : ''}"
 	role="dialog"
 	aria-modal="true"
 	{@attach trapFocus()}
@@ -178,7 +178,7 @@
 	{:else}
 		<div
 			class="absolute inset-0 transition-[background] duration-500"
-			style="background:linear-gradient(to bottom,{tint.bg} 0%,{tint.deep} 55%,#000 100%)"
+			style="background:rgb(0 0 0 / 0.35)"
 		></div>
 		{#if backdrop && !npui.fullscreenLyrics}
 			<img
@@ -218,7 +218,7 @@
 			/>
 			{#if context}
 				<div class="min-w-0">
-					<div class="text-xs font-bold tracking-[0.1em] text-white/70 uppercase">Playing from</div>
+					<div class="text-xs font-bold tracking-[0.1em] text-text-base/70 uppercase">Playing from</div>
 					<div class="truncate text-base font-bold">{context}</div>
 				</div>
 			{/if}
@@ -251,7 +251,7 @@
 				{/if}
 				<div class="min-w-0 flex-1 pb-1">
 					<div class="truncate text-3xl leading-[1.15] font-extrabold tracking-[-0.04em]">{now.title}</div>
-					<div class="mt-2 truncate text-base text-white/70">{now.artists}</div>
+					<div class="mt-2 truncate text-base text-text-base/70">{now.artists}</div>
 				</div>
 				{#if song && !local}
 					<IconButton
@@ -269,7 +269,7 @@
 
 			<div class="transition-opacity duration-300 {calm ? 'opacity-0' : 'opacity-100'}">
 				<div class="mt-6 flex items-center gap-3">
-					<span class="min-w-10 text-right text-xs text-white/70 tabular-nums">{clock(position)}</span>
+					<span class="min-w-10 text-right text-xs text-text-base/70 tabular-nums">{clock(position)}</span>
 					{#if now.live}
 						<div class="flex-1 text-center text-xs font-bold">LIVE</div>
 					{:else}
@@ -285,7 +285,7 @@
 							onchange={seekCommit}
 						/>
 					{/if}
-					<span class="min-w-10 text-xs text-white/70 tabular-nums">{clock(duration)}</span>
+					<span class="min-w-10 text-xs text-text-base/70 tabular-nums">{clock(duration)}</span>
 				</div>
 				<div class="mt-4 grid grid-cols-[1fr_auto_1fr] items-center">
 					<div></div>

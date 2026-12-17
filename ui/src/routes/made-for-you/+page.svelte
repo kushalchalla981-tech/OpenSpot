@@ -68,7 +68,7 @@
 
 <div class="relative isolate min-h-full pb-10">
 	<header class="px-[var(--content-spacing)] pt-[123px] pb-[101px]">
-		<h1 class="font-title text-5xl leading-[1.05] font-extrabold text-white">Made for you</h1>
+		<h1 class="font-title text-5xl leading-[1.05] font-extrabold text-text-base">Made for you</h1>
 	</header>
 	<div class="flex flex-col gap-8 px-[var(--content-spacing)]">
 		{#if error}

@@ -24,7 +24,7 @@
 	}: { line: string; fadeTop?: boolean; fadeBottom?: boolean; compact?: boolean } = $props();
 	const mask = $derived(
 		fadeTop || fadeBottom
-			? `linear-gradient(to bottom,${fadeTop ? 'transparent 0,#000 104px' : '#000 0'},${fadeBottom ? '#000 calc(100% - 96px),transparent 100%' : '#000 100%'})`
+			? `none,transparent 100%' : '#000 100%'})`
 			: ''
 	);
 
@@ -117,7 +117,7 @@
 		</div>
 	{:else if status === 'error'}
 		<div class="flex h-full flex-col items-center justify-center gap-4 text-center">
-			<p class="text-2xl font-bold text-white">Couldn't load the lyrics</p>
+			<p class="text-2xl font-bold text-text-base">Couldn't load the lyrics</p>
 			<p class="text-base" style="color:{lineColour}">Check your connection and try again.</p>
 			<button
 				type="button"
@@ -127,7 +127,7 @@
 		</div>
 	{:else if !lyrics || lyrics.instrumental || !lyrics.lines.some((l) => l.text.trim())}
 		<div class="flex h-full items-center justify-center px-4 text-center">
-			<p class="max-w-[600px] text-2xl font-bold text-white">
+			<p class="max-w-[600px] text-2xl font-bold text-text-base">
 				{lyrics?.instrumental
 					? 'Looks like this one is an instrumental. Enjoy the music.'
 					: "Hmm. We don't know the lyrics for this one."}
@@ -147,7 +147,7 @@
 					<button
 						type="button"
 						data-line={i}
-						class="block w-full py-3 text-left transition-[color,opacity] duration-100 ease-out hover:!text-white hover:!opacity-100 {l.text.trim()
+						class="block w-full py-3 text-left transition-[color,opacity] duration-100 ease-out hover:!text-text-base hover:!opacity-100 {l.text.trim()
 							? ''
 							: 'h-[82px]'}"
 						style="color:{isActive || isPast ? '#fff' : lineColour};opacity:{isPast ? 0.6 : 1}"
@@ -163,7 +163,7 @@
 						{/if}
 					</button>
 				{:else}
-					<p class="py-3 text-white">{l.text || ' '}</p>
+					<p class="py-3 text-text-base">{l.text || ' '}</p>
 				{/if}
 			{/each}
 			<p class="mt-10 text-xs font-normal tracking-normal text-text-subdued">{attribution(lyrics)}</p>

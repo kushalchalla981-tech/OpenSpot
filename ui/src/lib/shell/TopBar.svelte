@@ -431,7 +431,7 @@
 			tooltipSide="bottom"
 			disabled={depth === 0}
 			iconSize={16}
-			class="!bg-black/0"
+			class="!bg-transparent"
 			onclick={() => history.back()}
 		/>
 		<IconButton
@@ -443,7 +443,7 @@
 		/>
 		<Tooltip text="OpenSpot" side="bottom">
 			{#snippet trigger(props)}
-				<a {...props} href="/" aria-label="OpenSpot home" class="ml-2 text-white">
+				<a {...props} href="/" aria-label="OpenSpot home" class="ml-2 text-text-base">
 					<Logo size={32} />
 				</a>
 			{/snippet}
@@ -459,8 +459,8 @@
 					href="/"
 					aria-label="Home"
 					class="grid size-12 shrink-0 place-items-center rounded-full bg-bg-highlight transition-transform duration-100 hover:scale-[1.04] {onHome
-						? 'text-white'
-						: 'text-text-subdued hover:text-white'}"
+						? 'text-text-base'
+						: 'text-text-subdued hover:text-text-base'}"
 				>
 					<Icon icon={HouseIcon} size={24} fill={onHome} />
 				</a>
@@ -475,7 +475,7 @@
 					submit();
 				}}
 			>
-				<button type="submit" class="text-text-subdued group-focus-within/search:text-white" aria-label="Search" tabindex="-1">
+				<button type="submit" class="text-text-subdued group-focus-within/search:text-text-base" aria-label="Search" tabindex="-1">
 					<Icon icon={MagnifyingGlassIcon} size={24} />
 				</button>
 				<input
@@ -506,13 +506,13 @@
 					autocorrect="off"
 					autocapitalize="off"
 					writingsuggestions="false"
-					class="h-full min-w-0 flex-1 bg-transparent pl-3 text-base text-white outline-none placeholder:text-text-subdued"
+					class="h-full min-w-0 flex-1 bg-transparent pl-3 text-base text-text-base outline-none placeholder:text-text-subdued"
 				/>
 				{#if value}
 					<button
 						type="button"
 						aria-label="Clear search field"
-						class="mr-2 text-text-subdued hover:text-white"
+						class="mr-2 text-text-subdued hover:text-text-base"
 						onmousedown={(e) => e.preventDefault()}
 						onclick={clearField}
 					>
@@ -531,8 +531,8 @@
 							href="/search"
 							aria-label="Browse"
 							class="ml-3 transition-transform hover:scale-[1.04] {onSearch && !page.url.searchParams.get('q')
-								? 'text-white'
-								: 'text-text-subdued hover:text-white'}"
+								? 'text-text-base'
+								: 'text-text-subdued hover:text-text-base'}"
 						>
 							<Icon icon={CardsIcon} size={24} fill={onSearch && !page.url.searchParams.get('q')} />
 						</a>
@@ -553,7 +553,7 @@
 					onmousedown={(e) => e.preventDefault()}
 				>
 					{#if showRecent}
-						<div role="presentation" class="px-3 pt-2 pb-2 text-base font-bold text-white">Recent searches</div>
+						<div role="presentation" class="px-3 pt-2 pb-2 text-base font-bold text-text-base">Recent searches</div>
 					{:else}
 						<!-- Keyboard legend (search-and-browse.md §3). -->
 						<div aria-hidden="true" class="flex h-6 items-center justify-between px-2 text-xs text-text-subdued">
@@ -579,15 +579,15 @@
 								tabindex="-1"
 								aria-selected={active === i}
 								class="group/row flex h-12 cursor-default items-center gap-3 rounded-sm px-3 text-base {active === i
-									? 'bg-white/10'
-									: 'hover:bg-white/10'}"
+									? 'bg-bg-tinted-highlight'
+									: 'hover:bg-bg-tinted-highlight'}"
 								onmousedown={(e) => {
 									e.preventDefault();
 									pick(r);
 								}}
 							>
 								<Icon icon={MagnifyingGlassIcon} size={24} class="text-text-subdued" />
-								<span class="min-w-0 flex-1 truncate text-white">
+								<span class="min-w-0 flex-1 truncate text-text-base">
 									<span class="font-bold">{b}</span>{rest}
 								</span>
 							</div>
@@ -603,8 +603,8 @@
 								tabindex="-1"
 								aria-selected={active === i}
 								class="group/row flex h-16 cursor-default items-center gap-3 rounded-sm px-3 {active === i
-									? 'bg-white/10'
-									: 'hover:bg-white/10'}"
+									? 'bg-bg-tinted-highlight'
+									: 'hover:bg-bg-tinted-highlight'}"
 								data-testid={r.kind === 'recent' ? 'search-recent' : 'search-suggestion'}
 								onmousedown={(e) => {
 									if (e.button !== 0) return;
@@ -619,7 +619,7 @@
 									class="size-12 shrink-0 bg-bg-menu object-cover {it.round ? 'rounded-full' : 'rounded-sm'}"
 								/>
 								<div class="min-w-0 flex-1">
-									<div class="truncate text-base text-white">{it.title}</div>
+									<div class="truncate text-base text-text-base">{it.title}</div>
 									<div class="truncate text-sm text-text-subdued">{it.sub}</div>
 								</div>
 								{#if r.kind === 'recent'}
@@ -629,7 +629,7 @@
 										aria-label="Remove"
 										aria-hidden="true"
 										tabindex="-1"
-										class="text-text-subdued opacity-0 group-hover/row:opacity-100 hover:text-white {active === i
+										class="text-text-subdued opacity-0 group-hover/row:opacity-100 hover:text-text-base {active === i
 											? 'opacity-100'
 											: ''}"
 										onmousedown={(e) => act(e, () => removeRecent(it.id))}
@@ -644,7 +644,7 @@
 										tabindex="-1"
 										class="grid size-8 shrink-0 place-items-center transition-transform hover:scale-[1.04] {liked
 											? 'text-accent'
-											: `text-text-subdued hover:text-white ${active === i ? '' : 'opacity-0 group-hover/row:opacity-100'}`}"
+											: `text-text-subdued hover:text-text-base ${active === i ? '' : 'opacity-0 group-hover/row:opacity-100'}`}"
 										onmousedown={(e) => act(e, () => toggleLike(song))}
 									>
 										<Icon icon={liked ? CheckCircleIcon : PlusCircleIcon} size={16} fill={liked} />
@@ -664,7 +664,7 @@
 										tabindex="-1"
 										class="grid size-8 shrink-0 place-items-center transition-transform hover:scale-[1.04] {saved
 											? 'text-accent'
-											: `text-text-subdued hover:text-white ${active === i ? '' : 'opacity-0 group-hover/row:opacity-100'}`}"
+											: `text-text-subdued hover:text-text-base ${active === i ? '' : 'opacity-0 group-hover/row:opacity-100'}`}"
 										onmousedown={(e) => act(e, () => toggleInLibrary(lib))}
 									>
 										<Icon icon={saved ? CheckCircleIcon : PlusCircleIcon} size={16} fill={saved} />
@@ -690,8 +690,8 @@
 					type="button"
 					aria-label={bell.count ? `What's New (${bell.count} new)` : "What's New"}
 					class="relative grid size-8 place-items-center rounded-full transition-transform hover:scale-[1.04] {page.url.pathname === '/content-feed'
-						? 'text-white'
-						: 'text-text-subdued hover:text-white'}"
+						? 'text-text-base'
+						: 'text-text-subdued hover:text-text-base'}"
 					onclick={() => goto('/content-feed')}
 				>
 					<Icon icon={BellIcon} size={16} fill={page.url.pathname === '/content-feed'} />

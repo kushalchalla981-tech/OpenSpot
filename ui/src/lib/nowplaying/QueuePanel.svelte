@@ -299,11 +299,11 @@
 	<!-- parity3 P3-9: "Now playing" right under the panel header (no empty band) -->
 	<div role="row" class="flex items-start justify-between gap-2 px-2 {first ? 'pt-2' : 'pt-[29px]'} pb-[7px]">
 		<div role="rowheader" class="contents">
-		<h3 class="min-w-0 text-base leading-[22px] font-bold text-white">{text}</h3>
+		<h3 class="min-w-0 text-base leading-[22px] font-bold text-text-base">{text}</h3>
 		{#if action}
 			<button
 				type="button"
-				class="shrink-0 text-sm font-bold text-text-subdued hover:text-white hover:underline"
+				class="shrink-0 text-sm font-bold text-text-subdued hover:text-text-base hover:underline"
 				onclick={action.run}>{action.label}</button
 			>
 		{/if}
@@ -320,7 +320,7 @@
 			aria-selected={tab === id}
 			class="h-8 rounded-full px-3 text-sm transition-colors {tab === id
 				? 'bg-white text-black'
-				: 'bg-white/[0.07] text-white hover:bg-white/[0.1]'}"
+				: 'bg-white/[0.07] text-text-base hover:bg-white/[0.1]'}"
 			onclick={() => (tab = id as 'queue' | 'recent')}>{label}</button
 		>
 	{/each}
@@ -331,11 +331,11 @@
 		{#if recentError}
 			<p class="px-2 pt-8 text-center text-sm text-text-subdued">
 				Couldn't load your recently played songs.
-				<button type="button" class="font-bold text-white hover:underline" onclick={loadRecent}>Try again</button>
+				<button type="button" class="font-bold text-text-base hover:underline" onclick={loadRecent}>Try again</button>
 			</p>
 		{:else if recent && !recent.length}
 			<div class="flex flex-col items-center gap-2 px-4 pt-16 text-center">
-				<h3 class="text-xl font-bold text-white">Nothing played yet</h3>
+				<h3 class="text-xl font-bold text-text-base">Nothing played yet</h3>
 				<p class="text-base text-text-subdued">Songs you play will show up here.</p>
 			</div>
 		{:else if recent}
@@ -386,7 +386,7 @@
 				<div role="row"><div role="gridcell" class="px-2 pb-2">
 					<button
 						type="button"
-						class="text-sm font-bold text-text-subdued hover:text-white hover:underline"
+						class="text-sm font-bold text-text-subdued hover:text-text-base hover:underline"
 						onclick={() => (earlierLimit += PAGE)}>Show more</button
 					>
 				</div></div>
@@ -396,7 +396,7 @@
 			<div role="row"><div role="gridcell" class="px-2 pt-2">
 				<button
 					type="button"
-					class="text-sm font-bold text-text-subdued hover:text-white hover:underline"
+					class="text-sm font-bold text-text-subdued hover:text-text-base hover:underline"
 					data-queue-earlier
 					onclick={() => (showEarlier = true)}
 					>{earlier.length === 1 ? 'Show 1 earlier song' : `Show ${earlier.length} earlier songs`}</button
@@ -412,7 +412,7 @@
 
 	{#if !upcoming.length && !view.autoplay.length}
 		<div role="row" class="flex flex-col items-center gap-4 px-4 pt-16 text-center"><div role="gridcell" class="contents">
-			<h3 class="text-xl font-bold text-white">Add to your queue</h3>
+			<h3 class="text-xl font-bold text-text-base">Add to your queue</h3>
 			<p class="text-base text-text-subdued">
 				Tap ‘Add to queue’ from a track's menu to see it here
 			</p>
@@ -424,7 +424,7 @@
 			{#if nowRow && !autoplayOn}
 				<p class="mt-4 text-sm text-text-subdued">
 					Autoplay is off.
-					<button type="button" class="font-bold text-white hover:underline" onclick={() => setAutoplay(true)}
+					<button type="button" class="font-bold text-text-base hover:underline" onclick={() => setAutoplay(true)}
 						>Turn on</button
 					>
 					to keep listening when your queue ends.
@@ -450,7 +450,7 @@
 				{@render heading('Next: Autoplay')}
 				<div role="row"><div role="gridcell" class="-mt-1 px-2 pb-2 text-sm text-text-subdued">
 					Autoplay keeps similar music going.
-					<button type="button" class="font-bold text-white hover:underline" onclick={() => setAutoplay(false)}
+					<button type="button" class="font-bold text-text-base hover:underline" onclick={() => setAutoplay(false)}
 						>Turn off</button
 					>
 				</div></div>
@@ -459,7 +459,7 @@
 		{:else if !autoplayOn && !more}
 			<div role="row"><div role="gridcell" class="px-2 pt-6 text-sm text-text-subdued">
 				Autoplay is off.
-				<button type="button" class="font-bold text-white hover:underline" onclick={() => setAutoplay(true)}
+				<button type="button" class="font-bold text-text-base hover:underline" onclick={() => setAutoplay(true)}
 					>Turn on</button
 				>
 				to keep listening when your queue ends.

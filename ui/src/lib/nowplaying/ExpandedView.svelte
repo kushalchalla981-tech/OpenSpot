@@ -81,9 +81,9 @@
 				type="button"
 				aria-label={label}
 				aria-pressed={on}
-				class="grid size-8 place-items-center rounded-full transition-[color,transform] duration-100 hover:scale-[1.04] hover:text-white active:scale-100 {on
-					? 'text-white'
-					: 'text-white/70'}"
+				class="grid size-8 place-items-center rounded-full transition-[color,transform] duration-100 hover:scale-[1.04] hover:text-text-base active:scale-100 {on
+					? 'text-text-base'
+					: 'text-text-base/70'}"
 				onclick={run}
 			>
 				<Icon {icon} size={16} fill={on} />
@@ -103,7 +103,7 @@
 		{:else if mode === 'artwork'}
 			<div
 				class="flex h-full flex-col items-center justify-center gap-6 px-16 py-20"
-				style="background:linear-gradient(to bottom,{tint.bg},{tint.deep})"
+				style="background:rgb(0 0 0 / 0.35)"
 			>
 				<img
 					src={thumb(now.thumbnail, 720)}
@@ -111,11 +111,11 @@
 					class="aspect-square h-[60%] max-h-[640px] max-w-full rounded-lg object-cover shadow-[0_8px_40px_rgba(0,0,0,.6)]"
 				/>
 				<div class="max-w-full text-center">
-					<div class="truncate text-2xl font-bold text-white">
+					<div class="truncate text-2xl font-bold text-text-base">
 						{#if song?.album_id}<a class="hover:underline" href={albumHref(song.album_id)}>{now.title}</a>{:else}{now.title}{/if}
 					</div>
-					<div class="mt-1 truncate text-base text-white/70">
-						{#if artistId}<a class="hover:text-white hover:underline" href={artistHref(artistId)}>{now.artists}</a>{:else}{now.artists}{/if}
+					<div class="mt-1 truncate text-base text-text-base/70">
+						{#if artistId}<a class="hover:text-text-base hover:underline" href={artistHref(artistId)}>{now.artists}</a>{:else}{now.artists}{/if}
 					</div>
 				</div>
 			</div>
@@ -126,7 +126,7 @@
 				{/if}
 				<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
 				<div class="absolute bottom-10 left-16 right-16">
-					<a href={artistId ? artistHref(artistId) : undefined} class="text-5xl leading-none font-extrabold tracking-[-0.04em] text-white hover:underline">
+					<a href={artistId ? artistHref(artistId) : undefined} class="text-5xl leading-none font-extrabold tracking-[-0.04em] text-text-base hover:underline">
 						{artist?.name ?? now.artists}
 					</a>
 				</div>
@@ -140,7 +140,7 @@
 
 	{#if playback.queue.sourceName}
 		<!-- Spotify: the context playing from, top-left (parity3) -->
-		<p class="pointer-events-none absolute top-4 left-6 max-w-[40%] truncate text-base leading-8 font-bold text-white">
+		<p class="pointer-events-none absolute top-4 left-6 max-w-[40%] truncate text-base leading-8 font-bold text-text-base">
 			{playback.queue.sourceName}
 		</p>
 	{/if}
@@ -152,7 +152,7 @@
 		{#if canSwitch()}
 			<button
 				type="button"
-				class="flex h-8 items-center gap-2 rounded-full bg-white/10 px-3 text-sm font-bold text-white transition-transform hover:scale-[1.04] hover:bg-white/20 active:scale-100 disabled:opacity-50"
+				class="flex h-8 items-center gap-2 rounded-full bg-white/10 px-3 text-sm font-bold text-text-base transition-transform hover:scale-[1.04] hover:bg-white/20 active:scale-100 disabled:opacity-50"
 				disabled={video.switching !== null}
 				onclick={() => {
 					const on = !videoSide();

@@ -36,7 +36,7 @@
 	role="alert"
 >
 	<Icon icon={offline ? WifiSlashIcon : WarningCircleIcon} size={56} class="text-text-subdued" />
-	<h2 class="text-2xl font-bold text-white">
+	<h2 class="text-2xl font-bold text-text-base">
 		{title ?? (offline ? 'No internet connection available' : 'Something went wrong')}
 	</h2>
 	<p class="text-base text-text-subdued">

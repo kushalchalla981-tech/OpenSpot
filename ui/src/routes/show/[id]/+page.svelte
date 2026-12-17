@@ -206,7 +206,7 @@
 	<StickyHeader title={show.title} tint={tint?.color} sentinel={bar} />
 	<PageHeader type="Podcast" title={show.title} image={show.thumbnail} bind:tintOut={tint}>
 		{#snippet meta()}
-			<span class="-mt-1 text-xl font-bold text-white">{show.author}</span>
+			<span class="-mt-1 text-xl font-bold text-text-base">{show.author}</span>
 		{/snippet}
 	</PageHeader>
 
@@ -214,7 +214,7 @@
 		{#if tint}
 			<div
 				class="pointer-events-none absolute inset-x-0 top-0 h-[232px]"
-				style="background:linear-gradient(rgb({channels(tint.color)} / 0.7), transparent)"
+				style="background:rgb(0 0 0 / 0.35)"
 			></div>
 			<div class="noise pointer-events-none absolute inset-x-0 top-0 h-[232px]"></div>
 		{/if}
@@ -226,17 +226,17 @@
 		<div class="relative flex flex-col gap-8 px-[var(--content-spacing)] pb-10">
 			{#if show.description}
 				<section>
-					<h2 class="mb-4 font-title text-xl font-bold text-white">About</h2>
+					<h2 class="mb-4 font-title text-xl font-bold text-text-base">About</h2>
 					<p class="text-base whitespace-pre-line text-text-subdued {aboutOpen ? '' : 'line-clamp-3'}">{show.description}</p>
 					{#if show.description.length > 240}
-						<button type="button" class="mt-2 text-base font-bold text-white hover:underline" onclick={() => (aboutOpen = !aboutOpen)}>
+						<button type="button" class="mt-2 text-base font-bold text-text-base hover:underline" onclick={() => (aboutOpen = !aboutOpen)}>
 							{aboutOpen ? 'Show less' : '... Show more'}
 						</button>
 					{/if}
 					{#if show.episodeCount}
 						<div class="mt-4 flex gap-2">
-							<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-white">{show.episodeCount} episodes</span>
-							<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-white">{show.source === 'rss' ? 'RSS' : 'YouTube'}</span>
+							<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-text-base">{show.episodeCount} episodes</span>
+							<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-text-base">{show.source === 'rss' ? 'RSS' : 'YouTube'}</span>
 						</div>
 					{/if}
 				</section>
@@ -244,10 +244,10 @@
 
 			<section>
 				<div class="mb-2 flex items-center justify-between gap-4">
-					<h2 class="font-title text-xl font-bold text-white">All Episodes</h2>
+					<h2 class="font-title text-xl font-bold text-text-base">All Episodes</h2>
 					<button
 						type="button"
-						class="flex items-center gap-1 text-sm text-text-subdued hover:text-white"
+						class="flex items-center gap-1 text-sm text-text-subdued hover:text-text-base"
 						onclick={sortMenu}
 					>
 						{sort === 'newest' ? 'Newest' : 'Oldest'}

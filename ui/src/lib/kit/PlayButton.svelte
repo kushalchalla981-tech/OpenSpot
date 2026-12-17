@@ -42,7 +42,7 @@
 			type="button"
 			aria-label={name}
 			class="btn-play shrink-0 {tone === 'white'
-				? 'bg-white hover:bg-white active:bg-text-subdued active:scale-100'
+				? '!bg-text-base !text-bg-app hover:!bg-text-base active:!bg-text-subdued active:scale-100'
 				: ''} {className}"
 			style="width:{px}px;height:{px}px"
 			onclick={(e) => {

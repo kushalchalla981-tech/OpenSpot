@@ -525,7 +525,7 @@
 						{#if sortable}
 							<button
 								type="button"
-								class="flex min-w-0 items-center gap-1 hover:text-white {icon ? 'text-white' : ''}"
+								class="flex min-w-0 items-center gap-1 hover:text-text-base {icon ? 'text-text-base' : ''}"
 								onclick={() => clickHeader(col)}
 							>
 								{#if col === 'duration'}

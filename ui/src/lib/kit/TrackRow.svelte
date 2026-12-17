@@ -103,7 +103,7 @@
 	// Hover and selection reveal the same things (spec: "Selected … same reveals as hover").
 	const reveal = 'opacity-0 group-hover:opacity-100 group-data-[selected=true]:opacity-100';
 	const sub =
-		'text-text-subdued group-hover:text-white group-data-[selected=true]:text-white';
+		'text-text-subdued group-hover:text-text-base group-data-[selected=true]:text-text-base';
 	let moreBtn = $state<HTMLButtonElement | null>(null);
 	// stream: tilefix — art that fails to load shows the placeholder note, not a broken image.
 	let failedArt = $state<string | null | undefined>(null);
@@ -124,7 +124,7 @@
 			draggable={!unavailable}
 			class="group relative grid {compact ? 'h-8' : 'h-14'} select-none items-center gap-4 rounded-sm px-4 {selected
 				? 'bg-bg-selected'
-				: 'hover:bg-bg-tinted'} {focused ? 'outline outline-1 -outline-offset-1 outline-white/40' : ''}"
+				: 'hover:bg-bg-tinted'} {focused ? 'outline outline-1 -outline-offset-1 outline-border-control' : ''}"
 			style="grid-template-columns:{template}"
 			onclick={(e) => onselect?.(e)}
 			ondblclick={() => !unavailable && onplay?.()}
@@ -165,7 +165,7 @@
 						{#if !unavailable}
 							<button
 								type="button"
-								class="invisible absolute inset-0 grid place-items-center text-white group-hover:visible"
+								class="invisible absolute inset-0 grid place-items-center text-text-base group-hover:visible"
 								aria-label={playing ? 'Pause' : `Play ${song.title} by ${song.artists}`}
 								onclick={(e) => {
 									e.stopPropagation();
@@ -204,7 +204,7 @@
 						{/if}
 						<div class="min-w-0">
 							<div
-								class="truncate text-base leading-[22px] {current ? 'text-accent-text' : 'text-white'}"
+								class="truncate text-base leading-[22px] {current ? 'text-accent-text' : 'text-text-base'}"
 								title={song.title}
 							>
 								{song.title}
@@ -276,7 +276,7 @@
 										aria-label={liked ? 'Add to playlist' : 'Add to Liked Songs'}
 										class="grid size-4 place-items-center transition-transform duration-100 hover:scale-[1.04] {liked
 											? `text-accent ${likedOnHover ? reveal : ''}`
-											: `text-text-subdued hover:text-white ${reveal}`}"
+											: `text-text-subdued hover:text-text-base ${reveal}`}"
 										onclick={(e) => {
 											e.stopPropagation();
 											openSavedIn(e, song);
@@ -302,7 +302,7 @@
 									bind:this={moreBtn}
 									type="button"
 									aria-label={`More options for ${song.title}`}
-									class="grid size-4 place-items-center text-white transition-transform duration-100 hover:scale-[1.04] {reveal}"
+									class="grid size-4 place-items-center text-text-base transition-transform duration-100 hover:scale-[1.04] {reveal}"
 									onclick={(e) => {
 										e.stopPropagation();
 										if (moreBtn) onmenu?.(moreBtn);

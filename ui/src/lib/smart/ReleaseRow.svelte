@@ -38,7 +38,7 @@
 	<!-- Spotify: a 176x99 (16:9) box, the square art centred on a grey fade. -->
 	<div
 		class="relative flex h-[99px] w-[176px] shrink-0 justify-center overflow-hidden rounded-sm"
-		style="background-image:linear-gradient(#535353,#121212)"
+		style="background-image:none"
 	>
 		<img
 			src={thumb(release.thumbnail, 240)}

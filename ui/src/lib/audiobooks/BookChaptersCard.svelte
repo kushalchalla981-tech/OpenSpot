@@ -33,15 +33,15 @@
 	<div class="rounded-lg bg-bg-highlight p-4" data-testid="np-book-chapters">
 		<div class="flex items-center justify-between gap-2 pb-2">
 			<div class="min-w-0">
-				<h3 class="text-base font-bold text-white">Chapters</h3>
-				<a href={bookHref(data.book.id)} class="block truncate text-sm text-text-subdued hover:text-white hover:underline"
+				<h3 class="text-base font-bold text-text-base">Chapters</h3>
+				<a href={bookHref(data.book.id)} class="block truncate text-sm text-text-subdued hover:text-text-base hover:underline"
 					>{data.book.title} • {active + 1} of {data.chapters.length}</a
 				>
 			</div>
 			{#if data.chapters.length > 3}
 				<button
 					type="button"
-					class="shrink-0 text-sm font-bold text-text-subdued hover:text-white hover:underline"
+					class="shrink-0 text-sm font-bold text-text-subdued hover:text-text-base hover:underline"
 					onclick={() => (expanded = !expanded)}>{expanded ? 'Show less' : 'Show all'}</button
 				>
 			{/if}

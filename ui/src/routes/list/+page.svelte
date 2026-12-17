@@ -86,7 +86,7 @@
 </script>
 
 <div class="px-[var(--content-spacing)] pt-6 pb-10">
-	<h1 class="mb-4 font-title text-xl font-bold text-white">{title}</h1>
+	<h1 class="mb-4 font-title text-xl font-bold text-text-base">{title}</h1>
 	{#if error}
 		<ErrorState message="Try reloading the page." onRetry={() => load(page.url)} />
 	{:else if !shown}

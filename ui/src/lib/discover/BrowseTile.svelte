@@ -52,7 +52,7 @@
 	draggable="false"
 >
 	<span
-		class="absolute top-0 left-0 block max-w-[70%] p-4 font-title font-bold text-white [hyphens:manual] [overflow-wrap:normal] [word-break:normal] {size ===
+		class="absolute top-0 left-0 block max-w-[70%] p-4 font-title font-bold text-text-base [hyphens:manual] [overflow-wrap:normal] [word-break:normal] {size ===
 		'lg'
 			? 'text-xl leading-7 tile-title-lg'
 			: 'text-base leading-5 tile-title'}">{title}</span

@@ -53,7 +53,7 @@
 <Modal bind:open={credits.open} title="Credits" width={480}>
 	{#if credits.song}
 		<div class="mb-6">
-			<div class="truncate text-base font-bold text-white">{credits.song.title}</div>
+			<div class="truncate text-base font-bold text-text-base">{credits.song.title}</div>
 			<div class="truncate text-sm text-text-subdued">{credits.song.artists}</div>
 		</div>
 	{/if}
@@ -67,13 +67,13 @@
 		<div class="flex flex-col gap-6" data-testid="credits">
 			{#each data.sections as g (g.title)}
 				<section>
-					<h3 class="mb-2 text-base font-bold text-white">{g.title}</h3>
+					<h3 class="mb-2 text-base font-bold text-text-base">{g.title}</h3>
 					<ul class="flex flex-col gap-1">
 						{#each g.people as n (n.name)}
 							<li class="flex min-h-10 items-center justify-between gap-4">
 								<button
 									type="button"
-									class="min-w-0 truncate text-left text-base text-white hover:underline"
+									class="min-w-0 truncate text-left text-base text-text-base hover:underline"
 									onclick={() => openName(n)}
 								>
 									{n.name}
@@ -82,7 +82,7 @@
 									{@const following = isInLibrary(artistItem(n))}
 									<button
 										type="button"
-										class="shrink-0 rounded-full border border-white/40 px-3 py-1 text-sm font-bold text-white transition-transform duration-100 hover:scale-[1.04] hover:border-white"
+										class="shrink-0 rounded-full border border-white/40 px-3 py-1 text-sm font-bold text-text-base transition-transform duration-100 hover:scale-[1.04] hover:border-white"
 										onclick={() => toggleInLibrary(artistItem(n))}
 									>
 										{following ? 'Following' : 'Follow'}
@@ -95,7 +95,7 @@
 			{/each}
 			{#if data.source}
 				<section>
-					<h3 class="mb-1 text-base font-bold text-white">Source</h3>
+					<h3 class="mb-1 text-base font-bold text-text-base">Source</h3>
 					<p class="text-sm text-text-subdued">{data.source}</p>
 				</section>
 			{/if}

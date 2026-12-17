@@ -59,7 +59,7 @@
 		</div>
 	</div>
 	<div class="min-w-0">
-		<span class="line-clamp-1 text-base leading-[22px] text-white" {title}>{title}</span>
+		<span class="line-clamp-1 text-base leading-[22px] text-text-base" {title}>{title}</span>
 		{#if subtitle}<p class="mt-0.5 line-clamp-1 text-sm leading-[19px] text-text-subdued">{subtitle}</p>{/if}
 	</div>
 </div>

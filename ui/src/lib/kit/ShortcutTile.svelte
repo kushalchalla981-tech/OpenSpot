@@ -96,16 +96,16 @@
 	<div class="flex min-w-0 flex-1 flex-col justify-center gap-1 pr-12 pl-2">
 		<!-- a11y: the title is the tile's keyboard entry point (open), like Card's. -->
 		{#if href}
-			<a {href} data-card-primary class="line-clamp-2 text-sm leading-4 font-bold text-white focus-visible:outline-offset-2">{title}</a>
+			<a {href} data-card-primary class="line-clamp-2 text-sm leading-4 font-bold text-text-base focus-visible:outline-offset-2">{title}</a>
 		{:else if onclick}
 			<button
 				type="button"
 				data-card-primary
-				class="line-clamp-2 text-left text-sm leading-4 font-bold text-white"
+				class="line-clamp-2 text-left text-sm leading-4 font-bold text-text-base"
 				onclick={(e) => onclick?.(e)}>{title}</button
 			>
 		{:else}
-			<span class="line-clamp-2 text-sm leading-4 font-bold text-white">{title}</span>
+			<span class="line-clamp-2 text-sm leading-4 font-bold text-text-base">{title}</span>
 		{/if}
 		{#if progress !== undefined}
 			<span class="block h-[3px] w-full max-w-[100px] overflow-hidden rounded-full bg-white/30">

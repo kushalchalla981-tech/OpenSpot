@@ -65,7 +65,7 @@
 
 <button
 	type="button"
-	class="flex h-8 items-center gap-2 rounded-sm px-2 text-sm text-white/70 transition-transform duration-50 hover:scale-[1.04] hover:text-white"
+	class="flex h-8 items-center gap-2 rounded-sm px-2 text-sm text-text-base/70 transition-transform duration-50 hover:scale-[1.04] hover:text-text-base"
 	onclick={open}
 >
 	<span>{label}</span>

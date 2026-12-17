@@ -72,7 +72,7 @@
 	<div class="flex items-center gap-4 rounded-md bg-bg-highlight px-4 py-4">
 		<Icon icon={selected === 'auto' ? LaptopIcon : iconFor(nameOf(selected))} size={32} class="shrink-0 text-accent" />
 		<div class="min-w-0">
-			<div class="text-sm font-bold text-white">Current device</div>
+			<div class="text-sm font-bold text-text-base">Current device</div>
 			<div class="truncate text-base font-bold text-accent-text">{nameOf(selected)}</div>
 			<div class="flex items-center gap-2 text-sm text-text-subdued">
 				{#if playback.now}<Equalizer size={12} playing={!playback.paused} />{/if}
@@ -81,7 +81,7 @@
 		</div>
 	</div>
 
-	<h3 class="px-2 pt-8 pb-2 text-base font-bold text-white">Select another output</h3>
+	<h3 class="px-2 pt-8 pb-2 text-base font-bold text-text-base">Select another output</h3>
 	{#if loading && !list.length}
 		{#each [0, 1, 2] as i (i)}
 			<div class="flex h-14 items-center gap-4 px-2">
@@ -92,7 +92,7 @@
 	{:else if failed && !list.length}
 		<p class="px-2 text-sm text-text-subdued">
 			Couldn't list the output devices.
-			<button type="button" class="font-bold text-white hover:underline" onclick={() => refreshDevices().then(() => (failed = false)).catch(() => {})}
+			<button type="button" class="font-bold text-text-base hover:underline" onclick={() => refreshDevices().then(() => (failed = false)).catch(() => {})}
 				>Try again</button
 			>
 		</p>
@@ -109,7 +109,7 @@
 					size={24}
 					class="shrink-0 text-text-subdued"
 				/>
-				<span class="min-w-0 flex-1 truncate text-base text-white">{d.description || d.name}</span>
+				<span class="min-w-0 flex-1 truncate text-base text-text-base">{d.description || d.name}</span>
 				{#if switching === d.name}
 					<span class="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></span>
 				{/if}

@@ -35,7 +35,7 @@
 					<img src={thumb(c.img, 80)} alt="" class="size-10 shrink-0 rounded object-cover" loading="lazy" />
 				{/if}
 				<span class="min-w-0 flex-1">
-					<span class="block truncate text-base {on ? 'text-accent-text' : 'text-white'}">{c.title}</span>
+					<span class="block truncate text-base {on ? 'text-accent-text' : 'text-text-base'}">{c.title}</span>
 					<span class="block text-sm text-text-subdued tabular-nums">{c.startLabel}</span>
 				</span>
 			</button>

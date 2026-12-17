@@ -40,7 +40,7 @@
 		class="size-28 shrink-0 rounded-lg bg-bg-menu object-cover shadow-card-image"
 	/>
 	<div class="flex min-w-0 flex-1 flex-col gap-1">
-		<a {href} class="line-clamp-2 text-base font-bold text-white hover:underline" onclick={() => onOpen?.()}
+		<a {href} class="line-clamp-2 text-base font-bold text-text-base hover:underline" onclick={() => onOpen?.()}
 			>{episode.title}</a
 		>
 		<p class="truncate text-sm text-text-subdued">

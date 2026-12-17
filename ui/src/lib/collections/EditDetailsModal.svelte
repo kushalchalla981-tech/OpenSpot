@@ -156,7 +156,7 @@
 				</div>
 			{/if}
 			<div
-				class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/70 text-white opacity-0 transition-opacity duration-100 group-hover:opacity-100"
+				class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-bg-app/80 text-text-base opacity-0 transition-opacity duration-100 group-hover:opacity-100"
 			>
 				<Icon icon={PencilSimpleIcon} size={48} />
 				<span class="text-base">Choose photo</span>
@@ -164,7 +164,7 @@
 			<button
 				type="button"
 				aria-label="Photo options"
-				class="absolute top-2 right-2 grid size-8 place-items-center rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 hover:scale-[1.04]"
+				class="absolute top-2 right-2 grid size-8 place-items-center rounded-full bg-bg-app/70 text-text-base opacity-0 group-hover:opacity-100 hover:scale-[1.04]"
 				onclick={coverMenu}
 			>
 				<Icon icon={DotsThreeIcon} size={20} />
@@ -175,7 +175,7 @@
 				{#if nameFocus}
 					<span
 						class="absolute -top-2 left-2.5 rounded-sm px-1 text-xs font-bold text-text-subdued"
-						style="background:linear-gradient(transparent 45%, var(--color-bg-elevated-highlight) 45%)">Name</span
+						style="background:rgb(0 0 0 / 0.35)">Name</span
 					>
 				{/if}
 				<input
@@ -184,7 +184,7 @@
 					maxlength={NAME_MAX}
 					placeholder="Add a name"
 					aria-label="Name"
-					class="h-10 w-full rounded-sm border border-transparent bg-bg-tinted px-3 text-sm text-white outline-none placeholder:text-text-subdued focus:border-[#535353] focus:bg-bg-elevated-highlight"
+					class="h-10 w-full rounded-sm border border-transparent bg-bg-tinted px-3 text-sm text-text-base outline-none placeholder:text-text-subdued focus:border-[#535353] focus:bg-bg-elevated-highlight"
 					onfocus={() => (nameFocus = true)}
 					onblur={() => (nameFocus = false)}
 					onkeydown={(e) => e.key === 'Enter' && save()}
@@ -194,7 +194,7 @@
 				{#if descFocus}
 					<span
 						class="absolute -top-2 left-2.5 z-[1] rounded-sm px-1 text-xs font-bold text-text-subdued"
-						style="background:linear-gradient(transparent 45%, var(--color-bg-elevated-highlight) 45%)">Description</span
+						style="background:rgb(0 0 0 / 0.35)">Description</span
 					>
 				{/if}
 				<textarea
@@ -202,7 +202,7 @@
 					maxlength={DESC_MAX}
 					placeholder="Add an optional description"
 					aria-label="Description"
-					class="h-[124px] w-full resize-none rounded-sm border border-transparent bg-bg-tinted p-2 pb-7 text-sm text-white outline-none placeholder:text-text-subdued focus:border-[#535353] focus:bg-bg-elevated-highlight"
+					class="h-[124px] w-full resize-none rounded-sm border border-transparent bg-bg-tinted p-2 pb-7 text-sm text-text-base outline-none placeholder:text-text-subdued focus:border-[#535353] focus:bg-bg-elevated-highlight"
 					onfocus={() => (descFocus = true)}
 					onblur={() => (descFocus = false)}
 				></textarea>
@@ -223,7 +223,7 @@
 		{/if}
 		<button type="button" class="btn-white" disabled={saving} onclick={save}>Save</button>
 	</div>
-	<p class="mt-3 text-xs font-bold text-white">
+	<p class="mt-3 text-xs font-bold text-text-base">
 		{local
 			? `The picture you choose is copied into OpenSpot and stays on ${THIS_DEVICE}.`
 			: 'The picture you choose is also uploaded to your YouTube Music playlist. Make sure you have the right to use it.'}

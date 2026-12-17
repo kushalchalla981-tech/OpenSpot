@@ -171,11 +171,11 @@
 		<img src={thumb(album.artistThumbnail, 48)} alt="" class="mr-1 size-6 rounded-full object-cover" />
 	{/if}
 	{#each runs as r, i (i)}
-		{#if i > 0}<span class="font-bold text-white">{', '}</span>{/if}
+		{#if i > 0}<span class="font-bold text-text-base">{', '}</span>{/if}
 		{#if r.id && !api.isLocalId(r.id)}
-			<a href={actions.artistHref(r.id)} class="font-bold text-white hover:underline">{r.text}</a>
+			<a href={actions.artistHref(r.id)} class="font-bold text-text-base hover:underline">{r.text}</a>
 		{:else}
-			<span class="font-bold text-white">{r.text}</span>
+			<span class="font-bold text-text-base">{r.text}</span>
 		{/if}
 	{/each}
 	{#if kind.year}<span class="mx-1" aria-hidden="true">•</span><span>{kind.year}</span>{/if}
@@ -243,7 +243,7 @@
 				{#snippet empty()}
 					<div class="py-10 text-center">
 						{#if query.trim()}
-							<p class="text-base font-bold text-white">Couldn't find "{query.trim()}"</p>
+							<p class="text-base font-bold text-text-base">Couldn't find "{query.trim()}"</p>
 							<p class="mt-2 text-sm text-text-subdued">Try searching again using a different spelling or keyword.</p>
 						{:else}
 							<p class="text-base text-text-subdued">This album has no songs available.</p>

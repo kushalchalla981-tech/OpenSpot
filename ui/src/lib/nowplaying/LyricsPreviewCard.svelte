@@ -64,12 +64,12 @@
 		onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openExpanded('lyrics'))}
 	>
 		<div class="flex shrink-0 items-center justify-between gap-2">
-			<h3 class="text-base font-bold text-white">Lyrics preview</h3>
+			<h3 class="text-base font-bold text-text-base">Lyrics preview</h3>
 			{#if playback.now && !api.isLocalId(playback.now.videoId)}
 				<button
 					type="button"
 					aria-label="Share lyrics"
-					class="-my-1 grid size-8 place-items-center rounded-full bg-black/30 text-white transition-transform hover:scale-[1.04]"
+					class="-my-1 grid size-8 place-items-center rounded-full bg-black/30 text-text-base transition-transform hover:scale-[1.04]"
 					onclick={share}
 					onkeydown={(e) => e.stopPropagation()}
 				>
@@ -83,7 +83,7 @@
 		<div
 			aria-hidden="true"
 			class="min-h-0 flex-1 overflow-hidden text-xl leading-8 font-bold tracking-[-0.01em]"
-			style="mask-image:linear-gradient(to bottom,#000 55%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent)"
+			style="mask-image:none;-webkit-mask-image:none"
 		>
 			{#each shown as l, i (i)}
 				<p class="transition-colors duration-100" style="color:{l.current ? '#fff' : tint.soft}">

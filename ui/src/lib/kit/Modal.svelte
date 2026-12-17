@@ -64,19 +64,19 @@
 				(field ?? panel)?.focus({ preventScroll: true });
 			}}
 			tabindex={-1}
-			class="fixed top-1/2 left-1/2 z-[1050] flex max-h-[calc(100vh-48px)] max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-lg bg-bg-menu p-6 text-white shadow-modal outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 {panelClass}"
+			class="fixed top-1/2 left-1/2 z-[1050] flex max-h-[calc(100vh-48px)] max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-lg bg-bg-menu p-6 text-text-base shadow-modal outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 {panelClass}"
 			style="width:{width}px"
 		>
 			{#if title || closeButton}
 				<div class="mb-6 flex items-start justify-between gap-4">
 					{#if title}
-						<Dialog.Title class="text-xl font-bold text-white">{title}</Dialog.Title>
+						<Dialog.Title class="text-xl font-bold text-text-base">{title}</Dialog.Title>
 					{:else}
 						<span></span>
 					{/if}
 					{#if closeButton}
 						<Dialog.Close
-							class="-mt-1 -mr-2 grid size-8 shrink-0 place-items-center rounded-full text-text-subdued transition-[color,transform] duration-100 hover:scale-[1.04] hover:text-white"
+							class="-mt-1 -mr-2 grid size-8 shrink-0 place-items-center rounded-full text-text-subdued transition-[color,transform] duration-100 hover:scale-[1.04] hover:text-text-base"
 							aria-label="Close"
 						>
 							<Icon icon={XIcon} size={18} />

@@ -43,8 +43,8 @@
 			1
 				? 'text-accent-text'
 				: variant === 'bar'
-					? 'text-text-subdued hover:text-white'
-					: 'text-white'}"
+					? 'text-text-subdued hover:text-text-base'
+					: 'text-text-base'}"
 			onclick={open}
 		>
 			{label(speed)}

@@ -508,7 +508,7 @@
 		{/if}
 
 		<section>
-			<h2 class="mb-2 font-title text-xl leading-[normal] font-bold text-white">Browse all</h2>
+			<h2 class="mb-2 font-title text-xl leading-[normal] font-bold text-text-base">Browse all</h2>
 			{#if tilesError}
 				<ErrorState message="Try reloading the page." onRetry={loadTiles} />
 			{:else}
@@ -538,7 +538,7 @@
 	<div class="flex flex-col gap-8 px-[var(--content-spacing)] pt-2 pb-10">
 		{#if corr && corr.query && fold(corr.query) !== fold(q) && corr.kind !== 'library' && corr.kind !== 'offline'}
 			<p class="-mb-4 text-sm text-text-subdued" data-testid="search-correction">
-				Showing results for <a class="font-bold text-white hover:underline" href={`/search?q=${encodeURIComponent(corr.query)}`}>{corr.query}</a>
+				Showing results for <a class="font-bold text-text-base hover:underline" href={`/search?q=${encodeURIComponent(corr.query)}`}>{corr.query}</a>
 			</p>
 		{:else if correctionText(corr)}
 			<p class="-mb-4 text-sm text-text-subdued" data-testid="search-correction">{correctionText(corr)}</p>
@@ -705,7 +705,7 @@
 {#snippet tryTheseBlock(t: api.SearchTryThese)}
 	<section class="flex flex-col gap-4" data-testid="search-try-these">
 		<div>
-			<h2 class="font-title text-xl leading-[normal] font-bold text-white">Try these</h2>
+			<h2 class="font-title text-xl leading-[normal] font-bold text-text-base">Try these</h2>
 			<p class="text-sm text-text-subdued">Nothing matched “{q}” closely, so here’s some of what you play most.</p>
 		</div>
 		{#if t.songs.length}

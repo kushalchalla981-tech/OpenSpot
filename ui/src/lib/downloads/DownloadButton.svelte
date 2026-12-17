@@ -83,9 +83,9 @@
 			'lg'
 				? 'size-12'
 				: 'size-8'} {st.state === 'none'
-				? 'text-text-subdued hover:text-white'
+				? 'text-text-subdued hover:text-text-base'
 				: st.state === 'failed'
-					? 'text-white'
+					? 'text-text-base'
 					: 'text-accent hover:text-accent-hover'}"
 		>
 			{#if st.state === 'none'}

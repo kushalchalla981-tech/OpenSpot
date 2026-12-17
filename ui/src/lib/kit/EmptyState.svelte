@@ -43,7 +43,7 @@
 		: 'gap-4 py-16'} {className}"
 >
 	{#if icon}<Icon {icon} size={size === 'sm' ? 32 : 64} class="text-text-subdued" />{/if}
-	<h2 class="font-bold text-white {size === 'sm' ? 'text-base' : 'text-2xl'}">{title}</h2>
+	<h2 class="font-bold text-text-base {size === 'sm' ? 'text-base' : 'text-2xl'}">{title}</h2>
 	{#if body}
 		<p class="text-text-subdued {size === 'sm' ? 'text-sm' : 'text-base'}">{body}</p>
 	{/if}

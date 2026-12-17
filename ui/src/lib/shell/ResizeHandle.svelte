@@ -66,5 +66,5 @@
 	onpointerup={up}
 	onpointercancel={up}
 >
-	<span class="absolute inset-y-2 left-1/2 w-px -translate-x-1/2 bg-white/0 transition-colors group-hover:bg-white/30"></span>
+	<span class="absolute inset-y-2 left-1/2 w-px -translate-x-1/2 bg-transparent transition-colors group-hover:bg-border-control"></span>
 </div>

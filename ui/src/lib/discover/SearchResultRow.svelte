@@ -99,7 +99,7 @@
 				<span class="relative grid size-12 place-items-center bg-bg-menu text-text-subdued {round ? 'rounded-full' : ''}"><Icon icon={MusicNotesIcon} size={20} /></span>
 			{/if}
 			<span
-				class="absolute inset-0 grid place-items-center bg-black/50 text-white {playing
+				class="absolute inset-0 grid place-items-center bg-bg-app/70 text-text-base {playing
 					? 'opacity-100'
 					: 'opacity-0 group-hover:opacity-100'}"
 			>
@@ -108,9 +108,9 @@
 		</button>
 		<div class="min-w-0">
 			{#if href}
-				<a {href} class="block truncate text-base {current ? 'text-accent-text' : 'text-white'} hover:underline" onclick={() => onOpen?.()}>{title}</a>
+				<a {href} class="block truncate text-base {current ? 'text-accent-text' : 'text-text-base'} hover:underline" onclick={() => onOpen?.()}>{title}</a>
 			{:else}
-				<span class="block truncate text-base {current ? 'text-accent-text' : 'text-white'}">{title}</span>
+				<span class="block truncate text-base {current ? 'text-accent-text' : 'text-text-base'}">{title}</span>
 			{/if}
 			{#if subtitle || isVideo}
 				<div class="flex min-w-0 items-center gap-1 text-sm text-text-subdued">
@@ -119,7 +119,7 @@
 							<Icon icon={PlayIcon} size={8} fill />
 						</span>
 					{/if}
-					<span class="truncate group-hover:text-white">{subtitle}</span>
+					<span class="truncate group-hover:text-text-base">{subtitle}</span>
 				</div>
 			{/if}
 		</div>

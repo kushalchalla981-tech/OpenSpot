@@ -53,11 +53,11 @@
 	/>
 	<div class="min-w-0 flex-1">
 		{#if href}
-			<a {href} class="block truncate font-title text-xl font-bold text-white hover:underline" onclick={() => onOpen?.()}
+			<a {href} class="block truncate font-title text-xl font-bold text-text-base hover:underline" onclick={() => onOpen?.()}
 				>{item.title}</a
 			>
 		{:else}
-			<span class="block truncate font-title text-xl font-bold text-white">{item.title}</span>
+			<span class="block truncate font-title text-xl font-bold text-text-base">{item.title}</span>
 		{/if}
 		<div class="truncate text-sm text-text-subdued">{line}</div>
 	</div>

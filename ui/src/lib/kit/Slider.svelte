@@ -152,7 +152,7 @@
 	></div>
 	{#if tooltip && hoverX !== null && width}
 		<div
-			class="pointer-events-none absolute bottom-full mb-2 -translate-x-1/2 rounded-sm bg-bg-elevated-highlight px-2 py-1 text-xs font-bold whitespace-nowrap text-white tabular-nums shadow-menu"
+			class="pointer-events-none absolute bottom-full mb-2 -translate-x-1/2 rounded-sm bg-bg-elevated-highlight px-2 py-1 text-xs font-bold whitespace-nowrap text-text-base tabular-nums shadow-menu"
 			style="left:{hoverX}px"
 			aria-hidden="true"
 		>

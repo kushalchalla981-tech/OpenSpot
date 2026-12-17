@@ -139,7 +139,7 @@
 {#snippet backButton()}
 	<button
 		type="button"
-		class="-mt-2 -ml-2 grid size-8 place-items-center self-start rounded-full text-text-subdued transition-colors hover:text-white"
+		class="-mt-2 -ml-2 grid size-8 place-items-center self-start rounded-full text-text-subdued transition-colors hover:text-text-base"
 		aria-label="Back"
 		onclick={back}
 	>
@@ -172,21 +172,21 @@
 		{:else if step === 'show'}
 			<div class="flex flex-1 flex-col items-center gap-4 text-center">
 				{@render backButton()}
-				<h2 class="-mt-4 text-xl font-bold text-white">{W.showHeading}</h2>
+				<h2 class="-mt-4 text-xl font-bold text-text-base">{W.showHeading}</h2>
 				{#if showFailed}
 					<p class="{LINE} pt-10">{joinError('').message}</p>
 					<button type="button" class="{PRIMARY} mt-4 max-w-[280px]" onclick={startShow}>{W.newCode}</button>
 				{:else if !shown}
 					<div class="grid flex-1 place-items-center"><Icon icon={CircleNotchIcon} size={28} class="animate-spin text-text-subdued" /></div>
 				{:else if outcome === 'expired' || outcome === 'tries'}
-					<p class="text-[44px] leading-none font-extrabold tracking-[0.08em] text-white/25 tabular-nums line-through decoration-2">
+					<p class="text-[44px] leading-none font-extrabold tracking-[0.08em] text-text-base/25 tabular-nums line-through decoration-2">
 						{formatCode(shown.code)}
 					</p>
 					<p class="{LINE} max-w-[340px]">{outcome === 'expired' ? W.expired : W.tooManyTries}</p>
 					<button type="button" class="{PRIMARY} mt-2 max-w-[280px]" onclick={startShow}>{W.newCode}</button>
 				{:else}
 					<p
-						class="text-[56px] leading-none font-extrabold tracking-[0.08em] text-white tabular-nums select-all"
+						class="text-[56px] leading-none font-extrabold tracking-[0.08em] text-text-base tabular-nums select-all"
 						data-testid="pair-code"
 						aria-label="Code {shown.code.split('').join(' ')}"
 					>
@@ -196,7 +196,7 @@
 						<QrCode value={shown.qr} />
 						<p class="text-[13px] text-text-subdued">{W.qrCaption}</p>
 					</div>
-					<div class="mt-1 flex items-center gap-2 text-sm text-white">
+					<div class="mt-1 flex items-center gap-2 text-sm text-text-base">
 						<Icon icon={CircleNotchIcon} size={16} class="animate-spin text-accent" />
 						{W.waiting}
 					</div>
@@ -213,7 +213,7 @@
 				}}
 			>
 				{#if !devices.pair.qr}{@render backButton()}{/if}
-				<h2 class="text-xl font-bold text-white {devices.pair.qr ? 'pt-6' : '-mt-4'}">{W.enterHeading}</h2>
+				<h2 class="text-xl font-bold text-text-base {devices.pair.qr ? 'pt-6' : '-mt-4'}">{W.enterHeading}</h2>
 				<CodeInput
 					bind:boxes
 					disabled={joining}
@@ -224,7 +224,7 @@
 				{#if error}
 					<div
 						role="alert"
-						class="flex w-full max-w-[380px] items-start gap-3 rounded-lg bg-negative/10 p-3 text-left text-sm text-white ring-1 ring-negative/30"
+						class="flex w-full max-w-[380px] items-start gap-3 rounded-lg bg-negative/10 p-3 text-left text-sm text-text-base ring-1 ring-negative/30"
 						data-testid="pair-error"
 						data-kind={error.kind}
 					>

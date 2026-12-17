@@ -271,7 +271,7 @@
 
 	const width = $derived(view === 'review' && checking ? 720 : 524);
 	const INPUT =
-		'h-10 w-full min-w-0 rounded-sm bg-bg-tinted px-3 text-sm text-white outline-none placeholder:text-text-subdued focus:bg-bg-tinted-highlight focus:shadow-[inset_0_0_0_1px_#535353]';
+		'h-10 w-full min-w-0 rounded-sm bg-bg-tinted px-3 text-sm text-text-base outline-none placeholder:text-text-subdued focus:bg-bg-tinted-highlight focus:shadow-[inset_0_0_0_1px_#535353]';
 </script>
 
 {#snippet bar(done: number, total: number)}
@@ -294,7 +294,7 @@
 	<div class="flex min-w-0 items-center gap-3">
 		{@render art(s.thumbnail, 40)}
 		<div class="min-w-0">
-			<div class="truncate text-base text-white">{s.title}</div>
+			<div class="truncate text-base text-text-base">{s.title}</div>
 			<div class="truncate text-sm text-text-subdued">
 				{[s.artists, s.album, s.duration].filter(Boolean).join(' • ')}
 			</div>
@@ -338,9 +338,9 @@
 							{#if p.profile.avatar}
 								<img src={p.profile.avatar} alt="" class="size-10 shrink-0 rounded-full object-cover" />
 							{:else}
-								<div class="grid size-10 shrink-0 place-items-center rounded-full bg-bg-elevated-highlight text-base font-bold text-white">{p.profile.name.slice(0, 1).toUpperCase()}</div>
+								<div class="grid size-10 shrink-0 place-items-center rounded-full bg-bg-elevated-highlight text-base font-bold text-text-base">{p.profile.name.slice(0, 1).toUpperCase()}</div>
 							{/if}
-							<span class="text-base font-bold text-white">{p.profile.name}</span>
+							<span class="text-base font-bold text-text-base">{p.profile.name}</span>
 						</div>
 					{/if}
 					<h2 class={TITLE}>{t('onboard.pick_title')}</h2>
@@ -348,7 +348,7 @@
 				</div>
 				<div class="flex items-center justify-between text-text-subdued">
 					<span>{t('onboard.selected', { count: pickedIdx.length, total: p.lists.length })}</span>
-					<button class="font-bold text-white hover:underline" onclick={() => (picked = picked.map(() => !pickedIdx.length))}>
+					<button class="font-bold text-text-base hover:underline" onclick={() => (picked = picked.map(() => !pickedIdx.length))}>
 						{pickedIdx.length ? t('import.select_none') : t('import.select_all')}
 					</button>
 				</div>
@@ -362,12 +362,12 @@
 							onclick={() => (picked[i] = !picked[i])}
 						>
 							{#if l.kind === 'history'}
-								<div class="grid size-10 shrink-0 place-items-center rounded-sm bg-bg-elevated-highlight text-white"><Icon icon={ClockCounterClockwiseIcon} size={20} /></div>
+								<div class="grid size-10 shrink-0 place-items-center rounded-sm bg-bg-elevated-highlight text-text-base"><Icon icon={ClockCounterClockwiseIcon} size={20} /></div>
 							{:else}
 								{@render art(l.cover, 40)}
 							{/if}
 							<div class="min-w-0 flex-1">
-								<div class="truncate text-base text-white">{listName(l)}</div>
+								<div class="truncate text-base text-text-base">{listName(l)}</div>
 								<div class="truncate text-sm text-text-subdued">{listLine(l)}</div>
 							</div>
 							{@render check(picked[i])}
@@ -389,7 +389,7 @@
 			<div class="flex flex-col items-center gap-2 pt-2 text-center">
 				<h2 class={TITLE}>{creating ? t('onboard.creating_title') : t('onboard.matching_title')}</h2>
 				<p class={LINE}>{creating ? t('onboard.creating_line') : t('onboard.matching_line')}</p>
-				<div class="mt-6 text-5xl font-bold text-white tabular-nums">{pct(done, total)}%</div>
+				<div class="mt-6 text-5xl font-bold text-text-base tabular-nums">{pct(done, total)}%</div>
 				<div class="w-full max-w-[360px]">{@render bar(done, total)}</div>
 				<p class="text-text-subdued tabular-nums">
 					{#if !creating}{t('import.progress', { done: done.toLocaleString(), total: total.toLocaleString() })}{#if minutesLeft && !job.waitingUntil}{` • ${t('import.eta', { minutes: minutesLeft })}`}{/if}{/if}
@@ -442,7 +442,7 @@
 						<div class="flex items-center gap-2">
 							<IconButton icon={CaretLeftIcon} label="Back" onclick={() => (open = null)} />
 							<div class="min-w-0">
-								<div class="truncate text-base font-bold text-white">{openRow.title}</div>
+								<div class="truncate text-base font-bold text-text-base">{openRow.title}</div>
 								<div class="truncate text-text-subdued">{[openRow.artists, openRow.album, mmss(openRow.durationMs)].filter(Boolean).join(' • ')}</div>
 							</div>
 						</div>
@@ -477,7 +477,7 @@
 								<button class="flex min-w-0 flex-1 items-center gap-3 text-left" onclick={() => (open = row.key)}>
 									{#if row.pick && mark !== 'out'}{@render art(row.pick.thumbnail, 40)}{:else}{@render art(null, 40)}{/if}
 									<div class="min-w-0 flex-1">
-										<div class="truncate text-base text-white">{row.title}</div>
+										<div class="truncate text-base text-text-base">{row.title}</div>
 										<div class="truncate text-sm text-text-subdued">
 											{#if mark === 'out'}{t('import.left_out')}{:else if row.pick}{`${row.artists} → ${row.pick.title}${row.pick.duration ? ` • ${row.pick.duration}` : ''}`}{:else}{`${row.artists} • ${t('import.not_found_row')}`}{/if}
 										</div>
@@ -526,14 +526,14 @@
 					{#each job.results as r (r.id)}
 						<div class="flex h-16 items-center gap-3 rounded-sm px-2 hover:bg-bg-tinted">
 							{#if r.id === api.LIKED_ID}
-								<div class="grid size-12 shrink-0 place-items-center rounded-sm bg-[linear-gradient(135deg,#ff2d7a,#6a1b9a)] text-white"><Icon icon={HeartIcon} size={20} fill /></div>
+								<div class="grid size-12 shrink-0 place-items-center rounded-sm bg-bg-elevated-highlight text-text-base"><Icon icon={HeartIcon} size={20} fill /></div>
 							{:else if r.kind === 'history'}
-								<div class="grid size-12 shrink-0 place-items-center rounded-sm bg-bg-elevated-highlight text-white"><Icon icon={ClockCounterClockwiseIcon} size={20} /></div>
+								<div class="grid size-12 shrink-0 place-items-center rounded-sm bg-bg-elevated-highlight text-text-base"><Icon icon={ClockCounterClockwiseIcon} size={20} /></div>
 							{:else}
 								{@render art(job.lists.find((l) => l.name === r.name)?.cover, 48)}
 							{/if}
 							<div class="min-w-0 flex-1">
-								<div class="truncate text-base text-white">{r.id === api.LIKED_ID ? 'Liked Songs' : r.kind === 'history' ? t('import.history') : r.name}</div>
+								<div class="truncate text-base text-text-base">{r.id === api.LIKED_ID ? 'Liked Songs' : r.kind === 'history' ? t('import.history') : r.name}</div>
 								<div class="text-sm text-text-subdued">
 									{r.kind === 'history' ? t('import.history_result', { count: r.added.toLocaleString() }) : r.updated ? t('import.result_updated', { count: r.added }) : t('import.result_added', { count: r.added })}{r.missing ? ` • ${t('import.result_missing', { count: r.missing })}` : ''}
 								</div>
@@ -554,7 +554,7 @@
 			{@const waiting = !!until && until * 1000 > now}
 			<div class="flex flex-col items-center gap-2 pt-2 text-center">
 				<h2 class={TITLE}>{t('import.failed_title')}</h2>
-				<p class="text-base text-white">{importError(job.message)}</p>
+				<p class="text-base text-text-base">{importError(job.message)}</p>
 				<p class={LINE}>{t('import.failed_hint')}</p>
 			</div>
 			<div class="mt-2 flex flex-col gap-1">

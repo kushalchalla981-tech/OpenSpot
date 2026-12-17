@@ -63,7 +63,7 @@
 
 {#if loading || songs.length || failed}
 	<section class="mt-10">
-		<h2 class="text-xl font-bold text-white">Recommended</h2>
+		<h2 class="text-xl font-bold text-text-base">Recommended</h2>
 		<p class="mt-1 text-sm text-text-subdued">
 			{basis === 'listening' ? 'Based on what you listen to' : "Based on what's in this playlist"}
 		</p>
@@ -83,7 +83,7 @@
 		<div class="mt-4 flex justify-end">
 			<button
 				type="button"
-				class="text-sm font-bold text-text-subdued hover:scale-[1.04] hover:text-white"
+				class="text-sm font-bold text-text-subdued hover:scale-[1.04] hover:text-text-base"
 				onclick={() => refresh++}>Refresh</button
 			>
 		</div>

@@ -97,7 +97,7 @@
 				{#if canSwitch()}
 					<button
 						type="button"
-						class="flex h-8 items-center gap-2 self-start rounded-full bg-bg-tinted px-3 text-sm font-bold text-white transition-transform hover:scale-[1.04] hover:bg-bg-tinted-highlight active:scale-100 disabled:opacity-50"
+						class="flex h-8 items-center gap-2 self-start rounded-full bg-bg-tinted px-3 text-sm font-bold text-text-base transition-transform hover:scale-[1.04] hover:bg-bg-tinted-highlight active:scale-100 disabled:opacity-50"
 						disabled={video.switching !== null}
 						onclick={() => pickVersion(!videoSide())}
 					>
@@ -110,7 +110,7 @@
 			<!-- pb-3: the first card sits 29px under the artist line (Spotify, measured). -->
 			<div class="flex items-center gap-2 pb-3">
 				<div class="min-w-0 flex-1" role="presentation" oncontextmenu={(e) => song && openTrackMenu(e, [song])}>
-					<Marquee text={now.title} class="text-xl leading-[29px] font-bold text-white">
+					<Marquee text={now.title} class="text-xl leading-[29px] font-bold text-text-base">
 						{#if albumId}
 							<a href={albumHref(albumId)} class="hover:underline">{now.title}</a>
 						{:else}
@@ -119,18 +119,18 @@
 					</Marquee>
 					<div class="truncate text-sm text-text-subdued">
 						{#if episode && showId}
-							<a href={showHref(showId)} class="hover:text-white hover:underline">{now.artists}</a>
+							<a href={showHref(showId)} class="hover:text-text-base hover:underline">{now.artists}</a>
 						{:else}
 							{#each runs as r, i (i)}
 								{#if i > 0}<span>, </span>{/if}
 								{#if r.id}
-									<a href={artistHref(r.id)} class="hover:text-white hover:underline">{r.text}</a>
+									<a href={artistHref(r.id)} class="hover:text-text-base hover:underline">{r.text}</a>
 								{:else}<span>{r.text}</span>{/if}
 							{/each}
 						{/if}
 					</div>
 					{#if chapter}
-						<div class="truncate text-sm text-white" data-testid="np-chapter">{chapter.title}</div>
+						<div class="truncate text-sm text-text-base" data-testid="np-chapter">{chapter.title}</div>
 					{/if}
 				</div>
 				{#if song}
@@ -163,10 +163,10 @@
 			{#if next}
 				<div class="rounded-lg bg-bg-highlight p-4">
 					<div class="flex items-center justify-between gap-2 pb-2">
-						<h3 class="text-base font-bold text-white">{next.reason ? 'Next up' : 'Next in queue'}</h3>
+						<h3 class="text-base font-bold text-text-base">{next.reason ? 'Next up' : 'Next in queue'}</h3>
 						<button
 							type="button"
-							class="text-sm font-bold text-text-subdued hover:text-white hover:underline"
+							class="text-sm font-bold text-text-subdued hover:text-text-base hover:underline"
 							onclick={() => openRight('queue')}>Open queue</button
 						>
 					</div>

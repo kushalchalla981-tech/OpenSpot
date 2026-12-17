@@ -51,10 +51,10 @@
 {#if shown.length}
 	<section class="rounded-lg bg-bg-highlight p-4" aria-label="Credits" data-testid="credits-card">
 		<div class="flex items-center justify-between gap-2 pb-2">
-			<h3 class="text-base font-bold text-white">Credits</h3>
+			<h3 class="text-base font-bold text-text-base">Credits</h3>
 			<button
 				type="button"
-				class="text-sm font-bold text-text-subdued hover:text-white hover:underline"
+				class="text-sm font-bold text-text-subdued hover:text-text-base hover:underline"
 				onclick={() => openCredits(song)}>Show all</button
 			>
 		</div>
@@ -63,11 +63,11 @@
 				<li class="flex min-h-14 items-center gap-3 py-1">
 					<div class="min-w-0 flex-1">
 						{#if p.artistId}
-							<a href={artistHref(p.artistId)} class="block truncate text-base text-white hover:underline">{p.name}</a>
+							<a href={artistHref(p.artistId)} class="block truncate text-base text-text-base hover:underline">{p.name}</a>
 						{:else}
 							<button
 								type="button"
-								class="block max-w-full truncate text-left text-base text-white hover:underline"
+								class="block max-w-full truncate text-left text-base text-text-base hover:underline"
 								onclick={() => goto(`/search?q=${encodeURIComponent(p.name)}`)}>{p.name}</button
 							>
 						{/if}

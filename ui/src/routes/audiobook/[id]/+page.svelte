@@ -139,7 +139,7 @@
 	<PageHeader type="Audiobook" title={book.title} image={book.thumbnail ?? undefined} bind:tintOut={tint}>
 		{#snippet meta()}
 			<div class="flex flex-col gap-1">
-				<span class="text-xl font-bold text-white">{book.author}</span>
+				<span class="text-xl font-bold text-text-base">{book.author}</span>
 				{#if book.narrator}<span class="text-sm text-text-subdued">Read by {book.narrator}</span>{/if}
 				<span class="text-sm text-[#cdcdcd]"
 					>{[book.durationSecs ? spokenDuration(book.durationSecs) : '', book.chapterCount ? `${book.chapterCount} chapters` : ''].filter(Boolean).join(' • ')}</span
@@ -164,33 +164,33 @@
 	>
 		<div class="flex flex-col gap-8 px-[var(--content-spacing)] pb-10">
 			{#if resumeChapter}
-				<button type="button" class="-mt-2 self-start text-sm text-text-subdued hover:text-white" onclick={play}>
-					{resumeLabel}: <span class="font-bold text-white">{resumeChapter.title}</span>
+				<button type="button" class="-mt-2 self-start text-sm text-text-subdued hover:text-text-base" onclick={play}>
+					{resumeLabel}: <span class="font-bold text-text-base">{resumeChapter.title}</span>
 					{#if book.progress != null && book.progress >= 0.01}<span aria-hidden="true">{' • '}</span>{Math.round(book.progress * 100)}% heard{/if}
 				</button>
 			{/if}
 
 			{#if book.description}
 				<section>
-					<h2 class="mb-4 font-title text-xl font-bold text-white">About this audiobook</h2>
+					<h2 class="mb-4 font-title text-xl font-bold text-text-base">About this audiobook</h2>
 					<p class="max-w-[720px] text-base whitespace-pre-line text-text-subdued {aboutOpen ? '' : 'line-clamp-4'}">{book.description}</p>
 					{#if book.description.length > 300}
-						<button type="button" class="mt-2 text-base font-bold text-white hover:underline" onclick={() => (aboutOpen = !aboutOpen)}>
+						<button type="button" class="mt-2 text-base font-bold text-text-base hover:underline" onclick={() => (aboutOpen = !aboutOpen)}>
 							{aboutOpen ? 'Show less' : '... Show more'}
 						</button>
 					{/if}
 					<div class="mt-4 flex flex-wrap gap-2">
 						{#each book.genres as g (g)}
-							<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-white">{g}</span>
+							<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-text-base">{g}</span>
 						{/each}
-						{#if book.language}<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-white">{book.language}</span>{/if}
-						<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-white">Public domain • LibriVox</span>
+						{#if book.language}<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-text-base">{book.language}</span>{/if}
+						<span class="inline-flex h-8 items-center rounded-full bg-bg-tinted px-3 text-sm text-text-base">Public domain • LibriVox</span>
 					</div>
 				</section>
 			{/if}
 
 			<section>
-				<h2 class="mb-2 font-title text-xl font-bold text-white">Chapters</h2>
+				<h2 class="mb-2 font-title text-xl font-bold text-text-base">Chapters</h2>
 				{#if data.chapters.length}
 					<div>
 						{#each data.chapters as ch, i (ch.id)}

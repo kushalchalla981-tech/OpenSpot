@@ -345,13 +345,13 @@
 	{#if hero}
 		<PageHeader variant="artist-hero" title={name} image={artist.thumbnail} bind:tintOut={tint}>
 			{#snippet meta()}
-				{#if audience}<span class="text-base text-white">{audience}</span>{/if}
+				{#if audience}<span class="text-base text-text-base">{audience}</span>{/if}
 			{/snippet}
 		</PageHeader>
 	{:else}
 		<PageHeader type="Artist" title={name} image={artist.avatar ?? artist.thumbnail} round bind:tintOut={tint}>
 			{#snippet meta()}
-				{#if audience}<span class="text-base leading-8 text-white">{audience}</span>{/if}
+				{#if audience}<span class="text-base leading-8 text-text-base">{audience}</span>{/if}
 			{/snippet}
 		</PageHeader>
 	{/if}
@@ -376,7 +376,7 @@
 		<div class="flex flex-col gap-10 px-[var(--content-spacing)] pb-10">
 			{#if artist.topSongs.length}
 				<section>
-					<h2 class="mt-2 mb-[17px] font-title text-xl leading-[normal] font-bold text-white">Popular</h2>
+					<h2 class="mt-2 mb-[17px] font-title text-xl leading-[normal] font-bold text-text-base">Popular</h2>
 					<TrackTable
 						tracks={popular}
 						variant="artist"
@@ -387,7 +387,7 @@
 					{#if canExpand}
 						<button
 							type="button"
-							class="mt-2 p-4 text-sm font-bold text-white/70 hover:text-white"
+							class="mt-2 p-4 text-sm font-bold text-text-base/70 hover:text-text-base"
 							disabled={expanding}
 							onclick={seeMore}
 						>
@@ -438,7 +438,7 @@
 
 			{#if artist.description || audience}
 				<section>
-					<h2 class="mb-4 font-title text-xl font-bold text-white">About</h2>
+					<h2 class="mb-4 font-title text-xl font-bold text-text-base">About</h2>
 					<button
 						type="button"
 						class="group relative block w-full max-w-[830px] overflow-hidden rounded-lg bg-bg-elevated-highlight text-left"
@@ -452,11 +452,11 @@
 								class="absolute inset-0 size-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-[1.01]"
 							/>
 						{/if}
-						<div class="absolute inset-0" style="background:linear-gradient(transparent 40%, rgb(0 0 0 / 0.75))"></div>
+						<div class="absolute inset-0" style="background:rgb(0 0 0 / 0.35)"></div>
 						<div class="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-10">
-							{#if audience}<span class="text-base font-bold text-white">{audience}</span>{/if}
+							{#if audience}<span class="text-base font-bold text-text-base">{audience}</span>{/if}
 							{#if artist.description}
-								<p class="line-clamp-3 max-w-[672px] text-base text-white">{artist.description}</p>
+								<p class="line-clamp-3 max-w-[672px] text-base text-text-base">{artist.description}</p>
 							{/if}
 						</div>
 					</button>
@@ -481,10 +481,10 @@
 			<div class="flex flex-col gap-6 pt-6 md:flex-row">
 				<div class="flex shrink-0 flex-col gap-4 md:w-48">
 					{#if artist.monthlyListeners}
-						<div><div class="text-2xl font-bold text-white">{artist.monthlyListeners.replace(/\s.*$/, '')}</div><div class="text-sm text-text-subdued">{artist.monthlyListeners.replace(/^\S+\s*/, '') || 'Monthly audience'}</div></div>
+						<div><div class="text-2xl font-bold text-text-base">{artist.monthlyListeners.replace(/\s.*$/, '')}</div><div class="text-sm text-text-subdued">{artist.monthlyListeners.replace(/^\S+\s*/, '') || 'Monthly audience'}</div></div>
 					{/if}
 					{#if artist.subscribers}
-						<div><div class="text-2xl font-bold text-white">{artist.subscribers.replace(/\s.*$/, '')}</div><div class="text-sm text-text-subdued">{artist.subscribers.replace(/^\S+\s*/, '') || 'Subscribers'}</div></div>
+						<div><div class="text-2xl font-bold text-text-base">{artist.subscribers.replace(/\s.*$/, '')}</div><div class="text-sm text-text-subdued">{artist.subscribers.replace(/^\S+\s*/, '') || 'Subscribers'}</div></div>
 					{/if}
 				</div>
 				<p class="text-base whitespace-pre-line text-text-subdued">{artist.description ?? ''}</p>

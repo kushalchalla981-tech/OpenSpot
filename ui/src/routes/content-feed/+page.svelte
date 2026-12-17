@@ -45,7 +45,7 @@
 <svelte:head><title>What's New | OpenSpot</title></svelte:head>
 
 <div class="wn px-[var(--content-spacing)] pt-16 pb-10">
-	<h1 class="text-2xl font-bold text-white">What's New</h1>
+	<h1 class="text-2xl font-bold text-text-base">What's New</h1>
 	<p class="mt-2 text-sm text-text-subdued">The latest releases from artists, podcasts, and shows you follow.</p>
 	<FilterChips
 		class="mt-6"
@@ -70,7 +70,7 @@
 	{:else}
 		{#each [{ title: 'New', items: groups.fresh }, { title: 'Earlier', items: groups.earlier }] as g (g.title)}
 			{#if g.items.length}
-				<h2 class="mt-10 flex h-[41px] items-center text-xl font-bold text-white">{g.title}</h2>
+				<h2 class="mt-10 flex h-[41px] items-center text-xl font-bold text-text-base">{g.title}</h2>
 				<div class="divide-y divide-white/10 border-t border-white/10">
 					{#each g.items as it (it.key)}
 						<!-- leftovers: release rows carry Spotify's own 16px padding (rows ~200px). -->

@@ -68,12 +68,12 @@
 				/>
 			{/if}
 			<div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/50 to-transparent"></div>
-			<h3 class="absolute top-4 left-4 text-base font-bold text-white">About the artist</h3>
+			<h3 class="absolute top-4 left-4 text-base font-bold text-text-base">About the artist</h3>
 		</div>
 		<div class="p-4">
 			<div class="flex items-center gap-3">
 				<div class="min-w-0 flex-1">
-					<div class="truncate text-base font-bold text-white group-hover/artist:underline">
+					<div class="truncate text-base font-bold text-text-base group-hover/artist:underline">
 						{page.name}
 					</div>
 					{#if audience}

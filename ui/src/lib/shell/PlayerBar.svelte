@@ -145,7 +145,7 @@
 <aside
 	aria-label="Now playing bar"
 	data-player-bar
-	class="@container flex h-[72px] shrink-0 items-center justify-between bg-bg-app px-2 select-none"
+	class="@container flex h-[88px] shrink-0 items-center justify-between border-t border-border-subtle bg-bg-app px-3 select-none"
 	onwheel={(e) => {
 		if ((e.target as HTMLElement).closest('[data-volume]')) wheelVolume(e);
 	}}
@@ -186,7 +186,7 @@
 							/>
 						{/if}
 						<span
-							class="absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-black/70 text-white opacity-0 transition-opacity group-hover/cover:opacity-100"
+							class="absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-bg-app/90 text-text-base opacity-0 transition-opacity group-hover/cover:opacity-100"
 						>
 							<Icon icon={CaretUpIcon} size={16} weight="bold" />
 						</span>
@@ -199,7 +199,7 @@
 				oncontextmenu={(e) => currentSong && openTrackMenu(e, [currentSong])}
 			>
 				<!-- Truncated at rest; scrolls while hovered when it overflows (Spotify). -->
-				<Marquee text={now.title} class="text-sm leading-[19px] text-white">
+				<Marquee text={now.title} class="text-[14px] font-medium leading-[20px] text-text-base">
 					{#if albumId}
 						<a href={albumHref(albumId)} class="link">{now.title}</a>
 					{:else}
@@ -261,7 +261,7 @@
 						type="button"
 						aria-label={now?.loading ? 'Loading' : playback.paused || !now ? 'Play' : 'Pause'}
 						disabled={!now}
-						class="grid size-8 place-items-center rounded-full bg-white text-black transition-transform duration-50 hover:scale-[1.04] active:scale-100 active:opacity-70 disabled:opacity-30"
+						class="grid size-9 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-100 hover:scale-[1.04] hover:bg-accent-hover active:scale-100 active:bg-accent-press disabled:opacity-30"
 						onclick={() => api.togglePause()}
 					>
 						<!-- stream: instant. The tapped track shows at once; this spins until its audio starts. -->
@@ -291,7 +291,7 @@
 		<div class="flex w-full items-center gap-2">
 			<span class="min-w-10 text-right text-xs text-text-subdued tabular-nums">{fmt(position)}</span>
 			{#if now?.live}
-				<div class="flex-1 text-center text-xs font-bold text-white">LIVE</div>
+				<div class="flex-1 text-center text-xs font-bold text-text-base">LIVE</div>
 			{:else}
 				<Slider
 					label="Change progress"

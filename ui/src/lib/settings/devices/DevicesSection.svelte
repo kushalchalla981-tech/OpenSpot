@@ -49,7 +49,7 @@
 </script>
 
 <section data-settings-section>
-	<h2 id="devices" class="mt-6 mb-1 scroll-mt-4 text-base font-bold text-white">{W.section}</h2>
+	<h2 id="devices" class="mt-6 mb-1 scroll-mt-4 text-base font-bold text-text-base">{W.section}</h2>
 	<div data-settings-row class="py-1" data-testid="devices-status">
 		<div class="rounded-lg bg-bg-elevated p-4">
 		<div class="flex items-start gap-4">
@@ -62,7 +62,7 @@
 			</div>
 			<div class="min-w-0 flex-1">
 				{#if view}
-					<div class="truncate text-base font-bold text-white">{view.title}</div>
+					<div class="truncate text-base font-bold text-text-base">{view.title}</div>
 					<div class="mt-0.5 flex items-center gap-1.5 text-sm text-text-subdued">
 						{#if s?.paired && !s.lastError && s.lastSync && !s.syncing}
 							<span class="size-2 shrink-0 rounded-full bg-text-positive" aria-hidden="true"></span>
@@ -79,7 +79,7 @@
 						</div>
 					{/if}
 				{:else}
-					<div class="text-base font-bold text-white">{W.notLinked}</div>
+					<div class="text-base font-bold text-text-base">{W.notLinked}</div>
 					<div class="mt-0.5 text-sm text-text-subdued">{W.notLinkedSub}</div>
 				{/if}
 			</div>

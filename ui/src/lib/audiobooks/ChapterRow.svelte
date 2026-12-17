@@ -36,7 +36,7 @@
 		{#if playing}<Equalizer />{:else}{n}{/if}
 	</div>
 	<div class="min-w-0 flex-1">
-		<div class="truncate text-base {current ? 'text-accent-text' : 'text-white'}">{ep.title}</div>
+		<div class="truncate text-base {current ? 'text-accent-text' : 'text-text-base'}">{ep.title}</div>
 		<div class="mt-1 flex items-center gap-2 text-sm text-text-subdued">
 			{#if p.played}
 				<Tooltip text="Finished">

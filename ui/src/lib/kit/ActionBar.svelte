@@ -90,7 +90,7 @@
 	{#if tint}
 		<div
 			class="pointer-events-none absolute inset-x-0 top-0 h-[232px]"
-			style="background:linear-gradient(rgb({channels(tint)} / 0.7), transparent)"
+			style="background-color:rgb({channels(tint)} / 0.28)"
 		></div>
 		<div class="noise pointer-events-none absolute inset-x-0 top-0 h-[232px]"></div>
 	{/if}

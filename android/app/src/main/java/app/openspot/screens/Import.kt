@@ -138,6 +138,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -224,7 +225,8 @@ class ImportFlow {
         try {
             var merged: ImportPreview? = null
             for (l in links) {
-                val p = app.core.importRead(link = l)
+                val p = withTimeoutOrNull(30_000) { app.core.importRead(link = l) }
+                    ?: throw IllegalStateException("Import read timed out")
                 val m = merged
                 merged = if (m != null) m.copy(lists = m.lists + p.lists, profile = m.profile ?: p.profile) else p
             }
@@ -245,7 +247,9 @@ class ImportFlow {
     suspend fun readFile(url: String, app: AppModel) {
         busy = true; error = null
         try {
-            show(app.core.importReadFile(url = url))
+            val p = withTimeoutOrNull(60_000) { app.core.importReadFile(url = url) }
+                ?: throw IllegalStateException("Import file read timed out")
+            show(p)
         } catch (e: CancellationException) {
             throw e
         } catch (error: Throwable) {
@@ -265,7 +269,8 @@ class ImportFlow {
 
     suspend fun start(app: AppModel) {
         try {
-            snapshot = app.core.importStart(lists = picked.sorted())
+            snapshot = withTimeoutOrNull(60_000) { app.core.importStart(lists = picked.sorted()) }
+                ?: throw IllegalStateException("Import start timed out")
             go(Step.progress)
         } catch (e: CancellationException) {
             throw e
@@ -299,10 +304,18 @@ class ImportFlow {
         // One loop at a time: the progress view's task and `create` both start it.
         if (polling) return
         polling = true
+        var failures = 0
         try {
             while (live && step == Step.progress && currentCoroutineContext().isActive) {
-                val s = try { app.core.importStatus() } catch (e: CancellationException) { throw e } catch (_: Throwable) { null }
+                val s = try {
+                    withTimeoutOrNull(15_000) { app.core.importStatus() }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Throwable) {
+                    null
+                }
                 if (s != null && live && step == Step.progress) {
+                    failures = 0
                     snapshot = s
                     // Matching finished: the review step, where picks can change before anything is
                     // written (`create`). Links asking for `step=done` take the best picks straight away.
@@ -313,6 +326,11 @@ class ImportFlow {
                         return
                     }
                     if (s.phase in listOf("done", "failed", "cancelled")) { go(Step.done); return }
+                } else if (s == null && live && step == Step.progress) {
+                    failures++
+                    if (failures >= 10) {
+                        error = "Import status is taking too long. You can hide this and check back, or cancel."
+                    }
                 }
                 delay(300)
             }

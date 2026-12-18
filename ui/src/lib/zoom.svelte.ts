@@ -23,8 +23,14 @@ const isAndroid = /Android/i.test(navigator.userAgent);
 export function setZoom(level: number) {
 	zoom.level = level;
 	localStorage.setItem(KEY, String(level));
-	// Prefer native webview zoom (desktop). Avoid CSS zoom on Android — it breaks touch
-	// hit-testing in WebView (misaligned taps / "ghost" touches).
+	// Avoid zoom on Android: both CSS zoom and native WebView zoom break touch
+	// hit-testing on Android (misaligned taps / "ghost" touches / freezes).
+	// Spotify/YouTube Music use responsive layout on mobile, not webview zoom.
+	if (isAndroid) {
+		document.documentElement.style.removeProperty('zoom');
+		return;
+	}
+	// Prefer native webview zoom (desktop).
 	try {
 		getCurrentWebview()
 			.setZoom(level)
@@ -32,11 +38,10 @@ export function setZoom(level: number) {
 				document.documentElement.style.removeProperty('zoom');
 			})
 			.catch(() => {
-				if (!isAndroid) document.documentElement.style.zoom = String(level);
-				else document.documentElement.style.removeProperty('zoom');
+				document.documentElement.style.zoom = String(level);
 			});
 	} catch {
-		if (!isAndroid) document.documentElement.style.zoom = String(level);
+		document.documentElement.style.zoom = String(level);
 	}
 }
 

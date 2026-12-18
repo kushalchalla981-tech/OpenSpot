@@ -93,7 +93,14 @@ fun Modifier.dragGesture(
 /** `.allowsHitTesting(false)`: neither this view nor anything in it takes touches. */
 fun Modifier.allowsHitTesting(enabled: Boolean): Modifier =
     if (enabled) this else pointerInput(Unit) {
-        awaitPointerEventScope { while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() } }
+        // Consume on Final pass so we don't poison sibling/overlapping views during
+        // Initial/Main dispatch (hidden tabs stay composed but must not eat touches).
+        awaitPointerEventScope {
+            while (true) {
+                val event = awaitPointerEvent(PointerEventPass.Final)
+                event.changes.forEach { if (!it.isConsumed) it.consume() }
+            }
+        }
     }
 
 /** An opaque view in SwiftUI takes the touches that land on it: nothing underneath sees them. */

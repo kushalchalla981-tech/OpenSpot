@@ -136,15 +136,15 @@ class RubberBandOverscroll : OverscrollEffect {
     override suspend fun applyToFling(velocity: Velocity, performFling: suspend (Velocity) -> Velocity) {
         if (pull != Offset.Zero || shown.value != Offset.Zero) {
             pull = Offset.Zero
-            shown.animateTo(Offset.Zero, spring(dampingRatio = 1f, stiffness = 170f, visibilityThreshold = Offset(0.5f, 0.5f)))
+            shown.animateTo(Offset.Zero, spring(dampingRatio = 1f, stiffness = 120f, visibilityThreshold = Offset(0.5f, 0.5f)))
             return
         }
         val left = velocity - performFling(velocity)
         // Momentum that reaches the edge bounces past it and settles back.
         if (abs(left.x) > 50f || abs(left.y) > 50f) {
             pull = Offset.Zero
-            shown.animateTo(Offset.Zero, spring(dampingRatio = 1f, stiffness = 120f, visibilityThreshold = Offset(0.5f, 0.5f)),
-                initialVelocity = Offset(left.x * 0.35f, left.y * 0.35f))
+            shown.animateTo(Offset.Zero, spring(dampingRatio = 1f, stiffness = 90f, visibilityThreshold = Offset(0.5f, 0.5f)),
+                initialVelocity = Offset(left.x * 0.30f, left.y * 0.30f))
         }
     }
 
@@ -162,11 +162,11 @@ class RubberBandOverscroll : OverscrollEffect {
     override val node: DelegatableNode get() = nodeImpl
 }
 
-/** UIScrollView's deceleration (`.normal`, 0.998 per ms): longer and smoother than Android's fling. */
+/** Smooth fling deceleration tuned for Android. */
 @Composable
 fun rememberIosFlingBehavior(): FlingBehavior = remember {
     object : FlingBehavior {
-        private val decay = exponentialDecay<Float>(frictionMultiplier = 0.477f)
+        private val decay = exponentialDecay<Float>(frictionMultiplier = 0.15f, absVelocityThreshold = 0.1f)
         override suspend fun ScrollScope.performFling(initialVelocity: Float): Float {
             if (abs(initialVelocity) < 1f) return initialVelocity
             var last = 0f
@@ -176,7 +176,9 @@ fun rememberIosFlingBehavior(): FlingBehavior = remember {
                 val consumed = scrollBy(delta)
                 last = value
                 left = velocity
-                if (abs(delta - consumed) > 0.5f) cancelAnimation()
+                // Stop when the scroll can't consume the delta (hit edge) to avoid
+                // jittery handoff into overscroll.
+                if (abs(delta) > 0.5f && abs(delta - consumed) > 0.5f) cancelAnimation()
             }
             return left
         }

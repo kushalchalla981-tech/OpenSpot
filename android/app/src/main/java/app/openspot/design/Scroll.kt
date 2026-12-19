@@ -28,6 +28,7 @@ import androidx.compose.foundation.OverscrollFactory
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.gestures.ScrollScope
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -162,28 +163,9 @@ class RubberBandOverscroll : OverscrollEffect {
     override val node: DelegatableNode get() = nodeImpl
 }
 
-/** Smooth fling deceleration tuned for Android. */
+/** Platform-default fling for smooth, familiar Android scrolling (Spotify-like feel). */
 @Composable
-fun rememberIosFlingBehavior(): FlingBehavior = remember {
-    object : FlingBehavior {
-        private val decay = exponentialDecay<Float>(frictionMultiplier = 0.15f, absVelocityThreshold = 0.1f)
-        override suspend fun ScrollScope.performFling(initialVelocity: Float): Float {
-            if (abs(initialVelocity) < 1f) return initialVelocity
-            var last = 0f
-            var left = initialVelocity
-            AnimationState(0f, initialVelocity).animateDecay(decay) {
-                val delta = value - last
-                val consumed = scrollBy(delta)
-                last = value
-                left = velocity
-                // Stop when the scroll can't consume the delta (hit edge) to avoid
-                // jittery handoff into overscroll.
-                if (abs(delta) > 0.5f && abs(delta - consumed) > 0.5f) cancelAnimation()
-            }
-            return left
-        }
-    }
-}
+fun rememberIosFlingBehavior(): FlingBehavior = ScrollableDefaults.flingBehavior()
 
 enum class Axis { horizontal, vertical }
 

@@ -1,10 +1,10 @@
-<div align="center">
+﻿<div align="center">
 
 # OpenSpot
 
 **Music, podcasts, and audiobooks. Free, local-first, and yours.**
 
-Open-source player for Windows, macOS, Linux, iPhone, and Android.
+Independent open-source player for Windows, macOS, Linux, iPhone, and Android.
 
 <p>
   <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest">
@@ -17,14 +17,18 @@ Open-source player for Windows, macOS, Linux, iPhone, and Android.
 </p>
 
 <p>
-  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download</b></a>
-  &nbsp;·&nbsp;
+  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download v1.0.2</b></a>
+  &nbsp;•&nbsp;
   <a href="#build-from-source"><b>Build from source</b></a>
-  &nbsp;·&nbsp;
+  &nbsp;•&nbsp;
   <a href="https://github.com/kushalchalla981-tech/OpenSpot/issues"><b>Issues</b></a>
 </p>
 
 </div>
+
+<p align="center">
+  <img src="docs/readme/hero-v1.0.2.svg" alt="OpenSpot v1.0.2 animated hero" width="1000">
+</p>
 
 <p align="center">
   <img src="docs/readme/mac-home.png" alt="OpenSpot home screen on desktop" width="920">
@@ -46,6 +50,23 @@ Open-source player for Windows, macOS, Linux, iPhone, and Android.
 </details>
 
 ---
+
+## What's new in v1.0.2
+
+- **Smoother scrolling** across Android lists/screens (platform-default fling for a Spotify-like feel).
+- **Android touch reliability** fixes for cases where taps/navigation could freeze after playback/import flows.
+- **Spotify import stability** improvements (timeouts/error surfacing instead of silent hangs).
+- **UI scale / zoom fixes** and general polish from the v1.0.2 line.
+
+## Releases (v1.0.2)
+
+| Platform | Status | Asset |
+|---|---|---|
+| **Android** | Ready | `OpenSpot-*.apk` (debug/release APKs from CI) |
+| **Windows** | Ready | `OpenSpot-Setup.exe` / `OpenSpot-*-Setup.exe` |
+| macOS / Linux / iOS | Build from source | See build notes below |
+
+> Android APK install note (MIUI): if ADB install is blocked, install the APK from device storage.
 
 ## What makes it different
 
@@ -71,7 +92,7 @@ Open-source player for Windows, macOS, Linux, iPhone, and Android.
 ### Windows
 Grab the latest installer/portable build from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)**.
 
-> Unsigned build: if Windows SmartScreen appears, choose **More info → Run anyway**.
+> Unsigned build: if Windows SmartScreen appears, choose **More info -> Run anyway**.
 
 ### Android
 Download the latest APK from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)**.
@@ -118,40 +139,8 @@ cargo tauri dev
 
 OpenSpot fetches catalog/metadata from public sources (primarily YouTube Music) and plays audio with **mpv/libmpv**. Podcasts come from RSS feeds. Audiobooks come from LibriVox/Internet Archive. Lyrics come from third-party providers.
 
-There is no OpenSpot backend for your personal library. Your data stays on your device.
-
-## Privacy
-
-- No OpenSpot account
-- No analytics, telemetry, or tracking
-- No OpenSpot cloud for your library
-- Requests go only to services needed for content/metadata
-- Optional YouTube sign-in is used only if you enable it
-
-## Project layout
-
-```text
-src-tauri/   Desktop app (Tauri + Rust)
-ui/          Svelte frontend
-crates/      Shared Rust core
-ios/         iOS app
-android/     Android app
-scripts/     Build/release scripts
-docs/        Platform/build docs
-```
-
-## Contributing
-
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md), open an issue, or send a PR.
-For Windows build issues, include logs and toolchain versions.
-
-## Credits
-
-Built with [Tauri](https://tauri.app), [Svelte](https://svelte.dev), [Rust](https://www.rust-lang.org/), and [mpv](https://mpv.io).
-Lyrics/podcast/audiobook providers include [LRCLIB](https://lrclib.net), [SponsorBlock](https://sponsor.ajay.app), [LibriVox](https://librivox.org), and Internet Archive.
-
-Third-party notices: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)
+This project is an independent open-source codebase and release line maintained in this repository.
 
 ## License
 
-[GPL-3.0-or-later](LICENSE)
+GPL-3.0-or-later. See [`LICENSE`](LICENSE) and [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

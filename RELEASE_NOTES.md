@@ -1,3 +1,12 @@
+﻿## OpenSpot 1.0.2
+
+- Android: smoother scrolling across lists and screens (platform-default fling for a familiar, Spotify-like feel).
+- Android: fixed touch freeze/mis-tap cases where taps reached the app but UI stopped responding after playback/import flows.
+- Android: fixed hidden-tab / now-playing overlay composition issues that could block interaction on some devices.
+- Android: Spotify import is more resilient (timeouts and visible errors instead of silent hangs).
+- Android + Desktop line: UI scale / zoom fixes and general v1.0.2 polish.
+- Releases: Android APK and Windows installer builds published for v1.0.2.
+
 ## OpenSpot 1.0.5
 
 - Every platform in one release: Mac, Windows, Linux, Android and now iPhone. OpenSpot for iPhone is the full app; it is not on the App Store, so install `OpenSpot.ipa` with AltStore, SideStore or Sideloadly (see the README). Add the AltStore source to get updates.
@@ -33,7 +42,7 @@
 - Offline, or where YouTube is blocked, playback no longer goes through a crash path in its last-resort fallback: OpenSpot sees YouTube can't be reached and says so.
 - Browse all: tile names never split mid-word ("Podcasts", "Audiobooks"); a tile that is too narrow shrinks its title instead.
 - Local files can be added to Liked Songs from the player bar and the Now Playing panel, like any other song.
-- Browse › Podcasts › Search podcasts opens search for shows with the cursor in the search box.
+- Browse â€º Podcasts â€º Search podcasts opens search for shows with the cursor in the search box.
 - Linux: the .deb and .rpm now pull in libEGL, which the app needs to start; the AppImage needs it from the system (every desktop has it; minimal and server installs: `sudo apt install libegl1`). Without desktop-file-utils, the AppImage no longer logs an error on every launch.
 
 ## OpenSpot 1.0.4-rc.8 (test build)
@@ -43,14 +52,14 @@
 
 ## OpenSpot 1.0.4-rc.7 (test build)
 
-- Windows: Settings › Check for updates no longer reports an error while the newest release has no Windows or Linux build; it says you're up to date.
+- Windows: Settings â€º Check for updates no longer reports an error while the newest release has no Windows or Linux build; it says you're up to date.
 - Linux AppImage: openspot:// links open the app (the AppImage registers itself at launch).
 - Clicking between steps on the volume slider no longer fails silently.
 - Every feature checked end to end on Windows and Linux by an automated suite (e2e/).
 
 ## OpenSpot 1.0.4-rc.6 (test build)
 
-- New: OpenSpot for Windows (64-bit, Windows 10 and 11). Same app as on Mac. Not code-signed yet: on first launch Windows may say "Windows protected your PC"; choose More info › Run anyway.
+- New: OpenSpot for Windows (64-bit, Windows 10 and 11). Same app as on Mac. Not code-signed yet: on first launch Windows may say "Windows protected your PC"; choose More info â€º Run anyway.
 - New: OpenSpot for Linux (AppImage, .deb, .rpm).
 
 - Video podcasts on Mac: no more stalls, sharper picture, tighter lip sync.
@@ -59,4 +68,5 @@
 - YouTube Music sign-in signs OpenSpot in directly.
 - Podcast episodes from search play and open correctly.
 - Check for updates in Settings and the OpenSpot menu.
-- Link your Mac and iPhone: Settings › Devices, or "Link your iPhone" in the profile menu.
+- Link your Mac and iPhone: Settings â€º Devices, or "Link your iPhone" in the profile menu.
+

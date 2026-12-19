@@ -195,7 +195,9 @@ fun NowPlayingCover() {
                 .then(if (reduceMotion) Modifier.alpha(1f - away.value) else Modifier)
                 .then(if (app.router.nowPlayingOpen) Modifier.blocksTouches() else Modifier.clearAndSetSemantics {})
         ) {
-            if (app.player.hasTrack) {
+            // Only compose the heavy Now Playing view while open/animating. Leaving it composed
+            // offscreen while a track plays caused touch freezes on some Android devices.
+            if (app.player.hasTrack && (open || away.value < 1f)) {
                 NowPlayingView(drag = drag, screenHeight = h, insets = insets, modifier = Modifier.alpha(if (fullscreen) 0f else 1f))
             }
             if (fullscreen) VideoFullscreen()

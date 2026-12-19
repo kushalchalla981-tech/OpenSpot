@@ -154,24 +154,14 @@ fun RootView() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
         Box(Modifier.fillMaxSize().background(Palette.base))
         // The tabs' own layer, so the order among them stays below the chrome.
+        // Only compose the active tab. Hidden tabs kept composed caused touch freezes on
+        // some Android devices (overlapping full-screen pointer targets). Nav state lives
+        // in the router, so switching tabs preserves screen stack.
         Box(Modifier.fillMaxSize()) {
-            for (tab in listOf(Tab.home, Tab.search, Tab.library)) {
-                key(tab) {
-                    val shown = router.tab == tab
-                    Box(
-                        Modifier.fillMaxSize()
-                            // The tab on screen is the top one: a hidden tab above it would take its touches
-                            // (Compose gives a touch to the topmost sibling that listens, even one that refuses it).
-                            .zIndex(if (shown) 1f else 0f)
-                            .alpha(if (shown) 1f else 0f)
-                            .allowsHitTesting(shown)
-                            .then(if (shown) Modifier else Modifier.clearAndSetSemantics {})
-                    ) {
-                        // Android Back pops the tab on screen only: a hidden tab's stack listens to nobody.
-                        BackScope(active = shown) {
-                            NavigationStack(path = router.path(tab), onPop = { router.pop() }, root = { TabRoot(tab) }) { Destination(it) }
-                        }
-                    }
+            val tab = router.tab
+            key(tab) {
+                BackScope(active = true) {
+                    NavigationStack(path = router.path(tab), onPop = { router.pop() }, root = { TabRoot(tab) }) { Destination(it) }
                 }
             }
         }

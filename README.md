@@ -1,4 +1,4 @@
-ï»¿<div align="center">
+<div align="center">
 
 # OpenSpot
 
@@ -18,9 +18,9 @@ Independent open-source player for Windows, macOS, Linux, iPhone, and Android.
 
 <p>
   <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download v1.0.2</b></a>
-  &nbsp;â€¢&nbsp;
+  &nbsp;•&nbsp;
   <a href="#build-from-source"><b>Build from source</b></a>
-  &nbsp;â€¢&nbsp;
+  &nbsp;•&nbsp;
   <a href="https://github.com/kushalchalla981-tech/OpenSpot/issues"><b>Issues</b></a>
 </p>
 
@@ -70,11 +70,11 @@ Independent open-source player for Windows, macOS, Linux, iPhone, and Android.
 
 ## What makes it different
 
-- **No account needed** â€” open it and play.
+- **No account needed** — open it and play.
 - **No ads. No analytics. No tracking.**
-- **Local-first** â€” playlists, history, settings, and downloads stay on your device.
-- **One project, every platform** â€” shared Rust core with native desktop/mobile apps.
-- **Open source** â€” GPL-3.0-or-later.
+- **Local-first** — playlists, history, settings, and downloads stay on your device.
+- **One project, every platform** — shared Rust core with native desktop/mobile apps.
+- **Open source** — GPL-3.0-or-later.
 
 ## Features
 
@@ -89,9 +89,12 @@ Independent open-source player for Windows, macOS, Linux, iPhone, and Android.
 
 ## What's New
 
-### v1.0.2 (current)
+### v1.0.3 (current)
+- **Windows + Android:** Clear-glass menus/overlays (menus, search dropdown, modals/sheets) for a cleaner, more readable look.
+- **Windows + Android:** Cumulative "What's New" notes kept in README for v1.0.0+.
+
+### v1.0.2
 - **Windows + Android:** Refreshed UI (Midnight Studio + Neo-Brutalist), no gradient colors.
-- **Windows + Android:** Clear-glass menus/overlays for a cleaner, more readable look.
 - **Windows + Android:** Display scale setting in Settings (50%–200%) with persistent zoom.
 - **Windows:** Zoom shortcuts fixed (Ctrl + + / - / 0, Ctrl + mouse wheel).
 - **Android:** Hidden iPhone-link/device-sync option on Android (not applicable).

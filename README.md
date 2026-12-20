@@ -87,6 +87,23 @@ Independent open-source player for Windows, macOS, Linux, iPhone, and Android.
 | **Lyrics** | Synced lyrics when available, credits and artist info |
 | **Library** | Playlists, folders, pins, liked songs, stats, import from supported sources |
 
+## What's New
+
+### v1.0.2 (current)
+- **Windows + Android:** Refreshed UI (Midnight Studio + Neo-Brutalist), no gradient colors.
+- **Windows + Android:** Clear-glass menus/overlays for a cleaner, more readable look.
+- **Windows + Android:** Display scale setting in Settings (50%–200%) with persistent zoom.
+- **Windows:** Zoom shortcuts fixed (Ctrl + + / - / 0, Ctrl + mouse wheel).
+- **Android:** Hidden iPhone-link/device-sync option on Android (not applicable).
+- **Android:** Fix for touch mis-tap / frozen-feeling playback controls caused by CSS zoom hit-testing.
+
+### v1.0.1
+- **Windows + Android:** Spotify profile import fixes (pagination / fetch all public playlists).
+- **Android:** Android build/Gradle packaging fixes.
+
+### v1.0.0
+- Initial OpenSpot release (forked from Spotless) with Windows-ready build and full OpenSpot rename/rebrand.
+- Local-first music, podcasts, audiobooks, lyrics, queue, downloads, EQ, and library features across desktop/mobile targets.
 ## Install
 
 ### Windows

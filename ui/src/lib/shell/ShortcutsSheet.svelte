@@ -84,9 +84,9 @@
 	bind:open={ui.shortcutsOpen}
 	width={570}
 	closeButton={false}
-	panelClass="!bg-bg-elevated !p-0 max-h-[calc(100vh-96px)]"
+	panelClass="!p-0 max-h-[calc(100vh-96px)]"
 >
-	<div class="sticky top-0 z-[1] border-b border-white/10 bg-bg-elevated px-6 pt-6 pb-4">
+	<div class="sticky top-0 z-[1] border-b border-white/10 bg-[rgb(18_22_28_/_0.42)] backdrop-blur-xl px-6 pt-6 pb-4">
 		<div class="flex items-center justify-between gap-4">
 			<Dialog.Title class="font-title text-xl font-bold text-text-base">Keyboard shortcuts</Dialog.Title>
 			<Dialog.Close

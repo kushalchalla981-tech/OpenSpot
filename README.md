@@ -39,10 +39,17 @@ Open-source player for Windows and Android.
 ## What's New
 
 ### v1.0.4 (current)
+
+**Updating from an earlier v1.0.4 build**
+
+- **Windows** ? Install the [refreshed x64 setup](https://github.com/kushalchalla981-tech/OpenSpot/releases/download/v1.0.4/OpenSpot_1.0.4_x64-setup.exe) once. Settings ? About ? Check for updates then checks the latest release and verifies the installer signature before installing.
+- **Android** ? Earlier APKs used temporary debug keys. Android blocks in-place upgrades from those builds. **Keep the old app installed until you have verified your backup. Uninstalling erases local data and offline downloads.** Library exports may not include every setting or playback record.
+- **Future Android updates** ? This release starts a permanent signing key. Settings ? About ? Check for updates selects the APK for your device and checks its checksum, package, certificate and build number before Android asks you to install over the current app.
+
+### Other changes
 - Windows menus and submenus now use LiquidGlass with a CSS fallback.
 - Windows reduces memory use in inactive WebViews, trims cached pages when hidden and limits metadata retained during long listening sessions.
 - Android 13 and newer use native glass refraction for menus, sheets and dialogs. Earlier versions retain the blur or solid backdrop.
-- This refresh keeps version 1.0.4. Existing users may need to install it manually.
 
 ### v1.0.3
 - **Windows + Android:** Clear-glass menus/overlays (menus, search dropdown, modals/sheets).

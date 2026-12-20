@@ -4,7 +4,8 @@ import { toast } from './player.svelte';
 import { t } from './i18n.svelte';
 import { friendlyNetError } from './neterr';
 import { canSelfUpdate, getSettings, openExternal } from './api';
-import { isNewer, isPrerelease } from './version';
+import { isNewer, isNewerBuild } from './version';
+import revision from '../../../release-revision.txt?raw';
 import { getVersion } from '@tauri-apps/api/app';
 
 /** The kill switch (see the header). */
@@ -20,8 +21,7 @@ const NO_BUILD_FOR_PLATFORM = /fallback platforms|were found in the response `pl
 export const QUIET_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 export const updateState = $state({
-	// Set when Latest differs from this build. `rollback` is true when Latest is OLDER than this
-	// build, which is what a pulled release looks like from the inside.
+	// Only signed, newer builds can use the installer.
 	available: null as { version: string; rollback: boolean } | null,
 	canInstall: true, // always resolved before `available` is set
 	checking: false, // Settings "Check for updates" is in flight
@@ -34,41 +34,50 @@ export const updateState = $state({
 // The resolved handle to download; kept out of reactive state (it's not serializable/renderable).
 let pending: Update | null = null;
 
-async function look(): Promise<boolean> {
+let checkingRelease: Promise<boolean> | undefined;
+function look(): Promise<boolean> {
+	return checkingRelease ??= resolveRelease().finally(() => { checkingRelease = undefined; });
+}
+
+async function resolveRelease(): Promise<boolean> {
 	const current = await getVersion();
+	const old = pending;
+	pending = null;
+	updateState.available = null;
+	await old?.close().catch(() => {});
+	let update: Update | null;
 	try {
-		// `allowDowngrades` is the rollback lever: whatever release is marked Latest is what every
-		// client converges on, newer or older. Not on a prerelease build, which stays put until stable
-		// passes it.
-		const u = await check({ allowDowngrades: !isPrerelease(current) });
-		if (u) {
-			pending = u;
-			// Before `available`, so the banner never renders with the wrong button for a frame.
-			updateState.canInstall = await canSelfUpdate().catch(() => false);
-			updateState.available = { version: u.version, rollback: isNewer(u.currentVersion, u.version) };
-			return true;
-		}
-		return false;
-	} catch (e) {
-		// Fallback for forks without a signed Tauri latest.json: check GitHub Releases directly.
-		const latest = await lookGithub(current);
-		if (latest) return true;
-		throw e;
+		// Ask for differing versions so a signed refresh of the same public tag is visible.
+		// Reject downgrades and already installed revisions below.
+		update = await check({ allowDowngrades: true, timeout: updateState.installing ? 900000 : 30000 });
+	} catch {
+		return lookGithub(current);
 	}
+	if (!update) return false;
+	if (!isNewerBuild(update.version, current, Number(revision.trim()))) {
+		await update.close();
+		return false;
+	}
+	pending = update;
+	updateState.canInstall = await canSelfUpdate().catch(() => false);
+	updateState.available = { version: update.version, rollback: false };
+	return true;
 }
 
 async function lookGithub(current: string): Promise<boolean> {
 	const res = await fetch(RELEASES_API, {
-		headers: { Accept: 'application/vnd.github+json' }
+		headers: { Accept: 'application/vnd.github+json' },
+		cache: 'no-store',
+		signal: AbortSignal.timeout(15000)
 	});
-	if (!res.ok) return false;
-	const data = (await res.json()) as { tag_name?: string; html_url?: string };
-	const tag = (data.tag_name ?? '').replace(/^v/i, '').trim();
-	if (!tag) return false;
-	if (tag === current || (!isNewer(tag, current) && !isNewer(current, tag))) return false;
-	pending = null;
+	if (!res.ok) throw new Error(`GitHub HTTP ${res.status}`);
+	const data = (await res.json()) as { tag_name?: string; assets?: { name: string }[] };
+	const tag = data.tag_name?.trim().replace(/^v/i, '');
+	if (!tag || !/^\d+\.\d+\.\d+(-[\w.-]+)?$/.test(tag)) throw new Error('Invalid GitHub release');
+	if (!isNewer(tag, current)) return false;
+	if (/Windows/.test(navigator.userAgent) && !data.assets?.some(a => /setup\.exe$/i.test(a.name))) return false;
 	updateState.canInstall = false;
-	updateState.available = { version: tag, rollback: isNewer(current, tag) };
+	updateState.available = { version: tag, rollback: false };
 	return true;
 }
 
@@ -85,7 +94,7 @@ export async function checkForUpdatesQuiet() {
 	if (!UPDATER_ENABLED) return;
 	try {
 		if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
-		if (updateState.available) return; // one is already on screen; don't re-fetch behind it
+		if (updateState.available || updateState.checking || updateState.installing) return; // one is already on screen; don't re-fetch behind it
 		if ((await getSettings()).update_banner === 'false') return;
 		await look();
 	} catch (e) {
@@ -98,7 +107,7 @@ export async function checkForUpdatesQuiet() {
 export async function checkForUpdatesInteractive(): Promise<{ message: string; error: boolean; available: boolean }> {
 	if (!UPDATER_ENABLED)
 		return (updateState.result = { message: 'Automatic updates are not available yet.', error: false, available: false });
-	if (updateState.checking) return updateState.result ?? { message: '', error: false, available: false };
+	if (updateState.checking || updateState.installing) return updateState.result ?? { message: '', error: false, available: false };
 	updateState.checking = true;
 	updateState.result = null;
 	try {
@@ -125,6 +134,7 @@ export function openDownloadPage() {
 
 /** Download + install the pending update, then relaunch into the new version. */
 export async function installUpdate() {
+	if (updateState.installing || updateState.checking) return;
 	if (!UPDATER_ENABLED || !pending) {
 		openDownloadPage();
 		return;

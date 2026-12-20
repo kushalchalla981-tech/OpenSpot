@@ -144,10 +144,10 @@ jobs:
       - name: Build the APKs (release + debug; per ABI and universal)
         working-directory: android
         env:
-          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE: ${{ inputs.require_signing && secrets.OPENSPOT_ANDROID_KEYSTORE || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ inputs.require_signing && secrets.OPENSPOT_ANDROID_PASSWORD || '' }}
+          ANDROID_KEY_ALIAS: openspot
+          ANDROID_KEY_PASSWORD: ${{ inputs.require_signing && secrets.OPENSPOT_ANDROID_PASSWORD || '' }}
         run: |
           set -euo pipefail
           if [ -n "${ANDROID_KEYSTORE:-}" ]; then

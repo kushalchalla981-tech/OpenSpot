@@ -43,6 +43,7 @@ concurrency:
 
 jobs:
   release:
+    if: github.repository != 'kushalchalla981-tech/OpenSpot'
     # Apple silicon, Xcode 16. The universal build cross-compiles the x86_64 half.
     runs-on: macos-15
     timeout-minutes: 150

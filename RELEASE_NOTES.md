@@ -1,5 +1,9 @@
 ## OpenSpot 1.0.4
 
+- Windows checks the signed installer feed and falls back to GitHub Releases when the feed is unavailable.
+- Android checks this repository's release feed and validates the downloaded APK before starting an in-place update.
+- Earlier Android debug builds have different signing keys. Do not uninstall without a verified backup. Removing the app erases its local data.
+
 - Windows menus and submenus now use LiquidGlass with a CSS fallback.
 - Windows reduces memory use in inactive WebViews, trims cached pages when hidden and limits metadata retained during long listening sessions.
 - Android 13 and newer use native glass refraction for menus, sheets and dialogs. Earlier versions retain the blur or solid backdrop.

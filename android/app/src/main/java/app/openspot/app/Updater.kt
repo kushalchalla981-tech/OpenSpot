@@ -3,8 +3,7 @@
 // app does it itself, with the desktop's rules and words:
 // - a quiet check on app open and every 6 h (skipped when the `update_banner` setting is off, and
 //   in debug builds), and Settings › About's "Check for updates", which always reports;
-// - GitHub's latest release: `tag_name` minus `v` is the version, newer than this build by the rules
-//   of `ui/src/lib/version.ts` (Android cannot downgrade, so there is no rollback);
+// - the latest release's android.json names the tag and its numeric refresh revision;
 // - the asset for this phone's ABI, else the universal APK; no Android asset: no update;
 // - Install downloads it into cache/updates, checks its SHA-256 against the release's SHA256SUMS,
 //   and only then hands it to the system's installer (through the FileProvider), which installs
@@ -16,6 +15,7 @@ package app.openspot.app
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -83,7 +83,7 @@ class UpdateFailure(message: String) : Exception(message)
 class AppUpdater private constructor() {
     companion object {
         val shared = AppUpdater()
-        const val latestRelease = "https://api.github.com/repos/fjenn/openspot/releases/latest"
+        const val latestRelease = "https://github.com/kushalchalla981-tech/OpenSpot/releases/latest/download/android.json"
         /// How often the quiet check repeats while the app stays open.
         const val quietIntervalMs = 6L * 60 * 60 * 1000
 
@@ -91,10 +91,12 @@ class AppUpdater private constructor() {
         /// the SHA256SUMS it is checked against. null: not newer than `current`, or the release
         /// has no Android build (a release without checksums counts as none: nothing unverified
         /// is ever installed).
-        fun pick(releaseJson: String, current: String, abis: List<String>): AppUpdate? {
+        fun pick(releaseJson: String, current: String, abis: List<String>, revision: Int = 0): AppUpdate? {
             val release = Json.parseToJsonElement(releaseJson).jsonObject
             val version = (release["tag_name"]?.jsonPrimitive?.content ?: return null).removePrefix("v")
-            if (!AppVersion.isNewer(version, current)) return null
+            val published = release["revision"]?.jsonPrimitive?.content?.toIntOrNull() ?: 0
+            val refresh = version == current && published in 1..99 && published > revision
+            if (!refresh && !AppVersion.isNewer(version, current)) return null
             val assets = HashMap<String, String>()
             for (a in release["assets"]?.jsonArray ?: return null) {
                 val o = a.jsonObject
@@ -165,22 +167,25 @@ class AppUpdater private constructor() {
     fun message(u: AppUpdate): String = "Version ${u.version} is available."
 
     private suspend fun look(): AppUpdate? {
-        val u = withContext(Dispatchers.IO) { pick(text(feed), current, Build.SUPPORTED_ABIS.toList()) }
-        if (u != null) { pending = u; available = u }
+        val u = withContext(Dispatchers.IO) {
+            pick(text(feed), current, Build.SUPPORTED_ABIS.toList(), BuildConfig.VERSION_CODE % 100)
+        }
+        pending = u
+        available = u
         return u
     }
 
     /// Shows the banner if an update exists, stays silent otherwise. With `update_banner` off the
     /// check is skipped entirely.
     suspend fun checkQuiet() {
-        if (!quiet || available != null || installing) return
+        if (!quiet || checking || available != null || installing) return
         if (app?.settings?.bool("update_banner", default = true) == false) return
         try { look() } catch (_: Throwable) {} // offline, rate limited: don't nag
     }
 
     /// Settings › About's "Check for updates": always reports, into `result`.
     suspend fun checkInteractive() {
-        if (checking) return
+        if (checking || installing) return
         checking = true
         result = null
         result = try {
@@ -200,7 +205,7 @@ class AppUpdater private constructor() {
     fun install() {
         val u = pending ?: return
         val app = app ?: return
-        if (installing) return
+        if (installing || checking) return
         installing = true
         app.scope.launch {
             try {
@@ -235,11 +240,31 @@ class AppUpdater private constructor() {
             }
             val got = digest.digest().joinToString("") { String.format("%02x", it) }
             if (got != expected) throw UpdateFailure("The download doesn't match its checksum.")
+            verifyUpgrade(file)
         } catch (e: Throwable) {
             file.delete()
             throw e
         }
         return file
+    }
+
+    // Android will reject a different signer. Never ask users to uninstall to get around it.
+    @Suppress("DEPRECATION")
+    private fun verifyUpgrade(file: File) {
+        val ctx = context ?: throw UpdateFailure("App context unavailable.")
+        val pm = ctx.packageManager
+        val flags = if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
+        val installed = pm.getPackageInfo(ctx.packageName, flags)
+        val apk = pm.getPackageArchiveInfo(file.absolutePath, flags)
+            ?: throw UpdateFailure("Invalid update package.")
+        if (apk.packageName != installed.packageName || apk.versionCode <= installed.versionCode)
+            throw UpdateFailure("This package is not a newer build of OpenSpot.")
+        fun signers(info: android.content.pm.PackageInfo) =
+            if (Build.VERSION.SDK_INT >= 28) info.signingInfo?.apkContentsSigners?.toSet()
+            else info.signatures?.toSet()
+        val currentKeys = signers(installed)
+        if (currentKeys.isNullOrEmpty() || currentKeys != signers(apk))
+            throw UpdateFailure("Signing key mismatch. Keep your installed app to protect your data.")
     }
 
     private fun handOff(file: File) {
@@ -290,6 +315,7 @@ class AppUpdater private constructor() {
 
     private fun open(url: String): java.io.InputStream {
         val c = URL(url).openConnection()
+        c.useCaches = false
         c.connectTimeout = 15_000
         c.readTimeout = 30_000
         if (c is HttpURLConnection) {

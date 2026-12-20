@@ -4,7 +4,7 @@
 //
 // The bug this guards: splitting `1.1.0-rc.1` on dots made `0-rc` a NaN, so every RC compared as
 // neither newer nor older, and the banner called the step from 1.1.0-rc.2 to 1.1.0 a rollback.
-import { isNewer, isPrerelease } from './version.ts';
+import { isNewerBuild, isNewer, isPrerelease } from './version.ts';
 
 function ok(cond: boolean, what: string): void {
 	if (!cond) throw new Error(`FAIL: ${what}`);
@@ -22,3 +22,8 @@ ok(isNewer('1.1.0-rc.1', '1.1.0-beta.3'), 'rc > beta');
 ok(!isNewer('garbage', '1.0.0') && !isNewer('1.0.0', 'garbage'), 'unparseable is never newer');
 ok(isPrerelease('1.1.0-rc.1') && !isPrerelease('1.1.0'), 'isPrerelease');
 console.log('ok');
+
+ok(isNewerBuild('1.0.4+2', '1.0.4', 1), 'same tag refresh');
+ok(!isNewerBuild('1.0.4+1', '1.0.4', 1), 'no update loop');
+ok(!isNewerBuild('1.0.3+99', '1.0.4', 1), 'no downgrades');
+ok(isNewerBuild('1.0.5+1', '1.0.4', 4), 'new tag resets revision');

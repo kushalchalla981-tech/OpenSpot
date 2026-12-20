@@ -1,63 +1,25 @@
 # Releasing OpenSpot for Android
 
-The Android APKs ride on the same release as the Mac, Windows and Linux builds
-([docs/RELEASING.md](../docs/RELEASING.md)): pushing the `v<version>` tag starts
-[`release-android.yml`](../.github/workflows/release-android.yml) next to `release-mac.yml`. It
-builds in parallel, waits for the Mac job to publish the release, and attaches:
-
-| Asset | What it is for |
-|---|---|
-| `OpenSpot-android.apk` | the universal APK under a fixed name; the website links to `releases/latest/download/OpenSpot-android.apk` |
-| `OpenSpot-<version>-android-arm64.apk` | arm64-v8a: every current phone (61 MB) |
-| `OpenSpot-<version>-android-armv7.apk` | armeabi-v7a: old 32-bit phones |
-| `OpenSpot-<version>-android-x86_64.apk` | emulators, Chromebooks |
-| `OpenSpot-<version>-android-universal.apk` | all three ABIs in one file |
-
-and rewrites `SHA256SUMS` to include them. Nothing Android-specific to do per release: bump the
-version as for every platform, publish the snapshot, push the tag.
+A version tag starts [Release Android](../.github/workflows/release-android.yml). It publishes signed arm64, armv7, x86_64 and universal APKs plus SHA256SUMS and android.json to the same GitHub release as Windows.
 
 ## Version
 
-`versionName` is the `version` in `src-tauri/tauri.conf.json` (`android/app/build.gradle.kts`
-reads the file; `-PappVersion=…` overrides it). `versionCode` is derived from it and only ever
-grows, which Android requires of an update: `major·1 000 000 + minor·10 000 + patch·100 + n`,
-where `n` is the pre-release number (`-rc.12` → 12) and 99 for the final. `1.0.4-rc.12` → 1000412,
-`1.0.4` → 1000499, `1.0.5-rc.1` → 1000501. Minor, patch and pre-release numbers stay below 100
-(99 for the pre-release); the build fails otherwise. Use one pre-release label per version (`rc`):
-the label itself is not ordered, only its number.
+Gradle reads the version name from src-tauri/tauri.conf.json. The version code is
+`(major * 1000000 + minor * 10000 + patch * 100 + stage) * 100 + revision`.
+Stage is 99 for stable and the candidate number for prereleases. Keep minor and patch below 100.
+Use release-revision.txt values 1 through 99, increasing for each refresh of a tag.
+Reset to 1 when the public version increases. Version 1.0.4 revision 1 uses code 100049901.
 
 ## The signing key
 
-Every release is signed with one key: `~/.android-keys/openspot-release.jks` (RSA 4096, alias
-`openspot`, valid until 2054), passwords in `~/.android-keys/openspot-release.properties`. Both
-are outside every repo and must never be committed.
+The release job requires OPENSPOT_ANDROID_KEYSTORE (base64 PKCS12, alias openspot) and
+OPENSPOT_ANDROID_PASSWORD (store and key password). Keep protected backups outside Git.
+The APK certificate SHA-256 checked by scripts/ci/android-dist.sh is
+`79da1c5479d038034b32233f00dc777141adfb5dcae30da2fe4f44faeb0be79b`.
 
-**Back the two files up** (password manager attachment plus an offline copy). Android refuses an
-update whose signature differs from the installed app's, so if the key is lost no installed copy
-can ever be updated again: every user would have to uninstall (losing their data) and reinstall.
-
-Certificate SHA-256 (public; `scripts/ci/android-dist.sh` checks every release APK against it):
-`c533df43de6512f9429fb1cdcc6167b1b6327c8fb0c7abbbc74f7c3ea7d4aa1b`
-
-### Repository secrets (one time)
-
-```bash
-set -a; . ~/.android-keys/openspot-release.properties; set +a
-base64 -i "$ANDROID_KEYSTORE_FILE" | gh secret set ANDROID_KEYSTORE --repo fjenn/openspot
-gh secret set ANDROID_KEYSTORE_PASSWORD --repo fjenn/openspot --body "$ANDROID_KEYSTORE_PASSWORD"
-gh secret set ANDROID_KEY_ALIAS         --repo fjenn/openspot --body "$ANDROID_KEY_ALIAS"
-gh secret set ANDROID_KEY_PASSWORD      --repo fjenn/openspot --body "$ANDROID_KEY_PASSWORD"
-```
-
-| Secret | Contents |
-|---|---|
-| `ANDROID_KEYSTORE` | base64 of `openspot-release.jks` |
-| `ANDROID_KEYSTORE_PASSWORD` | the keystore's password |
-| `ANDROID_KEY_ALIAS` | `openspot` |
-| `ANDROID_KEY_PASSWORD` | the key's password (PKCS12: the same as the keystore's) |
-
-`release-android.yml` fails without them. `android.yml` (the test build) works without: its
-release APKs are then debug-signed and say so in the run summary.
+Older builds used temporary debug keys. Never advise uninstalling without a verified backup.
+The first permanent-key build cannot replace those APKs in place. Keep the same application ID
+and signing key for all subsequent releases.
 
 ## Build and test in the cloud
 
@@ -84,39 +46,12 @@ Without `-PabiSplits` there is one APK with whatever ABIs are in `android/core/s
 
 ## In-app updates
 
-The desktop app updates through Tauri's updater; a sideloaded APK does it itself
-(`app/src/main/java/app/openspot/app/Updater.kt`, the banner in `shell/UpdateBanner.kt`, the rows in
-Settings › About). iOS does nothing (TestFlight / AltStore update it).
-
-1. **Check** on app open and every 6 h (as `ui/src/lib/updater.svelte.ts`; skipped when the
-   `update_banner` setting is `false`, and in debug builds): `GET
-   https://api.github.com/repos/fjenn/openspot/releases/latest`. `tag_name` minus `v` is the
-   version; compared with `BuildConfig.VERSION_NAME` by the rules of `ui/src/lib/version.ts`.
-   Only a newer version counts (Android cannot downgrade, so no rollback).
-2. **The asset** is `OpenSpot-<version>-android-<arm64|armv7|x86_64>.apk` for
-   `Build.SUPPORTED_ABIS[0]`, else `…-universal.apk`. No Android asset, or no `SHA256SUMS`, on the
-   release: no update.
-3. **Shown** as the desktop's banner and in Settings › About with the same words: "Version
-   {version} is available." with **Install** / **Later**, "Installing…" while it runs; "Update
-   notifications", "Check for updates" / "Checking for updates..." / "You're up to date." /
-   "Update check failed: …" (`ui/src/lib/locales/en.json`).
-4. **Download** on Install into `cacheDir/updates/`, and its SHA-256 is checked against the
-   release's `SHA256SUMS` before anything else sees the file. A mismatch deletes it: "Update
-   failed: The download doesn't match its checksum."
-5. **Install**: the verified file goes to the system's installer through the app's FileProvider
-   (`ACTION_VIEW`, `application/vnd.android.package-archive`). Manifest:
-   `REQUEST_INSTALL_PACKAGES`. If `packageManager.canRequestPackageInstalls()` is false, the app
-   first opens `Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES` for itself and goes on when it is back
-   in front.
-6. **Trust**: the checksum ties the file to the release, and the system installs it only when it
-   is signed with the same key as the installed app and its `versionCode` is higher. The file is
-   deleted at the next launch.
-
-Checking it on an emulator, without the network (debug builds only): put a release JSON, the APK
-(built with a higher `-PappVersion`) and a `SHA256SUMS` in the app's `files/` (`adb shell run-as`),
-with `file://` URLs as `browser_download_url`, and launch with
-`--es updateFeed file:///data/user/0/<package>/files/rel/latest.json` (`--es updateVersion 1.0.0`
-pretends to be that version).
+Settings ? About ? Check for updates reads
+https://github.com/kushalchalla981-tech/OpenSpot/releases/latest/download/android.json.
+The feed names the version, revision and release assets. A newer build offers the matching ABI
+or universal APK. The installer checks SHA256SUMS, the package ID, the installed signing
+certificate and the increasing version code before asking Android to update the app.
+Only temporary downloads in cache/updates are cleaned. Never clear user storage during testing.
 
 ## If a run fails
 

@@ -22,3 +22,10 @@ export function isNewer(a: string, b: string): boolean {
 	// ponytail: numeric collation, not semver's full identifier rules; right for rc.N / beta.N
 	return sa.localeCompare(sb, 'en', { numeric: true }) > 0;
 }
+
+// Our updater manifest uses x.y.z+N for refreshes. The public application version stays x.y.z.
+export function isNewerBuild(remote: string, current: string, revision: number): boolean {
+	const parts = /^(\d+\.\d+\.\d+(?:-[\w.-]+)?)(?:\+(\d+))?$/.exec(remote);
+	if (!parts) return false;
+	return isNewer(parts[1], current) || (parts[1] === current && Number(parts[2] ?? 0) > revision);
+}

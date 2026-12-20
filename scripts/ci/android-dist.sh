@@ -23,7 +23,7 @@ MAX_ABI_MB="${MAX_ABI_MB:-80}"
 MAX_UNIVERSAL_MB="${MAX_UNIVERSAL_MB:-200}"
 # SHA-256 of the production signing certificate (public; the key itself is the ANDROID_KEYSTORE
 # secret). Android refuses an update signed with any other key, so a release must carry this one.
-RELEASE_CERT_SHA256=c533df43de6512f9429fb1cdcc6167b1b6327c8fb0c7abbbc74f7c3ea7d4aa1b
+RELEASE_CERT_SHA256=79da1c5479d038034b32233f00dc777141adfb5dcae30da2fe4f44faeb0be79b
 
 sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?set ANDROID_HOME}}"
 tools="$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)"

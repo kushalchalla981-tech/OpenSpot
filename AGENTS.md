@@ -48,7 +48,9 @@
 - Check all scroll surfaces: LazyVStack/LazyHStack/ScrollView wrappers and raw LazyColumn usages.
 
 ## Windows and Android release (v1.0.4)
-- Both builds read src-tauri/tauri.conf.json. Keep ui/package.json and the Android Gradle fallback in sync.
+- Both builds read src-tauri/tauri.conf.json. Increment release-revision.txt (1?99) before republishing a version. Reset it to 1 for a new version. Keep ui/package.json and the Gradle fallback in sync.
+- Release Windows signs the updater package with OPENSPOT_UPDATER_KEY and OPENSPOT_UPDATER_PASSWORD. Release Android uses OPENSPOT_ANDROID_KEYSTORE and OPENSPOT_ANDROID_PASSWORD. Never commit secrets or use debug APKs for releases.
+- Verify latest.json, android.json, SHA256SUMS and both installer types after publication. Older temporary Android signers cannot upgrade in place. Never uninstall or clear data to test an update.
 - Windows uses ui/src/lib/kit/menus/glass.ts for popup snapshots. Preserve the CSS fallback and revoke blob URLs on close.
 - Keep WebView2 scripts running during background playback. Measure private working set across OpenSpot and its WebView2 children. The 120 MB goal remains unverified.
 - Android uses design/Material.kt for API 33+ refraction and keeps older API fallbacks. Check scrolling, playback and sheet dismissal.

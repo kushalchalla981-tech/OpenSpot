@@ -1,24 +1,5 @@
-# Builds the Windows app (x64 NSIS installer) from the same source as the Mac app, checks it starts,
-# and on a release tag attaches it to that tag's GitHub Release next to the Mac DMG:
-#   OpenSpot-Setup.exe              stable name, what the website links to
-#   OpenSpot-<version>-Setup.exe    versioned copy; the updater entry points here
-#   OpenSpot-<version>-Setup.exe.sig
-# and adds `windows-x86_64` to the release's latest.json, so installed copies auto-update.
-#
-# Start it by pushing a tag (v*, together with release-mac.yml), or from the Actions tab:
-# Release Windows > Run workflow, with a tag to publish to, or no tag for a build + smoke test only
-# (the installer and a screenshot are kept as run artifacts).
-#
-# The release itself (and its latest.json) is created by release-mac.yml, which notarizes for
-# a while; this job builds in parallel and then waits for that release before attaching to it.
-#
-# CODE SIGNING: not yet. The installer is unsigned, so Windows SmartScreen shows "Windows protected
-# your PC" (More info > Run anyway). To sign with Azure Trusted Signing later, see the marked step
-# "Code signing (hook)" below: set bundle.windows.signCommand in src-tauri/tauri.windows.conf.json
-# to the trusted-signing-cli call and add its secrets (AZURE_CLIENT_ID, AZURE_CLIENT_SECRET,
-# AZURE_TENANT_ID). Tauri then signs the exe, the uninstaller and the installer during the build.
-#
-# Secrets: TAURI_SIGNING_PRIVATE_KEY (the updater key, the same one release-mac.yml uses).
+# Build the x64 NSIS installer, smoke-test it, and publish its updater signature and latest.json.
+# A manual run without a tag only builds and tests.
 name: Release Windows
 
 on:
@@ -150,8 +131,8 @@ jobs:
       - name: Build the installer
         shell: bash
         env:
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ env.TAG != '' && secrets.OPENSPOT_UPDATER_KEY || '' }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ env.TAG != '' && secrets.OPENSPOT_UPDATER_PASSWORD || '' }}
         run: |
           set -euo pipefail
           # Without the updater key (forks, PRs) build without updater artifacts.
@@ -245,41 +226,21 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
-      # Waits for release-mac.yml to publish the release (with latest.json), then attaches the
-      # installer and merges windows-x86_64 into latest.json, reading it back in case the Mac job
-      # rewrote it meanwhile.
-      - name: Attach to the release
+      - name: Publish installer and signed updater feed
         if: env.TAG != ''
         shell: bash
         run: |
           set -euo pipefail
-          # This fork distributes the NSIS installer directly, without a macOS updater feed.
-          if [ "$GH_REPO" = "kushalchalla981-tech/OpenSpot" ]; then
-            gh release view "$TAG" >/dev/null
-            cp "$DIST/OpenSpot-Setup.exe" "$DIST/OpenSpot_${VERSION}_x64-setup.exe"
-            gh release upload "$TAG" "$DIST/OpenSpot_${VERSION}_x64-setup.exe" --clobber
-            exit 0
-          fi
-          for i in $(seq 1 160); do
-            if gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx latest.json; then break; fi
-            [ "$i" -lt 160 ] || { echo "::error::release $TAG with latest.json never appeared"; exit 1; }
-            echo "waiting for the $TAG release (release-mac.yml)… ($i)"; sleep 60
-          done
-          SIG="$DIST/OpenSpot-$VERSION-Setup.exe.sig"
-          [ -s "$SIG" ] || { echo "::error::no updater signature (TAURI_SIGNING_PRIVATE_KEY)"; exit 1; }
-          gh release upload "$TAG" "$DIST/OpenSpot-$VERSION-Setup.exe" "$DIST/OpenSpot-Setup.exe" "$SIG" --clobber
-          URL="https://github.com/$GH_REPO/releases/download/$TAG/OpenSpot-$VERSION-Setup.exe"
-          for attempt in 1 2 3 4 5; do
-            rm -rf m c; gh release download "$TAG" --pattern latest.json --dir m
-            [ "$(jq -r .version m/latest.json)" = "$VERSION" ] || { echo "::error::latest.json is not for $VERSION"; exit 1; }
-            jq --arg sig "$(cat "$SIG")" --arg url "$URL" '.platforms["windows-x86_64"] = {signature: $sig, url: $url}' \
-              m/latest.json > latest.json
-            gh release upload "$TAG" latest.json --clobber
-            sleep $((5 + RANDOM % 5))
-            gh release download "$TAG" --pattern latest.json --dir c
-            if [ "$(jq -r '.platforms["windows-x86_64"].url // ""' c/latest.json)" = "$URL" ]; then
-              echo "latest.json platforms: $(jq -c '.platforms | keys' c/latest.json)"; break
-            fi
-            [ "$attempt" -lt 5 ] || { echo "::error::windows-x86_64 kept being overwritten in latest.json"; exit 1; }
-          done
-          echo "### OpenSpot $VERSION for Windows attached to $TAG" >> "$GITHUB_STEP_SUMMARY"
+          revision="$(tr -d '[:space:]' < release-revision.txt)"
+          [[ "$revision" =~ ^[1-9][0-9]?$ ]]
+          name="OpenSpot_${VERSION}_x64-setup.exe"
+          sig="$DIST/OpenSpot-$VERSION-Setup.exe.sig"
+          test -s "$sig"
+          cp "$DIST/OpenSpot-Setup.exe" "$DIST/$name"
+          cp "$sig" "$DIST/$name.sig"
+          jq -n --arg version "$VERSION+$revision" --arg signature "$(tr -d '[:space:]' < "$sig")" \
+            --arg url "https://github.com/$GH_REPO/releases/download/$TAG/$name" \
+            '{version: $version, platforms: {"windows-x86_64": {url: $url, signature: $signature}}}' > latest.json
+          gh release view "$TAG" >/dev/null || gh release create "$TAG" --verify-tag --title "OpenSpot $TAG" --generate-notes
+          gh release upload "$TAG" "$DIST/$name" "$DIST/$name.sig" --clobber
+          gh release upload "$TAG" latest.json --clobber

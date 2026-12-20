@@ -22,6 +22,10 @@ val appVersionCode: Int = Regex("^(\\d+)\\.(\\d+)\\.(\\d+)(?:-\\D*(\\d+)?.*)?$")
         major.toInt() * 1_000_000 + minor.toInt() * 10_000 + patch.toInt() * 100 + n
     } ?: error("cannot derive a versionCode from version '$appVersion'")
 
+// Preserve the public version while ordering refreshed builds of the same tag.
+val releaseRevision = providers.fileContents(rootProject.layout.projectDirectory.file("../release-revision.txt"))
+    .asText.get().trim().toInt().also { require(it in 1..99) }
+
 // The release key, from the environment or Gradle properties; without it release builds are
 // debug-signed (installable, never published).
 val releaseKeystore: String? = releaseProp("ANDROID_KEYSTORE_FILE")
@@ -34,7 +38,7 @@ android {
         applicationId = "app.openspotmusic.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = appVersionCode
+        versionCode = Math.addExact(Math.multiplyExact(appVersionCode, 100), releaseRevision)
         versionName = appVersion
     }
 

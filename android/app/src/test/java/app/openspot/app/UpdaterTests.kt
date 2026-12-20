@@ -27,6 +27,15 @@ class UpdaterTests {
         {"name":"OpenSpot-1.0.5-android-universal.apk","browser_download_url":"https://x/universal.apk"},
         {"name":"SHA256SUMS","browser_download_url":"https://x/SHA256SUMS"}]}"""
 
+    @Test fun sameVersionRequiresANewerRevision() {
+        val refreshed = release.replaceFirst("{", """{"revision":2,""")
+        val abis = listOf("arm64-v8a")
+        assertEquals("1.0.5", AppUpdater.pick(refreshed, "1.0.5", abis, 1)?.version)
+        assertNull(AppUpdater.pick(refreshed, "1.0.5", abis, 2))
+        assertNull(AppUpdater.pick(refreshed, "1.0.5", abis, 3))
+        assertNull(AppUpdater.pick(refreshed, "1.0.6", abis, 1))
+    }
+
     @Test fun picksTheAbiThenUniversal() {
         assertEquals("https://x/arm64.apk", AppUpdater.pick(release, "1.0.4", listOf("arm64-v8a", "armeabi-v7a"))?.apkUrl)
         val u = AppUpdater.pick(release, "1.0.4", listOf("x86_64"))

@@ -3910,6 +3910,7 @@ dependencies = [
  "tracing-subscriber",
  "urlencoding",
  "webkit2gtk",
+ "webview2-com",
  "windows 0.61.3",
  "zbus 5.18.0",
 ]

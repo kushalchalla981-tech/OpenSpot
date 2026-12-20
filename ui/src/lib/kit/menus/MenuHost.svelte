@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { menuGlass } from './glass';
 	/** Renders the one app-wide menu opened with `openMenu()`. Mount once in the root layout. */
 	import { DropdownMenu } from 'bits-ui';
 	import MenuEntries from './MenuEntries.svelte';
@@ -14,6 +15,7 @@
 	>
 		<DropdownMenu.Portal>
 			<DropdownMenu.Content
+				{@attach menuGlass}
 				customAnchor={menu.anchor}
 				side={menu.side}
 				align={menu.align}

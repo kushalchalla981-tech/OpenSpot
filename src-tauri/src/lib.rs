@@ -939,6 +939,17 @@ pub fn run() {
                     db.set_setting(DEFAULT_SIZE_KEY, "1");
                 }
                 keep_on_screen(&w);
+                #[cfg(windows)]
+                {
+                    let handle = handle.clone();
+                    w.on_window_event(move |event| {
+                        if let tauri::WindowEvent::Focused(active) = event {
+                            if let Some(main) = handle.get_webview_window("main") {
+                                webview::memory_target(&main, !active);
+                            }
+                        }
+                    });
+                }
             }
             #[cfg_attr(target_os = "macos", allow(unused_variables))]
             let system_titlebar = db.get_setting("system_titlebar").as_deref() == Some("true");

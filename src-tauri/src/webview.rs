@@ -32,6 +32,30 @@ use serde_json::Value;
 use tauri::webview::PageLoadEvent;
 use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
 
+/// Keep JS and network requests running while allowing WebView2 to reclaim inactive pages.
+#[cfg(windows)]
+pub(crate) fn memory_target(window: &tauri::WebviewWindow, low: bool) {
+    use webview2_com::Microsoft::Web::WebView2::Win32::{
+        ICoreWebView2_19, COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW,
+        COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL,
+    };
+    use windows::core::Interface;
+
+    let _ = window.with_webview(move |view| {
+        // SAFETY: with_webview runs on the controller's UI thread. Older runtimes
+        // without the v19 interface keep their default memory policy.
+        unsafe {
+            let Ok(core) = view.controller().CoreWebView2() else { return };
+            let Ok(core) = core.cast::<ICoreWebView2_19>() else { return };
+            let _ = core.SetMemoryUsageTargetLevel(if low {
+                COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW
+            } else {
+                COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL
+            });
+        }
+    });
+}
+
 pub use encore_core::js::Error;
 
 /// A handle to one hidden webview, identified by its Tauri window label.
@@ -102,6 +126,10 @@ impl Bridge {
                     }
                 })
                 .build();
+            #[cfg(windows)]
+            if let Ok(window) = &res {
+                memory_target(window, true);
+            }
             let _ = built_tx.send(res.map(|_| ()).map_err(|e| e.to_string()));
         })
         .map_err(|e| Error::Build(e.to_string()))?;

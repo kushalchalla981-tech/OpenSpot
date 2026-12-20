@@ -1,7 +1,7 @@
 ﻿# openspot_android (OpenSpot)
 
 ## What
-- OpenSpot Android-focused workspace (full repo copy, no build artifacts).
+- OpenSpot Windows and Android workspace (full repo copy, no build artifacts).
 - Stack: Kotlin/Compose Android app + shared Rust core (`crates/`, `android/core`) + Svelte UI assets.
 
 ## Key paths
@@ -47,8 +47,10 @@
 - Avoid custom decay implementations that feel blocky/sudden; prefer platform defaults unless there's a measured reason.
 - Check all scroll surfaces: LazyVStack/LazyHStack/ScrollView wrappers and raw LazyColumn usages.
 
-## Release (v1.0.2)
-- GitHub release: `OpenSpot v1.0.2` (`v1.0.2` tag on `main`).
-- Android asset: `OpenSpot-v1.0.2-Android.apk` (includes latest touch/scroll fixes from this session).
-- Windows: `Release Windows` workflow runs on tag push; attach/verify installer asset when complete.
-- Repo state requested by user: main branch only (other ci branches removed).
+## Windows and Android release (v1.0.4)
+- Both builds read src-tauri/tauri.conf.json. Keep ui/package.json and the Android Gradle fallback in sync.
+- Windows uses ui/src/lib/kit/menus/glass.ts for popup snapshots. Preserve the CSS fallback and revoke blob URLs on close.
+- Keep WebView2 scripts running during background playback. Measure private working set across OpenSpot and its WebView2 children. The 120 MB goal remains unverified.
+- Android uses design/Material.kt for API 33+ refraction and keeps older API fallbacks. Check scrolling, playback and sheet dismissal.
+- Run the UI checks and production build, Windows release check and Android workflow. Check the APK certificate against the prior release before publishing updates.
+- Publish the x64 installer and arm64, armv7, x86_64 and universal APKs. Reusing a version may require a manual install.

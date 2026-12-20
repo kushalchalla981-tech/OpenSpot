@@ -39,10 +39,10 @@ Open-source player for Windows and Android.
 ## What's New
 
 ### v1.0.4 (current)
-- **Windows + Android:** Stronger liquid-glass menus/overlays with better blur and readable text contrast.
-- **Windows:** Lower RAM/background activity by default (reduced background refresh/polling when hidden/minimized; no new setting).
-- **Android:** Smaller install footprint work (per-ABI APKs primary; release packaging cleanup/shrinking path).
-- **Windows + Android:** Update-check fix and in-app What's New in Settings > About.
+- Windows menus and submenus now use LiquidGlass with a CSS fallback.
+- Windows reduces memory use in inactive WebViews, trims cached pages when hidden and limits metadata retained during long listening sessions.
+- Android 13 and newer use native glass refraction for menus, sheets and dialogs. Earlier versions retain the blur or solid backdrop.
+- This refresh keeps version 1.0.4. Existing users may need to install it manually.
 
 ### v1.0.3
 - **Windows + Android:** Clear-glass menus/overlays (menus, search dropdown, modals/sheets).
@@ -82,26 +82,6 @@ Open-source player for Windows and Android.
 | **Lyrics** | Synced lyrics when available, credits and artist info |
 | **Library** | Playlists, folders, pins, liked songs, stats, import from supported sources |
 
-## What's New
-
-### v1.0.3 (current)
-- **Windows + Android:** Clear-glass menus/overlays (menus, search dropdown, modals/sheets) for a cleaner, more readable look.
-- **Windows + Android:** Cumulative "What's New" notes kept in README for v1.0.0+.
-
-### v1.0.2
-- **Windows + Android:** Refreshed UI (Midnight Studio + Neo-Brutalist), no gradient colors.
-- **Windows + Android:** Display scale setting in Settings (50%�200%) with persistent zoom.
-- **Windows:** Zoom shortcuts fixed (Ctrl + + / - / 0, Ctrl + mouse wheel).
-- **Android:** Hidden iPhone-link/device-sync option on Android (not applicable).
-- **Android:** Fix for touch mis-tap / frozen-feeling playback controls caused by CSS zoom hit-testing.
-
-### v1.0.1
-- **Windows + Android:** Spotify profile import fixes (pagination / fetch all public playlists).
-- **Android:** Android build/Gradle packaging fixes.
-
-### v1.0.0
-- Initial OpenSpot release (forked from Spotless) with Windows-ready build and full OpenSpot rename/rebrand.
-- Local-first music, podcasts, audiobooks, lyrics, queue, downloads, EQ, and library features across desktop/mobile targets.
 ## Install
 
 ### Windows

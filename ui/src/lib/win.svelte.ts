@@ -3,6 +3,7 @@
 // One listener, initialized once by the root layout.
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { getSettings, onUiVisible } from '$lib/api';
+import { trimBackgroundPages } from './pagecache';
 import { setUiVisible } from '$lib/theme.svelte';
 import { invoke } from '@tauri-apps/api/core';
 import { ui } from '$lib/player.svelte';
@@ -78,9 +79,17 @@ export function initWin(): () => void {
 	// Hidden to the tray is not a state the page can see for itself (WebKitGTK keeps reporting the
 	// document as visible), and work done for a hidden window is memory the web process keeps until
 	// it is shown again. See `theme.svelte.ts`.
-	const unVis = onUiVisible(setUiVisible);
+	const unVis = onUiVisible((visible) => {
+		setUiVisible(visible);
+		if (!visible) trimBackgroundPages();
+	});
+	const onVisibility = () => {
+		if (document.hidden) trimBackgroundPages();
+	};
+	document.addEventListener('visibilitychange', onVisibility);
 	return () => {
 		un.then((u) => u());
+		document.removeEventListener('visibilitychange', onVisibility);
 		unVis.then((u) => u());
 	};
 }

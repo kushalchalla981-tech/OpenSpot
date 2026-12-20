@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { menuGlass } from './glass';
 	/**
 	 * Renders MenuEntry[] inside a bits-ui DropdownMenu/ContextMenu Content or SubContent.
 	 * Spotify look (menus.md): items 40px, padding 8/8/8/12, gap 12, radius 2, 14px white/90,
@@ -56,6 +57,7 @@
 				<Icon icon={CaretRightIcon} size={16} fill />
 			</DropdownMenu.SubTrigger>
 			<DropdownMenu.SubContent
+				{@attach menuGlass}
 				class={SUB}
 				style={e.width ? `width:${e.width}px` : undefined}
 				sideOffset={4}
@@ -75,6 +77,7 @@
 				<Icon icon={CaretRightIcon} size={16} fill />
 			</DropdownMenu.SubTrigger>
 			<DropdownMenu.SubContent
+				{@attach menuGlass}
 				class="{SUB} w-[350px]"
 				sideOffset={4}
 				alignOffset={-4}

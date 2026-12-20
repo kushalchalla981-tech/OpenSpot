@@ -248,6 +248,11 @@
 			inset 0 0 0 1px rgb(255 255 255 / 0.04);
 	}
 	.menu-surface {
+		background-image: var(--glass-image, none);
+		background-position: center;
+		background-size: var(--glass-size, auto);
+		background-repeat: no-repeat;
+		background-blend-mode: multiply;
 		border-radius: 16px;
 		padding: 6px;
 	}

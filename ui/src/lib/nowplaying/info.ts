@@ -1,6 +1,7 @@
 // Cached lookups for the Now Playing view's cards: the artist (About the artist, artist-image
-// mode) and the playing podcast episode (description). One request per id per session; failures
+// mode) and the playing podcast episode (description). Reuse recent requests; failures
 // are dropped from the cache so the next track change retries.
+import { cacheMetadata } from '../pagecache';
 import * as api from '$lib/api';
 
 const artists = new Map<string, Promise<api.ArtistPage>>();
@@ -10,9 +11,9 @@ function cached<T>(map: Map<string, Promise<T>>, id: string, load: () => Promise
 	let p = map.get(id);
 	if (!p) {
 		p = load();
-		p.catch(() => map.delete(id));
+		p.catch(() => { if (map.get(id) === p) map.delete(id); });
 		if (map.size > 50) map.delete(map.keys().next().value!);
-		map.set(id, p);
+		cacheMetadata(map, id, p);
 	}
 	return p;
 }

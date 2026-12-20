@@ -224,7 +224,7 @@ fun Menu(modifier: Modifier = Modifier, content: MenuScope.() -> Unit, label: @C
                     }
                     .widthIn(min = 220.dp, max = 280.dp).width(250.dp)
                     .heightIn(max = with(density) { (host.size.height * 0.7f).toDp() })
-                    .clip(ContinuousRoundedRectangle(24.dp)).material(backdrop, Material.thin).background(panelTint)
+                    .clip(ContinuousRoundedRectangle(24.dp)).material(backdrop, Material.thin, corner = 24.dp).background(panelTint)
                     .pointerInput(Unit) { detectTapGestures { } }
                     .verticalScroll(rememberScrollState())
                     .padding(vertical = 8.dp),

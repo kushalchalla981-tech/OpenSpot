@@ -1,5 +1,6 @@
 // stream: chapters. Chapters of the playing episode (Now Playing, player bar, full screen) and a
 // per-episode cache for the episode page. Loaded beside playback, never in its way.
+import { cacheMetadata } from './pagecache';
 import { untrack } from 'svelte';
 import * as api from './api';
 import { playback, seekTo } from './player.svelte';
@@ -15,10 +16,10 @@ export function loadChapters(id: string, durationSecs?: number): Promise<api.Pod
 			.podcastChapters(id, durationSecs)
 			.then((c) => c.chapters ?? [])
 			.catch(() => {
-				cache.delete(id);
+				if (cache.get(id) === p) cache.delete(id);
 				return [];
 			});
-		cache.set(id, p);
+		cacheMetadata(cache, id, p);
 	}
 	return p;
 }

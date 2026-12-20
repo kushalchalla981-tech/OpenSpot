@@ -1,3 +1,10 @@
+## OpenSpot 1.0.4
+
+- Windows menus and submenus now use LiquidGlass with a CSS fallback.
+- Windows reduces memory use in inactive WebViews, trims cached pages when hidden and limits metadata retained during long listening sessions.
+- Android 13 and newer use native glass refraction for menus, sheets and dialogs. Earlier versions retain the blur or solid backdrop.
+- This refresh keeps version 1.0.4. Existing users may need to install it manually.
+
 ﻿## OpenSpot 1.0.2
 
 - Android: smoother scrolling across lists and screens (platform-default fling for a familiar, Spotify-like feel).

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { cacheMetadata } from '../pagecache';
 	/**
 	 * ── lane magic-d1 ── Spotify's Credits dialog (MAGIC-GAPS #6): the song, then each role YouTube
 	 * Music credits ("Performed by", "Written by", "Produced by") with its people, then "Source".
@@ -14,7 +15,7 @@
 	import { credits } from './credits.svelte';
 	import { artistHref, isInLibrary, toggleInLibrary } from './actions';
 
-	/** One fetch per song per session: credits don't change while the app is open. */
+	/** Reuse recent song credits: credits don't change while the app is open. */
 	const cache = new Map<string, SongCredits>();
 
 	let data = $state<SongCredits | null>(null);
@@ -29,7 +30,7 @@
 		if (hit) return;
 		songCredits($state.snapshot(song))
 			.then((c) => {
-				cache.set(song.video_id, c);
+				cacheMetadata(cache, song.video_id, c);
 				if (credits.song?.video_id === song.video_id) data = c;
 			})
 			.catch((e) => {

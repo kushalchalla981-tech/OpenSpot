@@ -1,6 +1,7 @@
 <script lang="ts" module>
+	import { cacheMetadata } from '../pagecache';
 	import type { SongCredits } from '$lib/trackapi';
-	/** One fetch per song per session, shared by every mount (the panel remounts per track). */
+	/** Reuse recent song credits, shared by every mount (the panel remounts per track). */
 	const cache = new Map<string, Promise<SongCredits>>();
 </script>
 
@@ -36,9 +37,9 @@
 		let p = cache.get(s.video_id);
 		if (!p) {
 			p = songCredits(s);
-			cache.set(s.video_id, p);
+			cacheMetadata(cache, s.video_id, p);
 			// A failure isn't cached: the next track change (or reopen) asks again.
-			p.catch(() => cache.delete(s.video_id));
+			p.catch(() => { if (cache.get(s.video_id) === p) cache.delete(s.video_id); });
 		}
 		p.then((c) => !stale && (data = c)).catch((e) => console.warn('[credits card]', e));
 		return () => (stale = true);

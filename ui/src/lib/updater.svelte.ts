@@ -84,6 +84,7 @@ export function availableMessage(a: { version: string; rollback: boolean }): str
 export async function checkForUpdatesQuiet() {
 	if (!UPDATER_ENABLED) return;
 	try {
+		if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
 		if (updateState.available) return; // one is already on screen; don't re-fetch behind it
 		if ((await getSettings()).update_banner === 'false') return;
 		await look();

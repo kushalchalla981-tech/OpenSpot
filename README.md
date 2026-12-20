@@ -4,7 +4,7 @@
 
 **Music, podcasts, and audiobooks. Free, local-first, and yours.**
 
-Independent open-source player for Windows, macOS, Linux, iPhone, and Android.
+Open-source player for Windows and Android.
 
 <p>
   <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest">
@@ -13,68 +13,63 @@ Independent open-source player for Windows, macOS, Linux, iPhone, and Android.
   <a href="LICENSE">
     <img alt="License" src="https://img.shields.io/badge/License-GPL--3.0-b8f04a?style=for-the-badge&labelColor=14181d">
   </a>
-  <img alt="Platforms" src="https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20iOS%20%7C%20Android-b8f04a?style=for-the-badge&labelColor=14181d">
+  <img alt="Platforms" src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Android-b8f04a?style=for-the-badge&labelColor=14181d">
 </p>
 
 <p>
-  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download v1.0.2</b></a>
-  &nbsp;•&nbsp;
+  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download v1.0.4</b></a>
+  &nbsp;ï¿½&nbsp;
   <a href="#build-from-source"><b>Build from source</b></a>
-  &nbsp;•&nbsp;
+  &nbsp;ï¿½&nbsp;
   <a href="https://github.com/kushalchalla981-tech/OpenSpot/issues"><b>Issues</b></a>
 </p>
 
 </div>
 
 <p align="center">
-  <img src="docs/readme/hero-v1.0.2.svg" alt="OpenSpot v1.0.2 animated hero" width="1000">
+  <img src="docs/readme/hero-v1.0.2.svg" alt="OpenSpot v1.0.4" width="1000">
 </p>
 
 <p align="center">
-  <img src="docs/readme/mac-home.png" alt="OpenSpot home screen on desktop" width="920">
+  <img src="docs/readme/mac-home.png" alt="OpenSpot on Windows" width="920">
 </p>
-
-<p align="center">
-  <img src="docs/readme/iphone-row.png" alt="OpenSpot on mobile" width="900">
-</p>
-
-<details>
-<summary><b>More screens</b></summary>
-<br>
-<p align="center">
-  <img src="docs/readme/mac-album.png" alt="Album view on desktop" width="920">
-</p>
-<p align="center">
-  <img src="docs/readme/iphone-more.png" alt="Lyrics, search, audiobooks, and import on mobile" width="900">
-</p>
-</details>
 
 ---
 
-## What's new in v1.0.2
+## What's New
 
-- **Smoother scrolling** across Android lists/screens (platform-default fling for a Spotify-like feel).
-- **Android touch reliability** fixes for cases where taps/navigation could freeze after playback/import flows.
-- **Spotify import stability** improvements (timeouts/error surfacing instead of silent hangs).
-- **UI scale / zoom fixes** and general polish from the v1.0.2 line.
+### v1.0.4 (current)
+- **Windows + Android:** Stronger liquid-glass menus/overlays with better blur and readable text contrast.
+- **Windows:** Lower RAM/background activity by default (reduced background refresh/polling when hidden/minimized; no new setting).
+- **Android:** Smaller install footprint work (per-ABI APKs primary; release packaging cleanup/shrinking path).
+- **Windows + Android:** Update-check fix and in-app What's New in Settings > About.
 
-## Releases (v1.0.2)
+### v1.0.3
+- **Windows + Android:** Clear-glass menus/overlays (menus, search dropdown, modals/sheets).
+- **Windows + Android:** Cumulative "What's New" notes kept in README for v1.0.0+.
 
-| Platform | Status | Asset |
-|---|---|---|
-| **Android** | Ready | `OpenSpot-*.apk` (debug/release APKs from CI) |
-| **Windows** | Ready | `OpenSpot-Setup.exe` / `OpenSpot-*-Setup.exe` |
-| macOS / Linux / iOS | Build from source | See build notes below |
+### v1.0.2
+- **Windows + Android:** Refreshed UI (Midnight Studio + Neo-Brutalist), no gradient colors.
+- **Windows + Android:** Display scale setting in Settings (50%-200%) with persistent zoom.
+- **Windows:** Zoom shortcuts fixed (Ctrl + + / - / 0, Ctrl + mouse wheel).
+- **Android:** Hidden iPhone-link/device-sync option on Android (not applicable).
+- **Android:** Fix for touch mis-tap / frozen-feeling playback controls caused by CSS zoom hit-testing.
 
-> Android APK install note (MIUI): if ADB install is blocked, install the APK from device storage.
+### v1.0.1
+- **Windows + Android:** Spotify profile import fixes (pagination / fetch all public playlists).
+- **Android:** Android build/Gradle packaging fixes.
+
+### v1.0.0
+- Initial OpenSpot release (forked from Spotless) with Windows-ready build and full OpenSpot rename/rebrand.
+- Local-first music, podcasts, audiobooks, lyrics, queue, downloads, EQ, and library features.
 
 ## What makes it different
 
-- **No account needed** — open it and play.
+- **No account needed** ï¿½ open it and play.
 - **No ads. No analytics. No tracking.**
-- **Local-first** — playlists, history, settings, and downloads stay on your device.
-- **One project, every platform** — shared Rust core with native desktop/mobile apps.
-- **Open source** — GPL-3.0-or-later.
+- **Local-first** ï¿½ playlists, history, settings, and downloads stay on your device.
+- **One project, every platform** ï¿½ shared Rust core with native desktop/mobile apps.
+- **Open source** ï¿½ GPL-3.0-or-later.
 
 ## Features
 
@@ -95,7 +90,7 @@ Independent open-source player for Windows, macOS, Linux, iPhone, and Android.
 
 ### v1.0.2
 - **Windows + Android:** Refreshed UI (Midnight Studio + Neo-Brutalist), no gradient colors.
-- **Windows + Android:** Display scale setting in Settings (50%–200%) with persistent zoom.
+- **Windows + Android:** Display scale setting in Settings (50%ï¿½200%) with persistent zoom.
 - **Windows:** Zoom shortcuts fixed (Ctrl + + / - / 0, Ctrl + mouse wheel).
 - **Android:** Hidden iPhone-link/device-sync option on Android (not applicable).
 - **Android:** Fix for touch mis-tap / frozen-feeling playback controls caused by CSS zoom hit-testing.
@@ -110,15 +105,12 @@ Independent open-source player for Windows, macOS, Linux, iPhone, and Android.
 ## Install
 
 ### Windows
-Grab the latest installer/portable build from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)**.
+Download the latest Windows installer (`.exe`) from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)**.
 
 > Unsigned build: if Windows SmartScreen appears, choose **More info -> Run anyway**.
 
 ### Android
-Download the latest APK from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)**.
-
-### macOS / Linux / iOS
-Build from source (instructions below). Platform notes: [`docs/BUILD-PLATFORMS.md`](docs/BUILD-PLATFORMS.md).
+Download the latest APK from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)** (use the arm64 APK for most modern phones).
 
 ## Build from source
 
@@ -135,24 +127,6 @@ Package a release build:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/build-windows.ps1 -Release
-```
-
-### macOS
-
-```bash
-brew install mpv
-cd ui && pnpm install && pnpm build && cd ..
-export LIBRARY_PATH="$(brew --prefix)/lib:$LIBRARY_PATH"
-cargo tauri dev
-```
-
-### Linux
-
-Install Tauri/Linux dependencies (including WebKitGTK and libmpv), then:
-
-```bash
-cd ui && pnpm install && pnpm build && cd ..
-cargo tauri dev
 ```
 
 ## How it works

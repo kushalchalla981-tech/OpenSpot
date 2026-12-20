@@ -89,11 +89,7 @@ android {
 
     sourceSets {
         getByName("main") {
-            // The desktop devmock fixtures (real YouTube Music captures), bundled straight from the
-            // repo as ios/Encore/project.yml does. No copy. They land at the assets ROOT:
-            // context.assets.open("album_ram.json").
-            assets.srcDir(rootProject.file("../ui/src/lib/devmock/fixtures"))
-            // The same Figtree TTFs the iPhone app bundles, also at the assets root (Typo.family).
+            // The same Figtree TTFs the app bundles, at the assets root (Typo.family).
             assets.srcDir(rootProject.file("../ios/Encore/Encore/Resources/Fonts"))
         }
     }

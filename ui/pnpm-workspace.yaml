@@ -1,4 +1,5 @@
 allowBuilds:
+  '@ybouane/liquidglass': false
   '@hugeicons/svelte': false
   '@tailwindcss/oxide': true
   esbuild: true

@@ -253,6 +253,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # This fork distributes the NSIS installer directly, without a macOS updater feed.
+          if [ "$GH_REPO" = "kushalchalla981-tech/OpenSpot" ]; then
+            gh release view "$TAG" >/dev/null
+            cp "$DIST/OpenSpot-Setup.exe" "$DIST/OpenSpot_${VERSION}_x64-setup.exe"
+            gh release upload "$TAG" "$DIST/OpenSpot_${VERSION}_x64-setup.exe" --clobber
+            exit 0
+          fi
           for i in $(seq 1 160); do
             if gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx latest.json; then break; fi
             [ "$i" -lt 160 ] || { echo "::error::release $TAG with latest.json never appeared"; exit 1; }

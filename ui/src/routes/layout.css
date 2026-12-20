@@ -236,11 +236,11 @@
 	.kbd { display: inline-grid; place-items: center; min-width: 26px; height: 28px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--color-border-control); background: var(--color-bg-elevated); font-size: 12px; line-height: 20px; font-weight: 500; color: var(--color-text-base); box-shadow: none; }
 	.menu-surface,
 	.overlay-surface {
-		background: rgb(18 22 28 / 0.28);
-		backdrop-filter: blur(32px) saturate(150%) brightness(1.05);
-		-webkit-backdrop-filter: blur(32px) saturate(150%) brightness(1.05);
-		border: 1px solid rgb(255 255 255 / 0.16);
-		box-shadow: 0 10px 36px rgb(0 0 0 / 0.34), inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+		background: rgb(16 20 26 / 0.52);
+		backdrop-filter: blur(40px) saturate(160%) brightness(0.92);
+		-webkit-backdrop-filter: blur(40px) saturate(160%) brightness(0.92);
+		border: 1px solid rgb(255 255 255 / 0.14);
+		box-shadow: 0 12px 40px rgb(0 0 0 / 0.42), inset 0 1px 0 rgb(255 255 255 / 0.24), inset 0 0 0 1px rgb(255 255 255 / 0.04);
 	}
 	.menu-surface {
 		border-radius: 14px;

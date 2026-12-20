@@ -832,6 +832,19 @@ import { zoom, setZoom, LEVELS as ZOOM_LEVELS } from '$lib/zoom.svelte';
 		<section data-settings-section>
 			{@render section('about', 'About')}
 			<!-- Also run by OpenSpot › Check for Updates… (menu://check-updates), which lands here. -->
+			<Row id="whats-new" label="What's New" hint={`v${version || '1.0.3'}`}>
+				{#snippet below()}
+					<ul class="mt-1 list-disc space-y-1 pl-5 text-sm text-text-subdued">
+						<li>Clear-glass menus/overlays (menus, search, modals/sheets) with stronger blur and readable contrast.</li>
+						<li>UI scale setting (50%–200%) and zoom shortcut fixes (Windows).</li>
+						<li>Android touch/freeze fixes and smoother scrolling/import stability.</li>
+						<li>Hidden iPhone-link option on Android.</li>
+					</ul>
+				{/snippet}
+				{#snippet control()}
+					<Pill variant="outline" onclick={openDownloadPage}>Release notes <Icon icon={ArrowSquareOutIcon} size={16} /></Pill>
+				{/snippet}
+			</Row>
 			<Row id="updates" label="Check for updates" hint={`Version ${version || '…'}`}>
 				{#if updateState.result}
 					<div

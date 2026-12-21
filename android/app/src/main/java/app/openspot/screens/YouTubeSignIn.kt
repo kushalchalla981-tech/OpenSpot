@@ -334,7 +334,10 @@ private fun SignInWebView(mock: Boolean, onLoading: (Boolean) -> Unit, modifier:
         }
     }
     AndroidView(modifier = modifier, factory = { ctx ->
-        val w = WebView(ctx)
+        val w = WebView(ctx).apply {
+            isVerticalScrollBarEnabled = false
+            isHorizontalScrollBarEnabled = false
+        }
         WebSession.configure(w)
         w.setBackgroundColor(android.graphics.Color.TRANSPARENT)
         var handled = false

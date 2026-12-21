@@ -592,7 +592,7 @@ fun SearchFocusView() {
                     val c = category ?: return@LaunchedEffect
                     withFrameNanos { }
                     withFrameNanos { }
-                    centres[c]?.let { x -> chipScroll.scrollTo((x - chipScroll.viewportSize / 2f).roundToInt()) }
+                    centres[c]?.let { x -> chipScroll.animateScrollTo((x - chipScroll.viewportSize / 2f).roundToInt()) }
                 }
                 if (failed && category == null) {
                     Column(Modifier.fillMaxWidth().padding(top = 100.dp), verticalArrangement = Arrangement.spacedBy(Space.m), horizontalAlignment = Alignment.CenterHorizontally) {

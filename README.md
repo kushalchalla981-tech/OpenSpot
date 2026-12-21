@@ -17,7 +17,7 @@ Open-source player for Windows and Android.
 </p>
 
 <p>
-  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download v1.0.4</b></a>
+  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download v1.0.5</b></a>
   &nbsp;�&nbsp;
   <a href="#build-from-source"><b>Build from source</b></a>
   &nbsp;�&nbsp;
@@ -27,7 +27,7 @@ Open-source player for Windows and Android.
 </div>
 
 <p align="center">
-  <img src="docs/readme/hero-v1.0.2.svg" alt="OpenSpot v1.0.4" width="1000">
+  <img src="docs/readme/hero-v1.0.2.svg" alt="OpenSpot v1.0.5" width="1000">
 </p>
 
 <p align="center">
@@ -38,15 +38,16 @@ Open-source player for Windows and Android.
 
 ## What's New
 
-### v1.0.4 (current)
+### v1.0.5 (current)
 
-**Updating from an earlier v1.0.4 build**
+- Windows hides scrollbars even on hover. In-page scrolling animates when motion is enabled. Returning to a page restores your position immediately.
+- Android slides selected search filters into view and hides scrollbars during YouTube sign-in.
 
-- **Windows** ? Install the [refreshed x64 setup](https://github.com/kushalchalla981-tech/OpenSpot/releases/download/v1.0.4/OpenSpot_1.0.4_x64-setup.exe) once. Settings ? About ? Check for updates then checks the latest release and verifies the installer signature before installing.
-- **Android** ? Earlier APKs used temporary debug keys. Android blocks in-place upgrades from those builds. **Keep the old app installed until you have verified your backup. Uninstalling erases local data and offline downloads.** Library exports may not include every setting or playback record.
-- **Future Android updates** ? This release starts a permanent signing key. Settings ? About ? Check for updates selects the APK for your device and checks its checksum, package, certificate and build number before Android asks you to install over the current app.
+Use Settings > About > Check for updates from v1.0.4 revision 1. Earlier debug-signed Android builds cannot update in place. Verify your backup before uninstalling. Uninstalling deletes local data and offline downloads. Library exports cover liked songs and playlists only.
 
-### Other changes
+### v1.0.4
+
+- Windows verifies installer signatures. Android uses a permanent signing key and checks package compatibility before installation.
 - Windows menus and submenus now use LiquidGlass with a CSS fallback.
 - Windows reduces memory use in inactive WebViews, trims cached pages when hidden and limits metadata retained during long listening sessions.
 - Android 13 and newer use native glass refraction for menus, sheets and dialogs. Earlier versions retain the blur or solid backdrop.

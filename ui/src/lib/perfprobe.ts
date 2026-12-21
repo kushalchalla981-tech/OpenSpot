@@ -353,7 +353,7 @@ async function full() {
 async function scrollFrames(name: string, ms = 5000, px = 40) {
 	const el = main();
 	if (!el) return;
-	el.scrollTop = 0;
+	el.scrollTo({ top: 0, behavior: 'instant' });
 	await sleep(300);
 	const deltas: number[] = [];
 	let last = performance.now();
@@ -365,7 +365,7 @@ async function scrollFrames(name: string, ms = 5000, px = 40) {
 			last = t;
 			if (el.scrollTop + el.clientHeight >= el.scrollHeight - 2) dir = -1;
 			else if (el.scrollTop <= 0) dir = 1;
-			el.scrollTop += dir * px;
+			el.scrollBy({ top: dir * px, behavior: 'instant' });
 			if (t - t0 < ms) requestAnimationFrame(f);
 			else done();
 		};

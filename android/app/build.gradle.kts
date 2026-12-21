@@ -12,7 +12,7 @@ fun releaseProp(name: String): String? =
 val appVersion: String = releaseProp("appVersion")
     ?: providers.fileContents(rootProject.layout.projectDirectory.file("../src-tauri/tauri.conf.json")).asText.orNull
         ?.let { Regex("(?m)^  \"version\": \"([^\"]+)\"").find(it)?.groupValues?.get(1) }
-    ?: "1.0.4"
+    ?: "1.0.5"
 
 // 1.2.3-rc.4 → 1020304, 1.2.3 → 1020399: grows with every release candidate and with the final.
 val appVersionCode: Int = Regex("^(\\d+)\\.(\\d+)\\.(\\d+)(?:-\\D*(\\d+)?.*)?$").find(appVersion)?.destructured

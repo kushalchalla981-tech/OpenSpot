@@ -47,7 +47,7 @@
 - Avoid custom decay implementations that feel blocky/sudden; prefer platform defaults unless there's a measured reason.
 - Check all scroll surfaces: LazyVStack/LazyHStack/ScrollView wrappers and raw LazyColumn usages.
 
-## Windows and Android release (v1.0.4)
+## Windows and Android release (v1.0.5)
 - Both builds read src-tauri/tauri.conf.json. Increment release-revision.txt (1?99) before republishing a version. Reset it to 1 for a new version. Keep ui/package.json and the Gradle fallback in sync.
 - Release Windows signs the updater package with OPENSPOT_UPDATER_KEY and OPENSPOT_UPDATER_PASSWORD. Release Android uses OPENSPOT_ANDROID_KEYSTORE and OPENSPOT_ANDROID_PASSWORD. Never commit secrets or use debug APKs for releases.
 - Verify latest.json, android.json, SHA256SUMS and both installer types after publication. Older temporary Android signers cannot upgrade in place. Never uninstall or clear data to test an update.

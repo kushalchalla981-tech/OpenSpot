@@ -34,7 +34,7 @@ export const restoreTo = (el: HTMLElement, y: number) => {
 	let quiet = 0;
 	let budget = 0;
 	const settle = () => {
-		el.scrollTop = y;
+		el.scrollTo({ top: y, behavior: 'instant' });
 		const grown = el.scrollHeight > lastHeight;
 		lastHeight = el.scrollHeight;
 		// Release when the scroller can hold y *and* the content has stopped changing for

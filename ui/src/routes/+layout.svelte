@@ -81,7 +81,7 @@
 		if (!scroller || !nav.to) return;
 		if (nav.type === 'popstate') return;
 		cancelRestore();
-		scroller.scrollTop = 0;
+		scroller.scrollTo({ top: 0, behavior: 'instant' });
 	});
 
 	let { children } = $props();

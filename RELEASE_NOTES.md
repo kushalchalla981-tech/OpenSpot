@@ -1,3 +1,10 @@
+## OpenSpot 1.0.5
+
+- Windows hides scrollbars even on hover. In-page scrolling animates when motion is enabled. Returning to a page restores your position immediately.
+- Android slides selected search filters into view and hides scrollbars during YouTube sign-in.
+
+Use Settings > About > Check for updates from v1.0.4 revision 1. Earlier debug-signed Android builds cannot update in place. Verify your backup before uninstalling. Uninstalling deletes local data and offline downloads. Library exports cover liked songs and playlists only.
+
 ## OpenSpot 1.0.4
 
 - Windows checks the signed installer feed and falls back to GitHub Releases when the feed is unavailable.

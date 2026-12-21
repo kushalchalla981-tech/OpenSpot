@@ -186,7 +186,7 @@ export function dragScroll(el: HTMLElement, mime: string = ITEM_MIME) {
 		const dt = Math.min(now - last, MAX_STEP) / 1000;
 		last = now;
 		const box = el.getBoundingClientRect();
-		el.scrollTop += edgeVelocity(y, box.top, box.bottom) * dt;
+		el.scrollBy({ top: edgeVelocity(y, box.top, box.bottom) * dt, behavior: 'instant' });
 	}
 
 	function over(e: DragEvent) {

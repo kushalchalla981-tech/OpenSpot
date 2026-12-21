@@ -214,8 +214,14 @@
 	.skip-link { position: fixed; top: 0; left: 0; z-index: 100; padding: 16px 24px; border-radius: 0 0 8px 0; background: var(--color-accent); color: #11140a; font-size: 14px; font-weight: 700; transform: translateY(-100%); }
 	.skip-link:focus-visible, .skip-link:focus { transform: none; outline: none; text-decoration: underline; text-underline-offset: 4px; }
 	.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-	.scroll-area { scrollbar-width: thin; scrollbar-color: transparent transparent; }
-	.scroll-area:hover { scrollbar-color: var(--color-scroll-thumb) transparent; }
+	/* Keep native scrolling and keyboard focus without visible tracks or hover thumbs. */
+	* { scrollbar-width: none; }
+	*::-webkit-scrollbar { display: none; }
+	@media (prefers-reduced-motion: no-preference) {
+		.scroll-area, .no-scrollbar, .overflow-y-auto, .overflow-x-auto {
+			scroll-behavior: smooth;
+		}
+	}
 	.btn-play { display: grid; place-items: center; border-radius: 9999px; background: var(--color-accent); color: #11140a; border: 1px solid var(--color-accent); transition: background-color 120ms var(--ease-productive), transform 120ms var(--ease-productive), border-color 120ms var(--ease-productive); }
 	.btn-play:hover { background: var(--color-accent-hover); transform: scale(1.04); }
 	.btn-play:active { background: var(--color-accent-press); transform: scale(1); }

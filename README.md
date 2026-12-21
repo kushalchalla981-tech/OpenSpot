@@ -1,113 +1,146 @@
 <div align="center">
 
-# OpenSpot
+# <span style="color:#B8F04A">OpenSpot</span>
 
-**Music, podcasts, and audiobooks. Free, local-first, and yours.**
+### The free, reliable alternative for Spotify / YouTube Music listeners.
 
-Open-source player for Windows and Android.
+**Play music without ads, accounts, or tracking — on Windows and Android.**
 
 <p>
   <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest">
-    <img alt="Latest release" src="https://img.shields.io/github/v/release/kushalchalla981-tech/OpenSpot?style=for-the-badge&label=Release&labelColor=14181d&color=b8f04a">
+    <img alt="Download" src="https://img.shields.io/badge/Download-Latest%20Release-B8F04A?style=for-the-badge&labelColor=14181d&logo=github&logoColor=white">
   </a>
   <a href="LICENSE">
-    <img alt="License" src="https://img.shields.io/badge/License-GPL--3.0-b8f04a?style=for-the-badge&labelColor=14181d">
+    <img alt="License GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-7CC7FF?style=for-the-badge&labelColor=14181d">
   </a>
-  <img alt="Platforms" src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Android-b8f04a?style=for-the-badge&labelColor=14181d">
+  <img alt="Windows Android" src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Android-FFB86B?style=for-the-badge&labelColor=14181d">
+  <img alt="No Ads" src="https://img.shields.io/badge/Ads-None-B8F04A?style=for-the-badge&labelColor=14181d">
 </p>
 
 <p>
-  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download v1.0.6</b></a>
-  &nbsp;�&nbsp;
-  <a href="#build-from-source"><b>Build from source</b></a>
-  &nbsp;�&nbsp;
+  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>⬇ Download</b></a>
+  &nbsp;•&nbsp;
+  <a href="#-why-people-switch-to-openspot"><b>Why OpenSpot</b></a>
+  &nbsp;•&nbsp;
+  <a href="#-build-from-source"><b>Build</b></a>
+  &nbsp;•&nbsp;
   <a href="https://github.com/kushalchalla981-tech/OpenSpot/issues"><b>Issues</b></a>
 </p>
 
 </div>
 
 <p align="center">
-  <img src="docs/readme/hero-v1.0.2.svg" alt="OpenSpot v1.0.5" width="1000">
+  <img src="docs/readme/hero-v1.0.6-3d.svg" alt="OpenSpot 3D hero" width="1000">
 </p>
 
 <p align="center">
-  <img src="docs/readme/mac-home.png" alt="OpenSpot on Windows" width="920">
+  <img src="docs/readme/mac-home.png" alt="OpenSpot desktop UI" width="920">
 </p>
 
 ---
 
-## What's New
+## 🎧 Why people switch to OpenSpot
+
+<table>
+<tr>
+<td width="50%">
+
+### 🟢 Free, for real
+No premium plan. No paywall. No "trial ended".  
+Just download and play.
+
+### 🔒 Private by default
+No account required. No analytics. No tracking.  
+Your playlists, history, and settings stay on your device.
+
+</td>
+<td width="50%">
+
+### ⚡ Reliable daily player
+Built for fast search, smooth playback, queue control, downloads, and local-first use.
+
+### 🪟📱 Windows + Android
+Same OpenSpot experience where you actually use it — desktop and phone.
+
+</td>
+</tr>
+</table>
+
+> **OpenSpot** is an independent open-source player project. It’s built as a clean, free alternative for people who are tired of ads, heavy apps, and locked-down listening.
+
+---
+
+## ✨ What you get
+
+|  | Feature | Why it matters |
+|---|---|---|
+| 🎵 | **Music** | Search songs, albums, artists, playlists, charts, moods, radio |
+| 🎚️ | **Real controls** | Queue, downloads, EQ, speed/pitch, reverb, crossfade, sleep timer |
+| 🎙️ | **Podcasts** | Follow shows, new episodes, chapters, OPML import/export |
+| 📚 | **Audiobooks** | LibriVox + Internet Archive with resume/chapters |
+| 📝 | **Lyrics** | Synced lyrics when available, plus credits/info |
+| 💾 | **Local library** | Playlists, folders, pins, liked songs, stats, imports |
+
+---
+
+## 🧊 Modern UI (built to feel good)
+
+- **Midnight + Liquid Glass** look (clean, dark, readable)
+- **No clutter** — focused on playing music
+- **Fast navigation** with keyboard/mouse/touch support
+- **Desktop + mobile layouts** tuned for real use
+
+---
+
+## ⬇️ Install
+
+### 🪟 Windows
+1. Download the latest **Windows Setup `.exe`** from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)**.
+2. Run installer.
+3. If SmartScreen appears: **More info → Run anyway** (unsigned community build).
+
+### 🤖 Android
+1. Download the latest APK from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)**.
+2. Most phones: use **`arm64-v8a`** APK.
+3. Install the APK (allow install from your browser/file manager if asked).
+
+---
+
+## 🆕 What's New
 
 ### v1.0.6 (current)
 - **Windows + Android:** Latest glass/UI polish, scrolling fixes, and release/update reliability updates.
 
 ### v1.0.5
-
-- Regular Glass updates menus and panels on Windows and Android. On Windows, playlist header colors blend into the glass across playlists.
-- Windows hides scrollbars even on hover. In-page scrolling animates when motion is enabled. Returning to a page restores your position immediately.
-- Android slides selected search filters into view and hides scrollbars during YouTube sign-in.
-
-Use Settings > About > Check for updates from v1.0.4 revision 1. Earlier debug-signed Android builds cannot update in place. Verify your backup before uninstalling. Uninstalling deletes local data and offline downloads. Library exports cover liked songs and playlists only.
+- **Windows + Android:** Update check fixed to use latest GitHub release and direct download/install link.
+- **Windows:** Lower background activity by default (hidden-window update checks skipped; no new setting).
+- **Windows + Android:** v1.0.4 liquid-glass/readability and Windows+Android-only release cleanup included.
 
 ### v1.0.4
-
-- Windows verifies installer signatures. Android uses a permanent signing key and checks package compatibility before installation.
-- Windows menus and submenus now use LiquidGlass with a CSS fallback.
-- Windows reduces memory use in inactive WebViews, trims cached pages when hidden and limits metadata retained during long listening sessions.
-- Android 13 and newer use native glass refraction for menus, sheets and dialogs. Earlier versions retain the blur or solid backdrop.
+- **Windows + Android:** Stronger liquid-glass menus/overlays with better blur and readable text contrast.
+- **Windows:** Lower RAM/background activity by default (no new setting).
+- **Android:** Smaller install footprint work (per-ABI APKs primary; packaging cleanup).
+- **Windows + Android:** Update-check fix and in-app What's New.
 
 ### v1.0.3
-- **Windows + Android:** Clear-glass menus/overlays (menus, search dropdown, modals/sheets).
-- **Windows + Android:** Cumulative "What's New" notes kept in README for v1.0.0+.
+- **Windows + Android:** Clear-glass menus/overlays and cumulative What's New notes.
 
 ### v1.0.2
-- **Windows + Android:** Refreshed UI (Midnight Studio + Neo-Brutalist), no gradient colors.
-- **Windows + Android:** Display scale setting in Settings (50%-200%) with persistent zoom.
-- **Windows:** Zoom shortcuts fixed (Ctrl + + / - / 0, Ctrl + mouse wheel).
-- **Android:** Hidden iPhone-link/device-sync option on Android (not applicable).
-- **Android:** Fix for touch mis-tap / frozen-feeling playback controls caused by CSS zoom hit-testing.
+- **Windows + Android:** UI refresh (Midnight Studio + Neo-Brutalist), display scale, zoom fixes.
+- **Android:** Touch/freeze fixes, hidden iPhone-link option.
 
 ### v1.0.1
-- **Windows + Android:** Spotify profile import fixes (pagination / fetch all public playlists).
-- **Android:** Android build/Gradle packaging fixes.
+- **Windows + Android:** Spotify profile import fixes.
+- **Android:** Build/Gradle packaging fixes.
 
 ### v1.0.0
-- Initial OpenSpot release (forked from Spotless) with Windows-ready build and full OpenSpot rename/rebrand.
-- Local-first music, podcasts, audiobooks, lyrics, queue, downloads, EQ, and library features.
+- Initial OpenSpot release (forked from Spotless) with full rebrand and local-first playback.
 
-## What makes it different
+---
 
-- **No account needed** � open it and play.
-- **No ads. No analytics. No tracking.**
-- **Local-first** � playlists, history, settings, and downloads stay on your device.
-- **One project, every platform** � shared Rust core with native desktop/mobile apps.
-- **Open source** � GPL-3.0-or-later.
-
-## Features
-
-| Area | What you get |
-|---|---|
-| **Music** | Search, albums, artists, playlists, charts, moods, radio, queue, downloads |
-| **Playback** | EQ presets, speed/pitch, reverb, crossfade, sleep timer, system media controls |
-| **Podcasts** | Follow shows, new-episode feed, chapters, OPML import/export, SponsorBlock option |
-| **Audiobooks** | LibriVox + Internet Archive, chapters, resume |
-| **Lyrics** | Synced lyrics when available, credits and artist info |
-| **Library** | Playlists, folders, pins, liked songs, stats, import from supported sources |
-
-## Install
+## 🛠 Build from source
 
 ### Windows
-Download the latest Windows installer (`.exe`) from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)**.
-
-> Unsigned build: if Windows SmartScreen appears, choose **More info -> Run anyway**.
-
-### Android
-Download the latest APK from **[Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)** (use the arm64 APK for most modern phones).
-
-## Build from source
-
-### Windows
-
 Prereqs: Rust (MSVC), Node.js 20+ + pnpm, Visual Studio C++ Build Tools, 7-Zip, WebView2.
 
 ```powershell
@@ -115,18 +148,39 @@ powershell -ExecutionPolicy Bypass -File scripts/build-windows.ps1 -PrepareOnly
 powershell -ExecutionPolicy Bypass -File scripts/dev-windows.ps1
 ```
 
-Package a release build:
+### Android
+Use Android Studio / Gradle in `android/` (see project scripts/workflows).
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/build-windows.ps1 -Release
-```
+---
 
-## How it works
+## 🔐 Privacy
 
-OpenSpot fetches catalog/metadata from public sources (primarily YouTube Music) and plays audio with **mpv/libmpv**. Podcasts come from RSS feeds. Audiobooks come from LibriVox/Internet Archive. Lyrics come from third-party providers.
+OpenSpot is designed to be boring in the best way:
 
-This project is an independent open-source codebase and release line maintained in this repository.
+- no account
+- no ads
+- no analytics/tracking
+- local-first data
+
+See [PRIVACY.md](PRIVACY.md).
+
+---
+
+## 🤝 Contributing
+
+PRs welcome. Keep changes focused and easy to review.
+
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [SECURITY.md](SECURITY.md)
+
+---
+
+## Credits
+
+- Forked from [Spotless](https://github.com/fjenn/spotless) by Frank
+- Built with Rust, Tauri, Svelte, libmpv, and the YouTube Music ecosystem
 
 ## License
 
-GPL-3.0-or-later. See [`LICENSE`](LICENSE) and [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+[GPL-3.0-or-later](LICENSE)

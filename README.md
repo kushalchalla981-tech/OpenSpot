@@ -1,26 +1,15 @@
 <div align="center">
 
-<br>
+<img src="docs/readme/openspot.svg" width="100%" alt="OpenSpot for Windows and Android. Your music. Your library. Your space.">
 
-# OpenSpot
+**Stream YouTube Music without ads. Keep your library on your device. No account required.**
 
-### Your music. Your library. Your space.
+<a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/download/v1.0.0/OpenSpot_1.0.0_x64-setup.exe"><img alt="Download OpenSpot for Windows x64" src="https://img.shields.io/badge/Windows_x64-Download_EXE-C1FA52?style=for-the-badge&amp;labelColor=19182E"></a>
+<a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/download/v1.0.0/OpenSpot-1.0.0-android-arm64.apk"><img alt="Download OpenSpot for Android ARM64" src="https://img.shields.io/badge/Android_ARM64-Download_APK-FF6395?style=for-the-badge&amp;labelColor=19182E"></a>
 
-An independent music player for Windows and Android, built for everyday listening.
-
-<br>
-
-[**Get OpenSpot**](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest) &nbsp; · &nbsp; [Features](#made-for-listening) &nbsp; · &nbsp; [Install](#get-started) &nbsp; · &nbsp; [Source](#build-from-source)
-
-<br>
-
-[![Latest release](https://img.shields.io/github/v/release/kushalchalla981-tech/OpenSpot?display_name=tag&style=for-the-badge&color=B8F04A&label=LATEST&labelColor=14181d)](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)
-[![Platforms](https://img.shields.io/badge/WINDOWS-ANDROID-14181d?style=for-the-badge&labelColor=7CC7FF&color=B8F04A)](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)
-[![License](https://img.shields.io/github/license/kushalchalla981-tech/OpenSpot?style=for-the-badge&color=FFB86B&labelColor=14181d)](LICENSE)
+[All releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest) &nbsp; / &nbsp; [Features](#made-for-listening) &nbsp; / &nbsp; [Install](#get-started) &nbsp; / &nbsp; [Build from source](#build-from-source)
 
 </div>
-
-<br>
 
 <p align="center">
   <img src="docs/readme/mac-home.png" alt="OpenSpot desktop player showing the music library, playlists and lyrics" width="100%">
@@ -28,16 +17,7 @@ An independent music player for Windows and Android, built for everyday listenin
 
 <p align="center"><sub>Your library, queue and now-playing details together in one calm workspace.</sub></p>
 
-## Music without the clutter
-
-OpenSpot brings your music, playlists and playback controls into one focused player. Browse, listen, make mixes and keep a library that stays on your device.
-
-| Listen | Make it yours | Keep your place |
-|:--|:--|:--|
-| Songs, albums, artists, charts, moods and radio | Playlists, folders, pins and liked songs | Queue, history, downloads and library export |
-| Podcasts and audiobooks | Synced lyrics and track credits | Playback speed, pitch, EQ and sleep timer |
-
-### Made for listening
+## Made for listening
 
 - **A clear, personal library** — playlists, folders, liked songs, pins and history.
 - **Controls that stay close** — queue, radio, crossfade, playback speed, pitch and equalizer.
@@ -47,7 +27,7 @@ OpenSpot brings your music, playlists and playback controls into one focused pla
 
 ## Get started
 
-**[Open the latest release](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)** for downloads, checksums and release notes.
+**[Open the latest release](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)** for downloads and release notes.
 
 ### Windows
 
@@ -86,9 +66,9 @@ Open `android/` in Android Studio, or build with Gradle. The Android release wor
 
 ## Built in the open
 
-OpenSpot is free software under the [GPL-3.0-or-later license](LICENSE). Browse the [source](https://github.com/kushalchalla981-tech/OpenSpot), [report an issue](https://github.com/kushalchalla981-tech/OpenSpot/issues), or read the [privacy policy](PRIVACY.md).
+OpenSpot is free software under the [GPL-3.0-or-later license](LICENSE). Browse the [source](https://github.com/kushalchalla981-tech/OpenSpot) or [report an issue](https://github.com/kushalchalla981-tech/OpenSpot/issues).
 
-For bugs, include what you expected, what happened and how to reproduce it. See [contributing](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [security guidance](SECURITY.md).
+For bugs, include what you expected, what happened and how to reproduce it. See [contributing](CONTRIBUTING.md).
 
 ---
 

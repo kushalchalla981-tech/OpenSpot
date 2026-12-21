@@ -832,7 +832,7 @@ import { zoom, setZoom, LEVELS as ZOOM_LEVELS } from '$lib/zoom.svelte';
 		<section data-settings-section>
 			{@render section('about', 'About')}
 			<!-- Also run by OpenSpot › Check for Updates… (menu://check-updates), which lands here. -->
-			<Row id="whats-new" label="What's New" hint={`v${version || '1.0.5'}`}>
+			<Row id="whats-new" label="What's New" hint={`v${version || '1.0.0'}`}>
 				{#snippet below()}
 					<ul class="mt-1 list-disc space-y-1 pl-5 text-sm text-text-subdued">
 						<li>Regular Glass blends playlist colors into the background.</li>

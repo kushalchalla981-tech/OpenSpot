@@ -108,33 +108,12 @@ Same OpenSpot experience where you actually use it — desktop and phone.
 
 ## 🆕 What's New
 
-### v1.0.6 (current)
-- **Windows + Android:** Latest glass/UI polish, scrolling fixes, and release/update reliability updates.
-
-### v1.0.5
-- **Windows + Android:** Update check fixed to use latest GitHub release and direct download/install link.
-- **Windows:** Lower background activity by default (hidden-window update checks skipped; no new setting).
-- **Windows + Android:** v1.0.4 liquid-glass/readability and Windows+Android-only release cleanup included.
-
-### v1.0.4
-- **Windows + Android:** Stronger liquid-glass menus/overlays with better blur and readable text contrast.
-- **Windows:** Lower RAM/background activity by default (no new setting).
-- **Android:** Smaller install footprint work (per-ABI APKs primary; packaging cleanup).
-- **Windows + Android:** Update-check fix and in-app What's New.
-
-### v1.0.3
-- **Windows + Android:** Clear-glass menus/overlays and cumulative What's New notes.
-
-### v1.0.2
-- **Windows + Android:** UI refresh (Midnight Studio + Neo-Brutalist), display scale, zoom fixes.
-- **Android:** Touch/freeze fixes, hidden iPhone-link option.
-
-### v1.0.1
-- **Windows + Android:** Spotify profile import fixes.
-- **Android:** Build/Gradle packaging fixes.
-
-### v1.0.0
-- Initial OpenSpot release (forked from Spotless) with full rebrand and local-first playback.
+### v1.0.0 (Official)
+- **Free & reliable:** No ads, no account, no tracking — local-first music player for Windows + Android.
+- **Windows + Android:** Polished Midnight/Liquid Glass UI, smooth scrolling, and stable playback.
+- **Windows + Android:** Update checks point to the latest GitHub release with direct download links.
+- **Android:** Per-ABI APKs for smaller installs (arm64 recommended).
+- **Windows:** Lower background activity by default.
 
 ---
 

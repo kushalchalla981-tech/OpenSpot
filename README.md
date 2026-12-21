@@ -1,80 +1,74 @@
 <div align="center">
 
-<img src="docs/readme/hero-v1.0.6-3d.svg" alt="OpenSpot 3D hero" width="980">
+<br>
 
 # OpenSpot
 
-**A no-nonsense music player for Windows and Android.**  
-Play from YouTube Music without ads, accounts, or tracking.
+### Your music. Your library. Your space.
 
-<p>
-  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest">
-    <img alt="Download latest release" src="https://img.shields.io/badge/Download-v1.0.0-B8F04A?style=for-the-badge&labelColor=14181d&logo=github&logoColor=white">
-  </a>
-  <a href="LICENSE">
-    <img alt="License GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-7CC7FF?style=for-the-badge&labelColor=14181d">
-  </a>
-  <img alt="Platforms" src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Android-FFB86B?style=for-the-badge&labelColor=14181d">
-  <img alt="No ads" src="https://img.shields.io/badge/Ads-None-1f2937?style=for-the-badge&labelColor=14181d">
-</p>
+An independent music player for Windows and Android, built for everyday listening.
 
-<p>
-  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download</b></a>
-  ·
-  <a href="#features"><b>Features</b></a>
-  ·
-  <a href="#install"><b>Install</b></a>
-  ·
-  <a href="#build"><b>Build</b></a>
-  ·
-  <a href="https://github.com/kushalchalla981-tech/OpenSpot/issues"><b>Issues</b></a>
-</p>
+<br>
+
+[**Get OpenSpot**](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest) &nbsp; · &nbsp; [Features](#made-for-listening) &nbsp; · &nbsp; [Install](#get-started) &nbsp; · &nbsp; [Source](#build-from-source)
+
+<br>
+
+[![Latest release](https://img.shields.io/github/v/release/kushalchalla981-tech/OpenSpot?display_name=tag&style=for-the-badge&color=B8F04A&label=LATEST&labelColor=14181d)](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)
+[![Platforms](https://img.shields.io/badge/WINDOWS-ANDROID-14181d?style=for-the-badge&labelColor=7CC7FF&color=B8F04A)](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)
+[![License](https://img.shields.io/github/license/kushalchalla981-tech/OpenSpot?style=for-the-badge&color=FFB86B&labelColor=14181d)](LICENSE)
 
 </div>
 
+<br>
+
 <p align="center">
-  <img src="docs/readme/mac-home.png" alt="OpenSpot desktop UI" width="920">
+  <img src="docs/readme/mac-home.png" alt="OpenSpot desktop player showing the music library, playlists and lyrics" width="100%">
 </p>
 
----
+<p align="center"><sub>Your library, queue and now-playing details together in one calm workspace.</sub></p>
 
-## Why OpenSpot
+## Music without the clutter
 
-OpenSpot is a lightweight desktop/mobile client for listening without the usual baggage. It keeps your library local, starts fast, and stays out of the way.
+OpenSpot brings your music, playlists and playback controls into one focused player. Browse, listen, make mixes and keep a library that stays on your device.
 
-- **No account required** — open it and play.
-- **No ads / no tracking** — no analytics, no telemetry.
-- **Local-first** — playlists, history, and settings stay on your device.
-- **Built for daily use** — queue, downloads, lyrics, imports, and playback controls that actually matter.
+| Listen | Make it yours | Keep your place |
+|:--|:--|:--|
+| Songs, albums, artists, charts, moods and radio | Playlists, folders, pins and liked songs | Queue, history, downloads and library export |
+| Podcasts and audiobooks | Synced lyrics and track credits | Playback speed, pitch, EQ and sleep timer |
 
-## Features
+### Made for listening
 
-| Area | What it includes |
-|---|---|
-| **Playback** | Queue, radio/mix, crossfade, speed/pitch, equalizer, reverb, sleep timer |
-| **Library** | Playlists, folders, pins, liked songs, stats, local backup/import |
-| **Content** | Songs, albums, artists, playlists, charts, moods, podcasts, audiobooks |
-| **Lyrics** | Synced lyrics (when available) and track credits |
-| **Platforms** | Windows (Tauri) and Android |
+- **A clear, personal library** — playlists, folders, liked songs, pins and history.
+- **Controls that stay close** — queue, radio, crossfade, playback speed, pitch and equalizer.
+- **More than tracks** — browse podcasts and audiobooks, and follow lyrics when available.
+- **Made for your devices** — a desktop player for Windows and a native Android app.
+- **Private by default** — no account required. Your library and settings stay local.
 
-## Install
+## Get started
+
+**[Open the latest release](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)** for downloads, checksums and release notes.
 
 ### Windows
-1. Download `OpenSpot_1.0.0_x64-setup.exe` from [Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest).
-2. Run the installer.
-3. If Windows SmartScreen appears: **More info → Run anyway**.
+
+1. Download the **x64 setup** from the latest release.
+2. Open the installer and follow the prompts.
+3. Launch OpenSpot from the Start menu.
 
 ### Android
-1. Download an APK from [Releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest).
-2. Pick **`arm64-v8a`** for most phones (or the matching ABI).
-3. Install the APK.
 
-## Build
+1. Download the **arm64 APK** from the latest release. It fits most current Android phones.
+2. Open the downloaded APK and allow installation when Android asks.
+3. Launch OpenSpot and start building your library.
+
+The release also includes ARMv7, x86_64 and universal APKs for other devices.
+
+## Build from source
 
 <details>
-<summary><b>Windows (from source)</b></summary>
+<summary><b>Windows desktop</b></summary>
 
-Prereqs: Rust (MSVC), Node.js 20+ + pnpm, Visual Studio C++ Build Tools, 7-Zip, WebView2.
+Install Rust with MSVC, Node.js 20 or later, pnpm, Visual Studio C++ Build Tools, 7-Zip and WebView2.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/build-windows.ps1 -PrepareOnly
@@ -86,32 +80,16 @@ powershell -ExecutionPolicy Bypass -File scripts/dev-windows.ps1
 <details>
 <summary><b>Android</b></summary>
 
-Use Android Studio / Gradle in `android/`. CI workflow builds release APKs.
+Open `android/` in Android Studio, or build with Gradle. The Android release workflow builds APKs for supported device architectures.
 
 </details>
 
-## Privacy
+## Built in the open
 
-- No account
-- No ads
-- No analytics/tracking
-- Local-first data
+OpenSpot is free software under the [GPL-3.0-or-later license](LICENSE). Browse the [source](https://github.com/kushalchalla981-tech/OpenSpot), [report an issue](https://github.com/kushalchalla981-tech/OpenSpot/issues), or read the [privacy policy](PRIVACY.md).
 
-See [PRIVACY.md](PRIVACY.md).
+For bugs, include what you expected, what happened and how to reproduce it. See [contributing](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [security guidance](SECURITY.md).
 
-## Contributing
+---
 
-Issues and PRs are welcome. Keep changes focused and include repro steps for bugs.
-
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- [SECURITY.md](SECURITY.md)
-
-## Contact
-
-Built by **Kushal Challa** from scratch.  
-Feedback / reviews: [kushalchalla981@gmail.com](mailto:kushalchalla981@gmail.com)
-
-## License
-
-[GPL-3.0-or-later](LICENSE)
+<p align="center"><sub>Built by Kushal Challa · <a href="mailto:kushalchalla981@gmail.com">Feedback and questions</a></sub></p>

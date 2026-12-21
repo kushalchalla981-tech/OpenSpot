@@ -107,6 +107,11 @@ Issues and PRs are welcome. Keep changes focused and include repro steps for bug
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - [SECURITY.md](SECURITY.md)
 
+## Contact
+
+Built by **Kushal Challa** from scratch.  
+Feedback / reviews: [kushalchalla981@gmail.com](mailto:kushalchalla981@gmail.com)
+
 ## License
 
 [GPL-3.0-or-later](LICENSE)

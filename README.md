@@ -17,7 +17,7 @@ Open-source player for Windows and Android.
 </p>
 
 <p>
-  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download v1.0.5</b></a>
+  <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/latest"><b>Download v1.0.6</b></a>
   &nbsp;�&nbsp;
   <a href="#build-from-source"><b>Build from source</b></a>
   &nbsp;�&nbsp;
@@ -38,7 +38,10 @@ Open-source player for Windows and Android.
 
 ## What's New
 
-### v1.0.5 (current)
+### v1.0.6 (current)
+- **Windows + Android:** Latest glass/UI polish, scrolling fixes, and release/update reliability updates.
+
+### v1.0.5
 
 - Regular Glass updates menus and panels on Windows and Android. On Windows, playlist header colors blend into the glass across playlists.
 - Windows hides scrollbars even on hover. In-page scrolling animates when motion is enabled. Returning to a page restores your position immediately.

@@ -1,8 +1,8 @@
 <div align="center">
 
-# <span style="color:#B8F04A">OpenSpot</span>
+# OpenSpot
 
-### The free, reliable alternative for Spotify / YouTube Music listeners.
+### The free, reliable alternative to Spotify & YouTube Music.
 
 **Play music without ads, accounts, or tracking — on Windows and Android.**
 

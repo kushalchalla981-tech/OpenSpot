@@ -1,47 +1,51 @@
 <div align="center">
 
-<img src="docs/readme/openspot.svg" width="100%" alt="OpenSpot for Windows and Android. Your music. Your library. Your space.">
+<img src="docs/readme/free-music.png" width="100%" alt="OpenSpot. Free music. No monthly fee. Windows and Android.">
 
-**Stream YouTube Music without ads. Keep your library on your device. No account required.**
+**Listen to YouTube Music without ads, a paid subscription, or an account.**
 
 <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/download/v1.0.0/OpenSpot_1.0.0_x64-setup.exe"><img alt="Download OpenSpot for Windows x64" src="https://img.shields.io/badge/Windows_x64-Download_EXE-C1FA52?style=for-the-badge&amp;labelColor=19182E"></a>
 <a href="https://github.com/kushalchalla981-tech/OpenSpot/releases/download/v1.0.0/OpenSpot-1.0.0-android-arm64.apk"><img alt="Download OpenSpot for Android ARM64" src="https://img.shields.io/badge/Android_ARM64-Download_APK-FF6395?style=for-the-badge&amp;labelColor=19182E"></a>
 
-[All releases](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest) &nbsp; / &nbsp; [Features](#made-for-listening) &nbsp; / &nbsp; [Install](#get-started) &nbsp; / &nbsp; [Build from source](#build-from-source)
+[Other downloads](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest) &nbsp; / &nbsp; [Why OpenSpot?](#why-openspot) &nbsp; / &nbsp; [Install](#installation) &nbsp; / &nbsp; [Build from source](#build-from-source)
 
 </div>
+
+## Why OpenSpot?
+
+I built OpenSpot for people who love music but would rather skip the monthly bill for Spotify Premium or YouTube Music Premium. OpenSpot is a free, open source player that streams from YouTube Music. Pick a song, press play, and build a library on your device.
 
 <p align="center">
   <img src="docs/readme/mac-home.png" alt="OpenSpot desktop player showing the music library, playlists and lyrics" width="100%">
 </p>
 
-<p align="center"><sub>Your library, queue and now-playing details together in one calm workspace.</sub></p>
+## What you can do for free
 
-## Made for listening
+- **Start with one song.** Play it on demand, queue up the next track, or start a radio mix to discover similar music.
+- **Bring your favorites along.** Pin favorites, organize playlists into folders, and download music for offline listening.
+- **Follow the lyrics.** See synced lyrics when available and check the credits behind a track.
+- **Tune the sound.** Adjust the equalizer, set a crossfade between songs, or fall asleep to a playlist with the sleep timer.
 
-- **A clear, personal library** — playlists, folders, liked songs, pins and history.
-- **Controls that stay close** — queue, radio, crossfade, playback speed, pitch and equalizer.
-- **More than tracks** — browse podcasts and audiobooks, and follow lyrics when available.
-- **Made for your devices** — a desktop player for Windows and a native Android app.
-- **Private by default** — no account required. Your library and settings stay local.
+## Installation
 
-## Get started
+| Device | Choose a file from the [latest release](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest) |
+| --- | --- |
+| Windows PC | Run the **x64 setup EXE**, then open OpenSpot from the Start menu. |
+| Android phone | Open the **ARM64 APK** and tap **Install**. If you're unsure which APK fits your phone, choose **Universal**. |
 
-**[Open the latest release](https://github.com/kushalchalla981-tech/OpenSpot/releases/latest)** for downloads and release notes.
+<details>
+<summary><b>Can I use my Spotify account?</b></summary>
 
-### Windows
+OpenSpot streams from YouTube Music. It doesn't play from Spotify or require a Spotify login.
 
-1. Download the **x64 setup** from the latest release.
-2. Open the installer and follow the prompts.
-3. Launch OpenSpot from the Start menu.
+</details>
 
-### Android
+<details>
+<summary><b>Where does my library live?</b></summary>
 
-1. Download the **arm64 APK** from the latest release. It fits most current Android phones.
-2. Open the downloaded APK and allow installation when Android asks.
-3. Launch OpenSpot and start building your library.
+OpenSpot stores your local playlists, listening history, and settings on your device. Installing the app on a second device doesn't automatically transfer that library.
 
-The release also includes ARMv7, x86_64 and universal APKs for other devices.
+</details>
 
 ## Build from source
 

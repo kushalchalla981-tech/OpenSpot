@@ -48,7 +48,7 @@
 <svelte:head><title>Your Episodes</title></svelte:head>
 
 <StickyHeader title="Your Episodes" tint={tint?.color} playing={playingHere} onPlay={() => play()} {sentinel} />
-<PageHeader type="Playlist" title="Your Episodes" tint={TINT} bind:tintOut={tint} owner={{ name: ownerName(), noAvatar: true }} details={loaded ? `${count} episode${count === 1 ? '' : 's'}` : null}>
+<PageHeader playlist type="Playlist" title="Your Episodes" tint={TINT} bind:tintOut={tint} owner={{ name: ownerName(), noAvatar: true }} details={loaded ? `${count} episode${count === 1 ? '' : 's'}` : null}>
 	{#snippet imageSnippet()}
 		<div class="grid size-full place-items-center bg-accent-tile text-accent">
 			<Icon icon={BookmarkSimpleIcon} size={80} fill />
@@ -56,7 +56,7 @@
 	{/snippet}
 </PageHeader>
 
-<ActionBar bind:sentinel tint={tint?.color} playing={playingHere} onPlay={() => play()} playLabel="Play Your Episodes">
+<ActionBar bind:sentinel playing={playingHere} onPlay={() => play()} playLabel="Play Your Episodes">
 	<div class="px-[var(--content-spacing)] pb-10">
 		{#if !loaded && !episodes.length}
 			<div class="flex flex-col gap-4">

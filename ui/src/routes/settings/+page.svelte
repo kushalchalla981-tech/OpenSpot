@@ -835,6 +835,7 @@ import { zoom, setZoom, LEVELS as ZOOM_LEVELS } from '$lib/zoom.svelte';
 			<Row id="whats-new" label="What's New" hint={`v${version || '1.0.5'}`}>
 				{#snippet below()}
 					<ul class="mt-1 list-disc space-y-1 pl-5 text-sm text-text-subdued">
+						<li>Regular Glass blends playlist colors into the background.</li>
 						<li>Scrollbars stay hidden, including on hover.</li>
 						<li>In-page scrolling respects reduced motion. Back navigation restores your position immediately.</li>
 					</ul>

@@ -45,6 +45,7 @@
 		image,
 		imageSnippet,
 		round = false,
+		playlist = false,
 		variant = 'default',
 		verified = false,
 		tint,
@@ -65,6 +66,8 @@
 		image?: string | null;
 		imageSnippet?: Snippet;
 		round?: boolean;
+		/** Use one translucent cover tint for the whole playlist, including the action bar. */
+		playlist?: boolean;
 		variant?: 'default' | 'artist-hero' | 'hero';
 		verified?: boolean;
 		tint?: string | null;
@@ -81,6 +84,19 @@
 		onImageError?: (src: string) => void;
 		maxTitle?: number;
 	} = $props();
+
+	// Bind to the actual containing pane, including on direct navigation and remounts.
+	function tintPane(header: HTMLElement) {
+		if (!playlist) return;
+		const pane = header.closest<HTMLElement>('[data-main-scroll]');
+		if (!pane) return;
+		pane.style.setProperty('--playlist-tint', current.color);
+		pane.style.setProperty('--playlist-sticky', 'color-mix(in srgb, var(--playlist-tint) 65%, transparent)');
+		return () => {
+			pane.style.removeProperty('--playlist-tint');
+			pane.style.removeProperty('--playlist-sticky');
+		};
+	}
 
 	const fromArt = new ArtworkTint(() => (tint ? null : image));
 	const current: Tint = $derived(
@@ -200,15 +216,16 @@
 
 {#if hero}
 	<header
+		{@attach tintPane}
 		class="relative flex w-full items-end overflow-hidden"
-		style="height:{mfyHero ? '351px' : 'clamp(340px, 40vh, 500px)'};background-color:{current.dark}"
+		style="height:{mfyHero ? '351px' : 'clamp(340px, 40vh, 500px)'};background-color:{playlist ? 'transparent' : current.dark}"
 	>
 		<img
 			src={image}
 			alt=""
 			style="object-position:{heroPosition}"
 			class="absolute inset-0 size-full object-cover transition-opacity duration-300 {loaded
-				? 'opacity-100'
+				? playlist ? 'opacity-40' : 'opacity-100'
 				: 'opacity-0'}"
 			onload={() => (loadedSrc = image)}
 			onerror={() => image && onImageError?.(image)}
@@ -219,7 +236,7 @@
 		/>
 		<div
 			class="absolute inset-0"
-			style="background:{mfyHero ? 'rgb(0 0 0 / 0.35)' : 'rgb(0 0 0 / 0.45)'}"
+			style="background:{playlist ? 'transparent' : mfyHero ? 'rgb(0 0 0 / 0.35)' : 'rgb(0 0 0 / 0.45)'}"
 		></div>
 		<div
 			class="relative flex w-full min-w-0 flex-col px-[var(--content-spacing)] {mfyHero ? (footer ? 'pb-5' : 'pb-8') : 'pb-6'}"
@@ -229,8 +246,9 @@
 	</header>
 {:else}
 	<header
+		{@attach tintPane}
 		class="relative flex w-full items-end overflow-hidden"
-		style="background-color:{current.dark};transition:background-color 300ms"
+		style="background-color:{playlist ? 'transparent' : current.dark};transition:background-color 300ms"
 	>
 		<div class="noise absolute inset-0"></div>
 		<div

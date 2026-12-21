@@ -109,7 +109,7 @@
 
 <StickyHeader title={NAME} tint={tint?.color} {playing} onPlay={local.songs.length ? play : undefined} {sentinel} />
 <PageHeader
-	type="Playlist"
+	playlist type="Playlist"
 	title={NAME}
 	tint={TINT}
 	bind:tintOut={tint}
@@ -125,7 +125,6 @@
 
 <ActionBar
 	bind:sentinel
-	tint={tint?.color}
 	{playing}
 	onPlay={local.songs.length ? play : undefined}
 	playLabel="Play Local Files"

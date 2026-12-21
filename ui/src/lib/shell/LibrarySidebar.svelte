@@ -374,7 +374,7 @@
 <!-- a11y: a named region inside the shell's "Main" navigation (or inside <main> when expanded). -->
 <section
 	bind:clientWidth={navWidth}
-	class="flex h-full min-h-0 flex-col overflow-hidden rounded-lg bg-bg-base"
+	class="flex h-full min-h-0 flex-col overflow-hidden glass-pane"
 	aria-label="Your Library"
 	data-library
 >
@@ -580,7 +580,7 @@
 							aria-label={r.title}
 							aria-selected={isActive(r)}
 							data-lib-row
-							class="group/row flex w-full justify-center rounded-md p-2 hover:bg-bg-tinted-highlight {isActive(r) ? 'bg-bg-tinted-highlight' : ''} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
+							class="group/row flex w-full justify-center rounded-md p-2 hover:bg-bg-tinted-highlight {dropOn === r.id ? 'ring-1 ring-white' : ''}"
 							onclick={() => open(r)}
 							onkeydown={(e) => rowKey(e, r)}
 							oncontextmenu={(e) => menuFor(e, r)}
@@ -602,7 +602,7 @@
 						aria-selected={isActive(r)}
 						data-lib-row
 						draggable={r.kind !== 'liked' && r.kind !== 'episodes' && r.kind !== 'local'}
-						class="group/row relative flex min-w-0 flex-col gap-2 rounded-md p-3 hover:bg-bg-tinted-highlight data-menu-open:bg-bg-tinted-highlight {isActive(r) ? 'bg-bg-tinted-highlight' : ''} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
+						class="group/row relative flex min-w-0 flex-col gap-2 rounded-md p-3 hover:bg-bg-tinted-highlight data-menu-open:bg-bg-tinted-highlight {dropOn === r.id ? 'ring-1 ring-white' : ''}"
 						onclick={() => open(r)}
 						onkeydown={(e) => rowKey(e, r)}
 						oncontextmenu={(e) => menuFor(e, r)}
@@ -650,7 +650,7 @@
 					aria-selected={isActive(r)}
 					data-lib-row
 					draggable={r.kind !== 'liked' && r.kind !== 'episodes' && r.kind !== 'local'}
-					class="group/row relative flex w-full items-center gap-3 rounded-md px-2 text-left hover:bg-bg-tinted-highlight data-menu-open:bg-bg-tinted-highlight {view === 'compact' ? 'h-8' : 'h-16'} {isActive(r) ? 'bg-bg-tinted-highlight hover:!bg-white/15' : ''} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
+					class="group/row relative flex w-full items-center gap-3 rounded-md px-2 text-left hover:bg-bg-tinted-highlight data-menu-open:bg-bg-tinted-highlight {view === 'compact' ? 'h-8' : 'h-16'} {dropOn === r.id ? 'ring-1 ring-white' : ''}"
 					onclick={() => open(r)}
 					onkeydown={(e) => rowKey(e, r)}
 					oncontextmenu={(e) => menuFor(e, r)}

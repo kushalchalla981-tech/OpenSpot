@@ -40,6 +40,7 @@ Open-source player for Windows and Android.
 
 ### v1.0.5 (current)
 
+- Regular Glass updates menus and panels on Windows and Android. On Windows, playlist header colors blend into the glass across playlists.
 - Windows hides scrollbars even on hover. In-page scrolling animates when motion is enabled. Returning to a page restores your position immediately.
 - Android slides selected search filters into view and hides scrollbars during YouTube sign-in.
 

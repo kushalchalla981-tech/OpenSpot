@@ -95,7 +95,7 @@
 {#if error}
 	<div class="pt-16"><ErrorState message="Try reloading the page." onRetry={() => load(id, true)} /></div>
 {:else}
-	<PageHeader type="Playlist" {title} {image} description={subtitle} owner={{ name: 'OpenSpot' }} {details} bind:tintOut={tint} />
+	<PageHeader playlist type="Playlist" {title} {image} description={subtitle} owner={{ name: 'OpenSpot' }} {details} bind:tintOut={tint} />
 	<ActionBar
 		{playing}
 		{onPlay}
@@ -103,7 +103,6 @@
 		{shuffle}
 		onShuffle={() => (shuffle = !shuffle)}
 		onMore={more}
-		tint={tint?.rgb}
 		bind:sentinel
 	>
 		{#if !songs}

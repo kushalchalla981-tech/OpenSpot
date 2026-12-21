@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { menuGlass } from '$lib/kit/menus/glass';
 	/**
 	 * Top bar (shell-layout.md): 64px on black. macOS traffic lights float over its left end
 	 * (titleBarStyle Overlay), then back/forward, logo; centred: Home (48px circle) + search pill
@@ -419,7 +420,7 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <header
 	data-window-drag
-	class="relative z-30 flex h-16 shrink-0 items-center justify-between px-2 select-none"
+	class="glass-pane glass-toolbar relative z-30 flex h-16 shrink-0 items-center justify-between px-2 select-none"
 	onmousedown={chromeDown}
 	onmouseup={chromeUp}
 >
@@ -544,6 +545,7 @@
 				<!-- Pressing on the overlay (its scrollbar, a heading) keeps the field focused, so only a
 				     click outside closes it. -->
 				<div
+					{@attach menuGlass}
 					class="menu-surface absolute top-[calc(100%+8px)] right-0 left-0 z-[1060] max-h-[min(70vh,640px)] overflow-y-auto overscroll-contain p-2"
 					role="listbox"
 					id="search-listbox"

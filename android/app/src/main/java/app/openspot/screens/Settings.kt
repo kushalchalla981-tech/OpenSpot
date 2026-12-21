@@ -46,6 +46,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import app.openspot.design.Backdrop
+import app.openspot.design.material
 import app.openspot.app.AppModel
 import app.openspot.app.LocalAppModel
 import app.openspot.app.Route
@@ -226,7 +230,7 @@ fun profileSubtitle(app: AppModel): String {
 
 /// Spotify's left drawer from the avatar: profile, What's new (with the New dot), Settings and privacy.
 @Composable
-fun SideMenu() {
+fun SideMenu(page: Backdrop? = null) {
     val app = LocalAppModel.current
     val scope = rememberCoroutineScope()
     val dx = remember { Animatable(0f) }
@@ -251,7 +255,8 @@ fun SideMenu() {
         Box(
             Modifier.width(w.dp).fillMaxHeight()
                 .offset { androidx.compose.ui.unit.IntOffset(((1 - shown) * (-wPx - 20 * density) + shown * x).toInt(), 0) }
-                .background(Palette.highlight)
+                .clip(RoundedCornerShape(topEnd = 36.dp, bottomEnd = 36.dp))
+                .material(page, dim = 0.52f, corner = 36.dp)
                 .draggable(rememberDraggableState { d ->
                     drag += d
                     scope.launch { dx.snapTo(min(0f, drag)) }

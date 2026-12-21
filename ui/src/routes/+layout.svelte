@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { thumb } from '$lib/thumb';
 	// The app frame (docs/spotify-spec/screens/shell-layout.md): black window, 8px padding and gaps,
 	// top bar 64px, three rounded var(--color-bg-base) panels (library | main | right panel) with resizable
 	// widths, player bar 72px. The mini player window renders only <MiniPlayer/>.
@@ -248,11 +249,14 @@
 	<Tooltip.Provider delayDuration={500} skipDelayDuration={300} disableHoverableContent>
 		<div
 			data-app-shell
-			class="grid h-screen w-screen overflow-hidden bg-bg-app px-2 pb-2 text-text-base {shell.resizing
+			class="relative isolate grid h-screen w-screen overflow-hidden bg-bg-app px-2 pb-2 text-text-base {shell.resizing
 				? 'cursor-col-resize select-none'
 				: ''}"
 			style="grid-template-rows:auto minmax(0,1fr) 8px auto;grid-template-columns:auto auto minmax(0,1fr) auto auto"
 		>
+			{#if playback.now?.thumbnail}
+				<img class="glass-art" src={thumb(playback.now.thumbnail, 480)} alt="" aria-hidden="true" />
+			{/if}
 			<!-- a11y: a grid so the DOM (= Tab) order can follow Spotify's — top bar, Your Library,
 			     player bar, main view, right panel — while the player bar still sits at the bottom. -->
 			<!-- a11y: Spotify's one skip link ("Skip to main content" → #main-view), first in tab order,
@@ -290,7 +294,7 @@
 						tabindex="-1"
 						data-app-main
 						data-main-scroll
-						class="scroll-area relative h-full min-w-0 overflow-x-hidden overflow-y-auto rounded-[10px] border border-border-subtle bg-bg-base outline-none [container-type:inline-size]"
+						class="glass-pane scroll-area relative h-full min-w-0 overflow-x-hidden overflow-y-auto outline-none [container-type:inline-size]"
 						style="--content-spacing:{contentSpacing}px"
 						inert={shell.lyricsOpen && !!playback.now}
 						bind:this={scroller}

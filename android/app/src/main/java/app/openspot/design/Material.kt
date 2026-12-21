@@ -1,9 +1,5 @@
-// SwiftUI materials (`.ultraThinMaterial` …) for Compose: a real backdrop blur. A container marks
-// what can show through with `Modifier.backdropSource(backdrop)`; anything drawn ABOVE it (a
-// sibling, never a descendant) gets the blurred, tinted backdrop with `Modifier.material(backdrop)`.
-// Android 12+ blurs; older phones get the tint alone, a little more opaque.
-//
-// Sheets, alerts and menus blur the whole app through `LocalOverlayBackdrop` (set up by OpenSpotTheme).
+// A backdrop is recorded by a sibling below the glass. Android 13+ refracts the layer
+// with AGSL, Android 12 uses the clear tint, and older devices use a solid surface.
 package app.openspot.design
 
 import android.os.Build
@@ -18,9 +14,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asComposeRenderEffect
-import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.GraphicsLayer
@@ -32,7 +26,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 
-/** What a material blurs: the recorded picture of a `backdropSource`. */
+/** What a material samples: the recorded picture of a `backdropSource`. */
 class Backdrop internal constructor(internal val layer: GraphicsLayer) {
     internal var origin by mutableStateOf(Offset.Zero)
 }
@@ -66,7 +60,7 @@ enum class Material(internal val tint: Color, internal val solid: Color) {
 }
 
 /**
- * How much black lies between a material and what it blurs. iOS's glass sees the page as it is
+ * How much black lies between a material and what it samples. iOS's glass sees the page as it is
  * behind it, already dimmed by the sheet's scrim; here the backdrop is recorded before the scrim, so
  * whoever dims the page says by how much (a sheet: its scrim, growing to 1 at `.large`, where iOS
  * shows nothing of the page through the sheet).
@@ -81,7 +75,7 @@ val LocalOverlayBackdrop = staticCompositionLocalOf<Backdrop?> { null }
  * `Rectangle().fill(.ultraThinMaterial)` → `Box(Modifier.material(backdrop))`.
  */
 @Composable
-fun Modifier.material(backdrop: Backdrop?, material: Material = Material.ultraThin, radius: Dp = if (material == Material.ultraThin) 90.dp else 28.dp, dim: Float? = null, corner: Dp = 34.dp): Modifier {
+fun Modifier.material(backdrop: Backdrop?, material: Material = Material.ultraThin, dim: Float? = null, corner: Dp = 34.dp): Modifier {
     if (backdrop == null || Build.VERSION.SDK_INT < 31) return drawBehind { drawRect(material.solid) }
     val lens = if (Build.VERSION.SDK_INT >= 33) remember { GlassLens() } else null
     val ambientDim = LocalMaterialDim.current
@@ -96,19 +90,18 @@ fun Modifier.material(backdrop: Backdrop?, material: Material = Material.ultraTh
             if (w > 0) scale = (it.localToRoot(Offset(w.toFloat(), 0f)).x - pos.x) / w
         }
         .drawBehind {
-            val r = radius.toPx()
             val d = pos - backdrop.origin
             val k = if (scale > 0f) 1f / scale else 1f
             layer.renderEffect = if (Build.VERSION.SDK_INT >= 33 && lens != null) {
                 lens.effect(size.width, size.height, corner.toPx(), density)
-            } else BlurEffect(r, r, TileMode.Clamp)
+            } else null
             layer.record(IntSize(size.width.toInt(), size.height.toInt())) {
                 scale(k, k, pivot = Offset.Zero) { translate(-d.x, -d.y) { drawLayer(backdrop.layer) } }
             }
             drawLayer(layer)
             val black = (dim ?: ambientDim()).coerceIn(0f, 1f)
             if (black > 0f) drawRect(Color.Black.copy(alpha = black))
-            drawRect(if (lens == null) material.tint else Color(0xFF14181E).copy(alpha = 0.36f))
+            drawRect(Color(0xFF151C25).copy(alpha = 0.40f))
         }
 }
 
@@ -129,7 +122,10 @@ private class GlassLens {
             float depth = radius - length(arc) - min(max(q.x, q.y), 0.0);
             float2 normal = sign(delta) * arc / max(length(arc), 0.001);
             float edge = 1.0 - smoothstep(0.0, bevel, depth);
-            half4 color = scene.eval(p - normal * bevel * edge * edge * 0.65);
+            float2 bend = normal * bevel * edge * edge * 0.69;
+            half4 color = scene.eval(p - bend);
+            color.r = scene.eval(p - bend * 1.05).r;
+            color.b = scene.eval(p - bend * 0.95).b;
             float rim = 1.0 - smoothstep(0.0, bevel * 0.16, depth);
             float light = 0.38 - 0.18 * normal.y;
             return half4(mix(color.rgb, half3(1.0), half(rim * light)), color.a);
@@ -149,11 +145,7 @@ private class GlassLens {
         shader.setFloatUniform("extent", w, h)
         shader.setFloatUniform("radius", minOf(corner, w / 2, h / 2))
         shader.setFloatUniform("bevel", 14f * density)
-        val blur = android.graphics.RenderEffect.createBlurEffect(
-            7f * density, 7f * density, android.graphics.Shader.TileMode.CLAMP
-        )
-        val lens = android.graphics.RenderEffect.createRuntimeShaderEffect(shader, "scene")
-        return android.graphics.RenderEffect.createChainEffect(lens, blur)
+        return android.graphics.RenderEffect.createRuntimeShaderEffect(shader, "scene")
             .asComposeRenderEffect().also { previous = it }
     }
 }

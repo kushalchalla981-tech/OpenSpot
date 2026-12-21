@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -37,7 +37,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import app.openspot.design.Backdrop
+import app.openspot.design.rememberBackdrop
+import app.openspot.design.backdropSource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -150,14 +152,14 @@ import app.openspot.screens.WhatsNewView
 fun RootView() {
     val app = LocalAppModel.current
     val router = app.router
-    val navInset = with(LocalDensity.current) { WindowInsets.navigationBars.getBottom(this).toDp() }
+    val page = rememberBackdrop()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
         Box(Modifier.fillMaxSize().background(Palette.base))
         // The tabs' own layer, so the order among them stays below the chrome.
         // Only compose the active tab. Hidden tabs kept composed caused touch freezes on
         // some Android devices (overlapping full-screen pointer targets). Nav state lives
         // in the router, so switching tabs preserves screen stack.
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().backdropSource(page)) {
             val tab = router.tab
             key(tab) {
                 BackScope(active = true) {
@@ -165,18 +167,9 @@ fun RootView() {
                 }
             }
         }
-        // Black fade behind the tab bar and the mini player.
-        // iOS hangs it 34 pt (the home indicator's inset) below the chrome: the same geometry above
-        // the navigation bar here, and plain black under it when the bar is taller (three buttons).
-        Column(Modifier.fillMaxWidth().offset(y = (34.dp - navInset).coerceAtLeast(0.dp))) {
-            Box(
-                Modifier.fillMaxWidth().height(chromeHeight(app) + 110.dp)
-                    .background(Brush.verticalGradient(0f to Color.Black.opacity(0.0), 0.38f to Color.Black.opacity(0.85), 0.62f to Color.Black))
-            )
-            Box(Modifier.fillMaxWidth().height((navInset - 34.dp).coerceAtLeast(0.dp)).background(Color.Black))
-        }
-        BottomChrome(Modifier.navigationBarsPadding())
-        Box(Modifier.fillMaxSize().zIndex(2.5f)) { SideMenu() }
+        // The controls sample only the active page, never their own rendering layer.
+        BottomChrome(page, Modifier.navigationBarsPadding())
+        Box(Modifier.fillMaxSize().zIndex(2.5f)) { SideMenu(page) }
         Box(Modifier.fillMaxSize().zIndex(3f)) { NowPlayingCover() }
         // Above Now Playing too, so an Undo from its ··· menu is visible (Spotify shows it there).
         var lastToast by remember { mutableStateOf<ToastMessage?>(null) }
@@ -342,10 +335,10 @@ private fun Destination(r: Route) {
     }
 }
 
-/// Dark glass behind sheets: the page blurs through, tinted near #1f1f1f so rows stay legible.
+/// Draw the sheet over the recorded screen without blurring the background.
 @Composable
 fun SheetGlass() {
-    Box(Modifier.fillMaxSize().material(LocalOverlayBackdrop.current, Material.ultraThin).background(Color(hex = "#1c1c1c").opacity(0.78)))
+    Box(Modifier.fillMaxSize().material(LocalOverlayBackdrop.current, Material.ultraThin, corner = Radius.glassSheet).background(Color.Black.opacity(0.26)))
 }
 
 /// Bottom space screens reserve so content scrolls clear of the mini player, the offline bar and
@@ -369,7 +362,7 @@ fun chromeInsetBottom(): Dp {
 }
 
 @Composable
-fun BottomChrome(modifier: Modifier = Modifier) {
+fun BottomChrome(page: Backdrop, modifier: Modifier = Modifier) {
     val app = LocalAppModel.current
     val view = LocalView.current
     // `VStack(spacing: Metrics.miniGap)`: each bar brings its own gap, so a hidden one leaves none.
@@ -387,9 +380,9 @@ fun BottomChrome(modifier: Modifier = Modifier) {
             enter = Motion.slideIn(Edge.bottom, fade = true) + expandVertically(Motion.spring()),
             exit = Motion.slideOut(Edge.bottom, fade = true) + shrinkVertically(Motion.spring()),
         ) {
-            MiniPlayer(Modifier.padding(bottom = Metrics.miniGap).padding(horizontal = Metrics.miniPlayerInset))
+            MiniPlayer(page, Modifier.padding(bottom = Metrics.miniGap).padding(horizontal = Metrics.miniPlayerInset))
         }
-        TabBar()
+        TabBar(page)
     }
     val offline = app.downloads.offline
     var was by remember { mutableStateOf(offline) }
@@ -423,9 +416,16 @@ object OfflineBanner {
 }
 
 @Composable
-fun TabBar(modifier: Modifier = Modifier) {
+fun TabBar(page: Backdrop, modifier: Modifier = Modifier) {
     val app = LocalAppModel.current
-    Row(modifier.fillMaxWidth().padding(top = 2.dp).height(Metrics.tabBarHeight), verticalAlignment = Alignment.CenterVertically) {
+    val shape = RoundedRectangle(28.dp)
+    Row(
+        modifier.fillMaxWidth().padding(horizontal = Metrics.miniPlayerInset).padding(top = 2.dp)
+            .height(Metrics.tabBarHeight).clip(shape)
+            .material(page, dim = 0.44f, corner = 28.dp)
+            .border(1.dp, Color.White.opacity(0.20), shape),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         for (tab in Tab.entries) {
             val selected = app.router.tab == tab && tab != Tab.create
             Button(

@@ -76,7 +76,7 @@
 		class="absolute inset-x-0 top-0 flex h-16 items-center gap-2 overflow-hidden px-[calc(var(--content-spacing)-4px)] transition-opacity duration-250 ease-out {visible
 			? 'pointer-events-auto opacity-100'
 			: 'opacity-0'}"
-		style="background-color:{tint ?? NEUTRAL_TINT};transition-property:opacity,background-color"
+		style="background-color:var(--playlist-sticky, {tint ?? NEUTRAL_TINT});transition-property:opacity,background-color"
 		inert={!visible}
 	>
 		<div class="absolute inset-0 bg-bg-app/70"></div>

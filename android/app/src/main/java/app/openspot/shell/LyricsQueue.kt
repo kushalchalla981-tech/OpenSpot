@@ -601,7 +601,7 @@ fun QueueView(insets: EdgeInsets = EdgeInsets(), backdrop: Backdrop? = null) {
                     .fillMaxSize()
                     // Dark Liquid Glass: blur of Now Playing behind, darkened so rows stay legible. (A SwiftUI
                     // material in a view blurs less than a sheet's glass, and sees the scrim under it.)
-                    .clip(shape).material(backdrop, Material.ultraThin, radius = 28.dp, dim = 0.45f).background(Color.Black.opacity(0.15)).background(Color(hex = "#121212").opacity(0.72))
+                    .clip(shape).material(backdrop, Material.ultraThin, dim = 0.48f, corner = 36.dp)
                     .stroke(0.5.dp, Color.White.opacity(0.08), shape)
                     .onTapGesture {},
                 horizontalAlignment = Alignment.CenterHorizontally,

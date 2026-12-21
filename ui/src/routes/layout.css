@@ -240,29 +240,63 @@
 	.link:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
 	.link-sub:hover { color: var(--color-text-base); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
 	.kbd { display: inline-grid; place-items: center; min-width: 26px; height: 28px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--color-border-control); background: var(--color-bg-elevated); font-size: 12px; line-height: 20px; font-weight: 500; color: var(--color-text-base); box-shadow: none; }
+	/* Clear album artwork under the shell. Only transient popups need a WebGL snapshot. */
+	.glass-art {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		z-index: -1;
+		opacity: 0.24;
+		pointer-events: none;
+	}
+	.glass-pane,
 	.menu-surface,
 	.overlay-surface {
-		background: rgb(20 24 30 / 0.72);
-		backdrop-filter: blur(48px) saturate(150%) contrast(1.02);
-		-webkit-backdrop-filter: blur(48px) saturate(150%) contrast(1.02);
-		border: 1px solid rgb(255 255 255 / 0.16);
+		border-radius: 24px;
+		background-color: rgb(31 38 48 / 0.54);
+		backdrop-filter: saturate(118%);
 		box-shadow:
-			0 14px 44px rgb(0 0 0 / 0.45),
-			0 2px 8px rgb(0 0 0 / 0.22),
-			inset 0 1px 0 rgb(255 255 255 / 0.28),
+			inset 0 1px 0 rgb(255 255 255 / 0.29),
+			inset 0 0 0 1px rgb(225 237 255 / 0.14),
 			inset 0 -1px 0 rgb(255 255 255 / 0.06),
-			inset 0 0 0 1px rgb(255 255 255 / 0.04);
+			0 5px 16px rgb(0 0 0 / 0.18);
 	}
-	.menu-surface {
-		background-image: var(--glass-image, none);
-		background-position: center;
-		background-size: var(--glass-size, auto);
-		background-repeat: no-repeat;
-		background-blend-mode: multiply;
-		border-radius: 16px;
-		padding: 6px;
+	.glass-toolbar {
+		border-radius: 32px;
+		margin-block: 6px 8px;
 	}
+	.glass-player {
+		border-radius: 40px;
+		padding-inline: 22px;
+	}
+	.menu-surface,
 	.overlay-surface {
-		border-radius: 16px;
+		--glass-lens: saturate(1);
+		background-color: rgb(14 20 28 / 0.72);
+		backdrop-filter: var(--glass-lens) saturate(120%);
+		text-shadow: 0 1px 3px rgb(0 0 0 / 0.85);
+	}
+	.menu-surface { padding: 8px; }
+	.overlay-surface { border-radius: 32px; }
+	.glass-pane[data-main-scroll] {
+		background-color: color-mix(in srgb, var(--playlist-tint, rgb(31 38 48 / 0.54)) 22%, rgb(31 38 48 / 0.54));
+		transition: background-color 250ms ease;
+	}
+	.glass-pane .group\/row[aria-selected="true"] {
+		background-color: rgb(227 240 255 / 0.10);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.09);
+	}
+	.glass-pane .group\/row[aria-selected="true"]:hover {
+		background-color: rgb(227 240 255 / 0.16);
+	}
+	@media (forced-colors: active) {
+		.glass-art { display: none; }
+		.glass-pane, .menu-surface, .overlay-surface {
+			background: var(--color-bg-base);
+			backdrop-filter: none;
+			outline: 1px solid var(--color-border-subtle);
+		}
 	}
 }

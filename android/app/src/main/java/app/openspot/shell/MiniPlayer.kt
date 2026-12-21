@@ -5,6 +5,9 @@ package app.openspot.shell
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import app.openspot.design.Backdrop
+import app.openspot.design.material
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -74,7 +77,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 @Composable
-fun MiniPlayer(modifier: Modifier = Modifier) {
+fun MiniPlayer(page: Backdrop, modifier: Modifier = Modifier) {
     val app = LocalAppModel.current
     val scope = rememberCoroutineScope()
     val player = app.player
@@ -103,7 +106,7 @@ fun MiniPlayer(modifier: Modifier = Modifier) {
 
     val song = player.current
     val fill by animateColorAsState(accent?.surface(value = 0.36f, maxSaturation = 0.65f) ?: Color(hex = "#3a3a3a"), easeInOut(0.6), label = "mini")
-    val shape = RoundedRectangle(Radius.m)
+    val shape = RoundedRectangle(22.dp)
     Box(
         modifier
             .dragGesture(
@@ -142,7 +145,9 @@ fun MiniPlayer(modifier: Modifier = Modifier) {
             .onTapGesture { open() }
             .offset { IntOffset(0, (min(0f, dy.value) * 0.25f).dp.roundToPx()) }
             .clip(shape)
-            .background(fill)
+            .material(page, dim = 0.30f, corner = 22.dp)
+            .background(fill.copy(alpha = 0.52f))
+            .border(1.dp, Color.White.opacity(0.18), shape)
             .height(Metrics.miniPlayerHeight)
             .testTag("mini-player"),
     ) {

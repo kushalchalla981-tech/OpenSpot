@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { menuGlass } from './menus/glass';
 	/**
 	 * Spotify modal (spec: overlays.md "Modal — Edit details"). bits-ui Dialog; backdrop
 	 * rgba(0,0,0,.7); #282828 panel, radius 8, padding 24, title 24/700, 32px close X top-right.
@@ -55,6 +56,7 @@
 			class="fixed inset-0 z-[1050] bg-scrim data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
 		/>
 		<Dialog.Content
+			{@attach menuGlass}
 			bind:ref={panel}
 			onOpenAutoFocus={(e) => {
 				// Spotify opens with no ring on the X: focus the first field (Edit details' Name),
@@ -64,7 +66,7 @@
 				(field ?? panel)?.focus({ preventScroll: true });
 			}}
 			tabindex={-1}
-			class="overlay-surface fixed top-1/2 left-1/2 z-[1050] flex max-h-[calc(100vh-48px)] max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[14px] p-6 text-text-base shadow-modal outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 {panelClass}"
+			class="overlay-surface fixed top-1/2 left-1/2 z-[1050] flex max-h-[calc(100vh-48px)] max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col p-6 text-text-base shadow-modal outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 {panelClass}"
 			style="width:{width}px"
 		>
 			{#if title || closeButton}

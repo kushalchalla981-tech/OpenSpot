@@ -20,7 +20,7 @@
 	let { entries }: { entries: MenuEntry[] } = $props();
 
 	const ITEM =
-		'flex h-10 w-full cursor-default items-center gap-3 rounded-[2px] py-2 pr-2 pl-3 text-left text-sm text-text-base/90 outline-none select-none data-highlighted:bg-white/10 data-highlighted:text-text-base data-disabled:pointer-events-none data-disabled:opacity-30 data-[state=open]:bg-white/10';
+		'flex h-10 w-full cursor-default items-center gap-3 rounded-2xl py-2 pr-2 pl-3 text-left text-sm text-text-base/90 outline-none select-none data-highlighted:bg-white/10 data-highlighted:text-text-base data-disabled:pointer-events-none data-disabled:opacity-30 data-[state=open]:bg-white/10';
 	const SUB = 'menu-surface min-w-[160px] max-w-[350px]';
 
 	// a11y: Esc in a submenu closes just that level and puts focus back on its trigger (menus.md:

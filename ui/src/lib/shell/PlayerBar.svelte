@@ -145,7 +145,7 @@
 <aside
 	aria-label="Now playing bar"
 	data-player-bar
-	class="@container flex h-[88px] shrink-0 items-center justify-between border-t border-border-subtle bg-bg-app px-3 select-none"
+	class="glass-pane glass-player @container flex h-[88px] shrink-0 items-center justify-between px-3 select-none"
 	onwheel={(e) => {
 		if ((e.target as HTMLElement).closest('[data-volume]')) wheelVolume(e);
 	}}

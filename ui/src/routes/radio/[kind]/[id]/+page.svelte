@@ -196,7 +196,7 @@
 	<div class="pt-16"><ErrorState message={error} onRetry={() => load(kind, id, true)} /></div>
 {:else}
 	<PageHeader
-		type="Playlist"
+		playlist type="Playlist"
 		{title}
 		image={art}
 		description={radio?.description}
@@ -228,7 +228,6 @@
 		onSave={radio ? onSave : undefined}
 		saveLabel={savedId ? 'Remove from Your Library' : 'Save to Your Library'}
 		onMore={more}
-		tint={tint?.rgb}
 		bind:sentinel
 	>
 		{#if !radio}

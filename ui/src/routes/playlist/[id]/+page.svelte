@@ -630,6 +630,7 @@
 	<StickyHeader {title} tint={tint?.color} {sentinel} {scroller} {playing} onPlay={rows.length ? play : undefined} />
 	{#if mfy && heroImage}
 		<PageHeader
+			playlist
 			variant="hero"
 			type={typeLabel}
 			{title}
@@ -655,6 +656,7 @@
 		</PageHeader>
 	{:else}
 		<PageHeader
+			playlist
 			type={typeLabel}
 			{title}
 			image={headerImage}
@@ -674,7 +676,6 @@
 	{/if}
 	<ActionBar
 		bind:sentinel
-		tint={tint?.rgb}
 		{playing}
 		playLabel={playing ? `Pause ${title}` : `Play ${title}`}
 		onPlay={rows.length ? play : undefined}

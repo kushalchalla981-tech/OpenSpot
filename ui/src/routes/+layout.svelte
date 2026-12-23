@@ -249,6 +249,7 @@
 	<Tooltip.Provider delayDuration={500} skipDelayDuration={300} disableHoverableContent>
 		<div
 			data-app-shell
+			class:windows={typeof navigator !== 'undefined' && /Windows/.test(navigator.userAgent)}
 			class="relative isolate grid h-screen w-screen overflow-hidden bg-bg-app px-2 pb-2 text-text-base {shell.resizing
 				? 'cursor-col-resize select-none'
 				: ''}"

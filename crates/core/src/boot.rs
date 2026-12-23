@@ -263,7 +263,9 @@ pub fn start_playback(b: &mut Booted) {
                         st.it.set_visitor_data(Some(vd.clone()));
                         st.db.set_setting("visitor_data", &vd);
                         tracing::info!("visitorData bootstrapped (background)");
-                        potoken.prewarm(&vd).await;
+                        if !cfg!(windows) {
+                            potoken.prewarm(&vd).await;
+                        }
                     }
                 }
                 Err(e) => {
@@ -279,16 +281,17 @@ pub fn start_playback(b: &mut Booted) {
         spawn_event_pump(b.state.clone(), events);
     }
 
+    // Windows builds both runtimes on first use to keep browsing sessions lightweight.
     // Prewarm the JS contexts off the first-play path (context/04 §startup). The delays let
     // the host's event loop come up first (a webview needs it pumping).
-    {
+    if !cfg!(windows) {
         let cipher = b.cipher.clone();
         crate::rt::spawn(async move {
             tokio::time::sleep(Duration::from_millis(1500)).await;
             cipher.prewarm().await;
         });
     }
-    if let Some(vd) = b.visitor_for_prewarm.clone() {
+    if let Some(vd) = b.visitor_for_prewarm.clone().filter(|_| !cfg!(windows)) {
         let potoken = b.potoken.clone();
         crate::rt::spawn(async move {
             tokio::time::sleep(Duration::from_millis(2500)).await;
@@ -312,12 +315,21 @@ pub fn start_playback(b: &mut Booted) {
     // functions that run once per track resolve. Not on Windows, where rebuilding it
     // freezes the app: see `CipherDeobfuscator::teardown_if_idle` (issue #288).
     {
+        #[cfg(windows)]
+        let state = Arc::downgrade(&b.state);
         let potoken = b.potoken.clone();
         let cipher = b.cipher.clone();
         crate::rt::spawn(async move {
             loop {
                 tokio::time::sleep(Duration::from_secs(30)).await;
-                potoken.teardown_if_idle(Duration::from_secs(600)).await;
+                let idle = Duration::from_secs(600);
+                // Retain the runtime between tracks. Reclaim it sooner after a pause.
+                #[cfg(windows)]
+                let idle = {
+                    let Some(st) = state.upgrade() else { break };
+                    if st.player.is_paused() { Duration::from_secs(90) } else { idle }
+                };
+                potoken.teardown_if_idle(idle).await;
                 cipher.teardown_if_idle(Duration::from_secs(600)).await;
             }
         });

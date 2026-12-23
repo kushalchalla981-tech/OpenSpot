@@ -91,7 +91,7 @@ struct Registration {
     headers: HashMap<String, String>,
     meta: Mutex<Option<Meta>>,
     /// stream: firstaudio. The stream's first bytes, fetched ahead by [`warm`] (or in flight).
-    head: Option<HeadCell>,
+    head: Option<RegisteredHead>,
 }
 
 // ── stream: firstaudio ── the head of a stream, fetched before mpv asks for it.
@@ -120,6 +120,14 @@ struct Head {
 
 /// Filled once by whoever gets there first: the warm task, or the request that needs it.
 type HeadCell = Arc<tokio::sync::OnceCell<Option<Arc<Head>>>>;
+
+// On Windows the eight-entry warm cache owns the buffers. Keeping a strong
+// reference in each of the 64 URL registrations would pin evicted audio.
+// An evicted head simply takes the normal range-request path.
+#[cfg(windows)]
+type RegisteredHead = std::sync::Weak<tokio::sync::OnceCell<Option<Arc<Head>>>>;
+#[cfg(not(windows))]
+type RegisteredHead = HeadCell;
 
 struct Warm {
     url: String,
@@ -213,7 +221,12 @@ async fn fetch_head(url: String, headers: HashMap<String, String>) -> Option<Arc
     let mut buf = Vec::with_capacity(HEAD as usize);
     let mut body = resp.bytes_stream();
     while let Some(chunk) = no_stall(body.next()).await.ok()? {
-        buf.extend_from_slice(&chunk.ok()?);
+        let chunk = chunk.ok()?;
+        let remaining = HEAD.min(total) as usize - buf.len();
+        buf.extend_from_slice(&chunk[..remaining.min(chunk.len())]);
+        if buf.len() == HEAD.min(total) as usize {
+            break;
+        }
     }
     // A short head is fine only when it is the whole file.
     if (buf.len() as u64) < HEAD.min(total) {
@@ -226,6 +239,8 @@ async fn fetch_head(url: String, headers: HashMap<String, String>) -> Option<Arc
 /// warm task has not started yet: the cell makes either one the only fetch).
 async fn head_of(reg: &Registration) -> Option<Arc<Head>> {
     let cell = reg.head.as_ref()?;
+    #[cfg(windows)]
+    let cell = cell.upgrade()?;
     let (url, headers) = (reg.url.clone(), reg.headers.clone());
     cell.get_or_init(|| fetch_head(url, headers)).await.clone()
 }
@@ -298,7 +313,11 @@ pub fn register(url: &str, headers: &HashMap<String, String>) -> Option<String> 
         headers: headers.clone(),
         meta: Mutex::new(None),
         // stream: firstaudio. Only a head fetched with the same headers stands in for this fetch.
-        head: head_for(url).filter(|(_, h)| h == headers).map(|(cell, _)| cell),
+        head: head_for(url).filter(|(_, h)| h == headers).map(|(cell, _)| {
+            #[cfg(windows)]
+            let cell = Arc::downgrade(&cell);
+            cell
+        }),
     });
     {
         let mut r = REGISTRY.get()?.lock().ok()?;

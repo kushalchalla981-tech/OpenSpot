@@ -3,7 +3,7 @@
 const TTL_MS = 5 * 60_000; // YouTube browse data is stable on this horizon
 // Community cards each cache the playlist they preview, so a scrolled shelf alone can fill 20 slots.
 const windows = typeof navigator !== 'undefined' && /Windows/.test(navigator.userAgent);
-const MAX_ENTRIES = windows ? 32 : 80;
+const MAX_ENTRIES = windows ? 12 : 80;
 
 /** Bound per-track metadata across long listening sessions. */
 export function cacheMetadata<T>(cache: Map<string, T>, key: string, value: T) {
